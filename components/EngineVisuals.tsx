@@ -1,7 +1,7 @@
 // More homepage hero visuals for useno's hiring-signal engine, each a direct copy of one reference on the moodboard
 // ("More: how it works / the engine explained"), rebuilt with real data only:
 // - run totals: useno-b2b/data/fetch.log; roles, signals and weekly counts: data/roles.jsonl (Dec 1, 2026 run)
-// - flagged companies and lists: outreach/v2-lists (291 companies, 33 lists); 50 agencies: outreach/contacted-nov-2026.csv
+// - flagged companies and lists: outreach/v2-lists (291 companies, 33 lists); ~300 agencies sent a list: from Lucas
 // - the first line: outreach/v2-notes (agency not named)
 /* eslint-disable @next/next/no-img-element */
 
@@ -44,7 +44,7 @@ export function EngineNodes({ dark }: { dark: boolean }) {
       {node("Score: velocity, new teams, open 30–90 days", "signals", null, "#FEF3C7")}
       <span aria-hidden="true" className={`hidden lg:block h-0.5 ${wire}`} />
       <div className="grid gap-2">
-        {node("Agency niche matches → list in Clay", "50 agencies", "clay", "#F3E8FF")}
+        {node("Agency niche matches → list in Clay", "~300 agencies", "clay", "#F3E8FF")}
         {node("New student roles → 7am alert", "750+ students", null, "#E0F2FE")}
       </div>
     </div>
@@ -235,7 +235,7 @@ export function EngineBento() {
       </div>
       <div className={tile}>
         <p className="m-0 text-[13px]">Lists</p>
-        {[["Agency lists", "50"], ["Companies flagged", "291"], ["Agencies reached", "75+"]].map(([k, v]) => <p key={k} className="m-0 mt-2 flex justify-between text-[12.5px] text-white/80"><span>{k}</span><span className="tabular-nums">{v}</span></p>)}
+        {[["Agency lists", "~300"], ["Companies flagged", "291"], ["Agencies reached", "75+"]].map(([k, v]) => <p key={k} className="m-0 mt-2 flex justify-between text-[12.5px] text-white/80"><span>{k}</span><span className="tabular-nums">{v}</span></p>)}
       </div>
       <div className={`${tile} md:col-span-1`}>
         <p className="m-0 text-[13px]">Records</p>
@@ -261,7 +261,7 @@ export function EngineTabs({ dark }: { dark: boolean }) {
         <div className={`${card} max-w-[520px] mx-auto overflow-hidden`}>
           <div className="p-5 flex items-center gap-3 text-[18px] md:text-[22px]"><Logo n="heyreach" s={22} />Message to an agency</div>
           <p className="m-0 px-5 pb-5 text-[14px] leading-[1.6] text-[#374151]">{LINE}</p>
-          <div className="bg-[#F3F4F6] p-3"><span className="block rounded-[10px] bg-white py-3 text-center text-[15px] font-medium ring-1 ring-[#E5E7EB]">▷ Send to 50 agencies</span></div>
+          <div className="bg-[#F3F4F6] p-3"><span className="block rounded-[10px] bg-white py-3 text-center text-[15px] font-medium ring-1 ring-[#E5E7EB]">▷ Send to ~300 agencies</span></div>
         </div>
       </div>
     </div>
@@ -318,7 +318,7 @@ export function EngineColumns({ dark }: { dark: boolean }) {
             </div>
           ))}
         </div>
-        <p className={`m-0 mt-2 text-[11.5px] ${sub}`}>50 agencies sent a list</p>
+        <p className={`m-0 mt-2 text-[11.5px] ${sub}`}>~300 agencies sent a list</p>
       </div>
     </div>
   );
@@ -376,7 +376,7 @@ export function EngineColumnsPro() {
         {grain}
         {title("A ranked list per agency")}
         {rows([["Reliable Robotics", "#1 for engineering, product and AI"], ["DataDome", "#1 for first sales and GTM"], ["Cribl", "#1 for senior engineering and ML"]])}
-        {stat("50", "agencies sent a list")}
+        {stat("~300", "agencies sent a list")}
       </div>
     </div>
   );
@@ -432,6 +432,239 @@ export function EngineRaw() {
         <p className="m-0 flex items-center gap-2 text-[12px] text-[#6B7280]"><Logo n="heyreach" s={16} />HeyReach · to the agency&apos;s founder</p>
         <p className="m-0 mt-2 text-[13px] leading-[1.55]">Hey {"{first}"}, saw {"{agency}"} focuses on engineering, product and AI hires. I pulled 30 companies opening those roles right now, like Reliable Robotics (29 open). Happy to send it if it&apos;s useful.</p>
       </div>
+    </div>
+  );
+}
+
+// The engine's three numbers, one layout per "cleaner numbers" reference on the moodboard. Same real data in each.
+const NUMS = [
+  { n: "293,255", l: "open roles read in the Dec 1 run", t: "Read", proof: "6 job systems, every day" },
+  { n: "291", l: "companies flagged", t: "Flag", proof: "Clera: +197 roles this week → flagged" },
+  { n: "~300", l: "agencies sent a list", t: "Reach", proof: "#1 on one: Reliable Robotics, 29 open" },
+];
+
+// Cursor: flat warm-grey boxes, number top-left, caption bottom-left, nothing else.
+export function NumsCursor() {
+  return (
+    <div className="grid gap-2 md:grid-cols-3 text-[#111827]">
+      {NUMS.map((x) => (
+        <div key={x.n} className="flex min-h-[170px] md:min-h-[220px] flex-col justify-between rounded-[6px] bg-[#EFEDE8] p-5">
+          <p className="m-0 text-[36px] md:text-[44px] leading-none font-normal tracking-[-0.03em] tabular-nums">{x.n}</p>
+          <p className="m-0 text-[13px] text-[#5F5A52]">{x.l}.</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Ploy: white cards with a stage tag, one big number, a tiny line chart and one real "what it caught" line.
+const SPARKS = [RUNS.map((r) => r / 330000), CLERA_WEEKS.map((v) => v / 197), [0.2, 0.35, 0.3, 0.55, 0.7, 1]];
+export function NumsPloy() {
+  return (
+    <div className="grid gap-3 md:grid-cols-3 text-[#111827]">
+      {NUMS.map((x, i) => {
+        const pts = SPARKS[i].map((v, j, a) => `${(j / (a.length - 1)) * 100},${40 - v * 36}`).join(" ");
+        return (
+          <div key={x.n} className="rounded-[16px] bg-white p-5 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.45)] ring-1 ring-black/5">
+            <span className="rounded-full bg-[#F3E8FF] px-2 py-0.5 text-[11px] font-medium text-[#6B21A8]">{x.t}</span>
+            <div className="mt-3 flex items-end justify-between gap-3">
+              <p className="m-0 text-[40px] md:text-[48px] leading-none font-bold tracking-[-0.05em] tabular-nums">{x.n}</p>
+              <svg viewBox="0 0 100 42" className="h-10 w-24 shrink-0" preserveAspectRatio="none" aria-hidden="true"><polyline points={pts} fill="none" stroke="#C084FC" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg>
+            </div>
+            <p className="m-0 mt-1 text-[13px] text-[#6B7280]">{x.l}</p>
+            <p className="m-0 mt-4 rounded-[10px] bg-[#F7F6F3] px-3 py-2.5 text-[12.5px] text-[#374151]">{x.proof}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// Robot.com: a bento with one large title cell, three number cells and one dark cell with a dot graphic.
+export function NumsRobot() {
+  const cell = "rounded-[14px] bg-[#F8F5EF] p-5 flex flex-col justify-between min-h-[150px]";
+  return (
+    <div className="grid gap-2 md:grid-cols-4 md:grid-rows-2 text-[#111827]">
+      <div className={`${cell} md:col-span-2 md:row-span-2`}><p className="m-0 text-[24px] md:text-[30px] leading-tight font-medium tracking-[-0.02em]">Already running<br />every day</p><p className="m-0 text-[13px] text-[#6B7280]">Dec 1, 2026 run</p></div>
+      {NUMS.map((x) => (
+        <div key={x.n} className={cell}><p className="m-0 text-[34px] md:text-[40px] leading-none font-medium tracking-[-0.04em] tabular-nums">{x.n}</p><p className="m-0 text-[12.5px] text-[#6B7280]">{x.l}</p></div>
+      ))}
+      <div className="rounded-[14px] bg-[#1B1B1B] grid place-items-center min-h-[150px]">
+        <div className="grid grid-cols-8 gap-1.5">{Array.from({ length: 40 }, (_, j) => <span key={j} className="size-1.5 rounded-full bg-white" style={{ opacity: (j * 37) % 7 === 0 ? 1 : 0.35 }} />)}</div>
+      </div>
+    </div>
+  );
+}
+
+// COLLINS: white cards, a huge light number at the top, a small title and one line of proof at the bottom.
+const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
+const SIGNALS3 = [
+  { sig: "Hiring velocity", co: "Clera", what: "+197 roles this week" },
+  { sig: "A new team forming", co: "Perplexity", what: "first “Founding” sales hire" },
+  { sig: "Roles open 30–90 days", co: "Chainguard", what: "41 roles still open" },
+];
+export function NumsCollins() {
+  const card = "flex min-h-[200px] md:min-h-[250px] flex-col justify-between bg-white p-5 md:p-6";
+  return (
+    <div className="grid gap-2 md:grid-cols-[1fr_1.7fr_1fr] text-[#111827]">
+      <div className={card}>
+        <p className="m-0 text-[48px] md:text-[56px] leading-none font-light tracking-[-0.04em] tabular-nums">293,255</p>
+        <div><p className="m-0 text-[13.5px] font-medium">Open roles read</p><p className="m-0 mt-1.5 text-[12.5px] leading-[1.5] text-[#6B7280]">From 6 job systems, in the Dec 1 run.</p></div>
+      </div>
+      <div className={card}>
+        <div className="flex items-baseline justify-between gap-4">
+          <p className="m-0 text-[48px] md:text-[56px] leading-none font-light tracking-[-0.04em] tabular-nums">291</p>
+          <p className="m-0 text-right text-[13.5px] font-medium">companies flagged<br /><span className="font-normal text-[#6B7280]">by 3 signals</span></p>
+        </div>
+        <div className="mt-6">
+          {SIGNALS3.map((x) => (
+            <p key={x.sig} className="m-0 flex items-baseline justify-between gap-4 border-t border-[#EFEDE8] py-2.5 text-[13.5px]">
+              <span>{x.sig}</span><span className="text-[#6B7280]">{x.co}</span>
+            </p>
+          ))}
+        </div>
+      </div>
+      <div className={card}>
+        <p className="m-0 text-[48px] md:text-[56px] leading-none font-light tracking-[-0.04em] tabular-nums">~300</p>
+        <div><p className="m-0 text-[13.5px] font-medium">Agencies sent a list</p><p className="m-0 mt-1.5 text-[12.5px] leading-[1.5] text-[#6B7280]">#1 on one: Reliable Robotics, 29 open.</p></div>
+      </div>
+    </div>
+  );
+}
+
+// Mora: one strip split by hairlines, a tiny icon, the number and a grey caption.
+export function NumsMora() {
+  const icons = ["M4 6h16M4 12h16M4 18h10", "M12 3v18M5 10l7-7 7 7", "M4 12h12M12 6l6 6-6 6"];
+  return (
+    <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E5E1DA] border-y border-[#E5E1DA] text-[#111827]">
+      {NUMS.map((x, i) => (
+        <div key={x.n} className="px-5 py-6">
+          <svg viewBox="0 0 24 24" className="size-4 text-[#6B7280]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d={icons[i]} /></svg>
+          <p className="m-0 mt-5 text-[26px] md:text-[30px] leading-none font-medium tracking-[-0.03em] tabular-nums">{x.n}</p>
+          <p className="m-0 mt-2 text-[13px] text-[#6B7280]">{x.l}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// V7: a thin rule, a small "In numbers" label on the left, three small labelled numbers.
+export function NumsV7() {
+  return (
+    <div className="border-t border-[#E5E1DA] pt-6 grid gap-6 md:grid-cols-[140px_1fr_1fr_1fr] text-[#111827]">
+      <p className="m-0 flex items-center gap-2 text-[12px] text-[#6B7280]"><span className="size-1.5 rounded-full bg-[#111827]" />In numbers</p>
+      {NUMS.map((x) => (
+        <div key={x.n}><p className="m-0 text-[12px] text-[#9CA3AF]">{cap(x.l)}</p><p className="m-0 mt-2 text-[28px] md:text-[32px] leading-none tabular-nums">{x.n}</p></div>
+      ))}
+    </div>
+  );
+}
+
+// Apollo: white cards with an icon, a title, a rule, then the number and a small logo as the proof.
+export function NumsApollo() {
+  const titles = ["Read every career page", "Spot who just started hiring", "Send each agency its list"];
+  const proofLogo = ["greenhouse", "", "heyreach"];
+  return (
+    <div className="grid gap-3 md:grid-cols-3 text-[#111827]">
+      {NUMS.map((x, i) => (
+        <div key={x.n} className="rounded-[14px] bg-white p-5 ring-1 ring-black/5">
+          <span className="grid size-8 place-items-center rounded-full bg-[#FCE7F3] text-[#BE185D] text-[13px]">{["◎", "✦", "➝"][i]}</span>
+          <p className="m-0 mt-4 text-[18px] leading-snug">{titles[i]}</p>
+          <div className="mt-5 border-t border-[#EDEBE6] pt-4 flex items-end justify-between gap-3">
+            <div><p className="m-0 text-[24px] leading-none tabular-nums">{x.n}</p><p className="m-0 mt-1.5 text-[12px] text-[#6B7280]">{x.l}</p></div>
+            {proofLogo[i] ? <Logo n={proofLogo[i]} s={20} /> : <Co name="Clera" s={20} />}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Spade: square cards with corner ticks, a mono "STAT" label and caption up top, the number alone at the bottom.
+export function NumsSpade() {
+  const tick = "absolute size-2 border-[#111827]";
+  return (
+    <div className="grid gap-2 md:grid-cols-3 text-[#111827]">
+      {NUMS.map((x) => (
+        <div key={x.n} className="relative flex min-h-[180px] md:min-h-[210px] flex-col justify-between bg-white/70 p-5">
+          <span className={`${tick} left-0 top-0 border-l-2 border-t-2`} /><span className={`${tick} right-0 top-0 border-r-2 border-t-2`} /><span className={`${tick} left-0 bottom-0 border-l-2 border-b-2`} /><span className={`${tick} right-0 bottom-0 border-r-2 border-b-2`} />
+          <p className={`m-0 ${mono} text-[10.5px] uppercase tracking-[0.1em] text-[#6B7280] leading-[1.6]`}><span className="text-[#65A30D]">▸</span> STAT<br />{x.l}</p>
+          <p className="m-0 text-[40px] md:text-[48px] leading-none font-light tracking-[-0.04em] tabular-nums">{x.n}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Air: huge condensed numbers on solid blocks, cropped, with a caption tag on the edge.
+export function NumsAir() {
+  const tones = ["#FF4F1F", "#1F5BFF", "#111827"];
+  return (
+    <div className="grid gap-6 md:grid-cols-3">
+      {NUMS.map((x, i) => (
+        <div key={x.n} className={`relative ${i === 1 ? "md:mt-10" : ""}`}>
+          <div className="overflow-hidden px-3 pt-2" style={{ background: tones[i] }}>
+            <p className="m-0 -mb-[0.18em] text-[64px] md:text-[80px] leading-none font-black tracking-[-0.06em] text-white tabular-nums">{x.n}</p>
+          </div>
+          <span className="inline-block bg-[#E8E2D8] px-2 py-1 text-[14px] text-[#111827]">{x.l}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Speakeasy: big light numbers in one row, tiny colour ticks between them, captions under.
+export function NumsSpeakeasy() {
+  const ticks = ["#F97316", "#A855F7"];
+  return (
+    <div className="flex flex-col md:flex-row md:items-center md:justify-center gap-6 md:gap-10 text-[#111827]">
+      {NUMS.map((x, i) => (
+        <div key={x.n} className="flex items-center gap-10">
+          <div className="text-center"><p className="m-0 text-[48px] md:text-[64px] leading-none font-extralight tracking-[-0.04em] tabular-nums">{x.n}</p><p className="m-0 mt-2 text-[12px] text-[#6B7280]">{x.l}</p></div>
+          {i < 2 && <span aria-hidden="true" className="hidden md:block h-10 w-[3px] rounded-full" style={{ background: `linear-gradient(${ticks[i]}, transparent)` }} />}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Duna: one quiet inline row with thin dividers.
+export function NumsDuna() {
+  return (
+    <div className="flex flex-wrap gap-y-4 text-[#111827]">
+      {NUMS.map((x, i) => (
+        <div key={x.n} className={`pr-8 mr-8 ${i < 2 ? "md:border-r border-[#E5E1DA]" : ""}`}>
+          <p className="m-0 text-[26px] leading-none tracking-[-0.02em] tabular-nums">{x.n}</p>
+          <p className="m-0 mt-2 text-[12.5px] text-[#9CA3AF]">{cap(x.l)}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Klarna: a solid colour band with a bold title and the numbers in one line.
+export function NumsKlarna() {
+  return (
+    <div className="rounded-[4px] bg-[#C9B1D6] px-6 py-8 md:px-10 md:py-10 text-[#1A0F24]">
+      <p className="m-0 text-[24px] md:text-[30px] font-black tracking-[-0.03em]">The numbers, from one run</p>
+      <div className="mt-6 grid grid-cols-3 gap-4 md:max-w-[640px]">
+        {NUMS.map((x) => <div key={x.n}><p className="m-0 text-[24px] md:text-[30px] font-black leading-none tracking-[-0.03em] tabular-nums">{x.n}</p><p className="m-0 mt-1.5 text-[12px]">{x.l}</p></div>)}
+      </div>
+    </div>
+  );
+}
+
+// Twingate: dark cards with thin light numbers and a small pill.
+export function NumsTwingate() {
+  return (
+    <div className="rounded-[18px] bg-[#161618] p-4 md:p-8 grid gap-3 md:grid-cols-3">
+      {NUMS.map((x) => (
+        <div key={x.n} className="rounded-[10px] border border-white/10 p-5 text-white">
+          <p className="m-0 text-[40px] md:text-[48px] leading-none font-extralight tracking-[-0.04em] tabular-nums">{x.n}</p>
+          <p className="m-0 mt-3 text-[13px] text-white/70">{x.l}</p>
+          <span className="mt-5 inline-block rounded-[6px] bg-white/10 px-2.5 py-1 text-[12px] text-white/80">{x.t} ›</span>
+        </div>
+      ))}
     </div>
   );
 }

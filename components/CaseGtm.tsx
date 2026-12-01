@@ -699,7 +699,7 @@ function TwoSides() {
 // GTM and student numbers from Lucas. Agency outbound results aren't known yet, so that tile says so.
 const RUNS = [328230, 292349, 269412, 264623, 296286, 293255];
 const MOTIONS = [
-  { t: "Agency outbound", d: "Personalized lists for 50 agencies, and outreach to 75+ agencies through HeyReach.", tools: ["Clay", "HeyReach"] },
+  { t: "Agency outbound", d: "Personalized lists for ~300 agencies, and outreach to 75+ agencies through HeyReach.", tools: ["Clay", "HeyReach"] },
   { t: "A real placement", d: "Spotted a startup hiring a software engineer, sent them 3 students, and they hired one.", tools: [] },
   { t: "Daily alerts", d: "750+ students opted in; 3,000+ alert emails in 30 days.", tools: ["email alerts"] },
   { t: "Reddit and a public GitHub list", d: "~500–600 sign-ups in 2–4 weeks, with no ad spend.", tools: ["Reddit", "GitHub"] },

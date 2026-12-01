@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import NavVariants, { NAV_SPEC } from "@/components/NavVariants";
-import { EngineRaw, EngineColumnsPro, EngineNodes, EngineHub, EngineSteps, EngineLog, EngineSearch, EngineSpike, EngineFunnel, EngineWired, EngineBento, EngineTabs, EngineTimeline, EngineColumns } from "@/components/EngineVisuals";
+import { NumsCursor, NumsPloy, NumsRobot, NumsCollins, NumsMora, NumsV7, NumsApollo, NumsSpade, NumsAir, NumsSpeakeasy, NumsDuna, NumsKlarna, NumsTwingate, EngineRaw, EngineColumnsPro, EngineNodes, EngineHub, EngineSteps, EngineLog, EngineSearch, EngineSpike, EngineFunnel, EngineWired, EngineBento, EngineTabs, EngineTimeline, EngineColumns } from "@/components/EngineVisuals";
 import { Sw, Dock, type Spec } from "@/components/Switch";
 import { EMAIL, CoverArt, itemBySlug } from "@/components/records";
 
@@ -1074,7 +1074,7 @@ const CLAY_BOXES = [
   {
     n: "3. Write", t: "the first line", tag: "bg-[#7A5AF8] text-white", pick: "",
     rows: [["heyreach", "Hey {first}, saw {agency} focuses on engineering…"], ["clay", "…I pulled 30 companies opening those roles"], ["heyreach", "…like Reliable Robotics (29 open)."]],
-    foot: "50 agencies sent a list · 75+ reached",
+    foot: "~300 agencies sent a list",
   },
 ];
 function ClayBox({ b, cls = "" }: { b: (typeof CLAY_BOXES)[number]; cls?: string }) {
@@ -1234,11 +1234,11 @@ function EngineHero({ dark = false }: { dark?: boolean }) {
   const faint = dark ? "text-white/45" : "text-[#9CA3AF]";
   return (
     <section id="engine" aria-labelledby="engine-title" className="mt-10 md:mt-12">
-      <Link href="/work/useno" className={`group relative block overflow-hidden rounded-[32px] px-6 py-10 md:px-14 md:py-16 ${ink} ${dark ? "engine-bg-dark" : "engine-bg-light"}`}>
+      <Link href="/work/useno" className={`group relative block overflow-hidden px-6 py-10 md:px-14 md:py-16 ${ink} ${dark ? "engine-bg-dark" : "engine-bg-light"}`}>
         <Sw id="enginetop" def="i" v={{
           i: (
             <>
-              <h2 id="engine-title" className="m-0 text-[24px] md:text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">The useno hiring-signal engine</h2>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">The useno hiring-signal engine</h2>
               <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
             </>
           ),
@@ -1287,9 +1287,22 @@ function EngineHero({ dark = false }: { dark?: boolean }) {
           ),
         }} />
         <div className="mt-12 md:mt-16">
-          <Sw id="enginevis" def="w" v={{
+          <Sw id="enginevis" def="y4" v={{
             x: <EngineRaw />,
             w: <EngineColumnsPro />,
+            y1: <NumsCursor />,
+            y2: <NumsPloy />,
+            y3: <NumsRobot />,
+            y4: <NumsCollins />,
+            y5: <NumsMora />,
+            y6: <NumsV7 />,
+            y7: <NumsApollo />,
+            y8: <NumsSpade />,
+            y9: <NumsAir />,
+            y10: <NumsSpeakeasy />,
+            y11: <NumsDuna />,
+            y12: <NumsKlarna />,
+            y13: <NumsTwingate />,
             j: <EngineClay dark={dark} />,
             k: <EngineNodes dark={dark} />,
             l: <EngineHub dark={dark} />,
@@ -1316,10 +1329,23 @@ function EngineHero({ dark = false }: { dark?: boolean }) {
   );
 }
 
-const SPECS: Spec[] = [
+const ALL_SPECS: Spec[] = [
   NAV_SPEC,
-  { id: "enginevis", label: "Hero visual", target: "#engine", round: 5, def: "w", options: [
+  { id: "enginevis", label: "Hero visual", target: "#engine", round: 6, def: "y4", options: [
     { key: "w", label: "★ Three textured columns, real logos" },
+    { key: "y1", label: "Copy of Cursor: flat boxes, number + caption" },
+    { key: "y2", label: "Copy of Ploy: number, sparkline, one real catch" },
+    { key: "y3", label: "Copy of Robot.com: bento with a dark cell" },
+    { key: "y4", label: "COLLINS: light numbers, signals in the middle" },
+    { key: "y5", label: "Copy of Mora: one hairline strip" },
+    { key: "y6", label: "Copy of V7: In numbers, small and quiet" },
+    { key: "y7", label: "Copy of Apollo: title, rule, number + logo" },
+    { key: "y8", label: "Copy of Spade: corner ticks, mono STAT label" },
+    { key: "y9", label: "Copy of Air: huge cropped numbers on colour" },
+    { key: "y10", label: "Copy of Speakeasy: big light numbers in a row" },
+    { key: "y11", label: "Copy of Duna: tiny inline row" },
+    { key: "y12", label: "Copy of Klarna: colour band" },
+    { key: "y13", label: "Copy of Twingate: dark cards (the one to avoid)" },
     { key: "x", label: "Raw outputs: list CSV, fetch log, message (rejected: too AI)" },
     { key: "j", label: "Copy of Clay: read → score → write, joined by arrows" },
     { key: "p", label: "Copy of Ramp: Clera's spike, 197 roles this week" },
@@ -1351,6 +1377,14 @@ const SPECS: Spec[] = [
     { key: "f", label: "Headline only, bigger" },
     { key: "g", label: "Line as the headline, headline small" },
   ] },
+  { id: "enginefont", label: "Hero title font", target: "#engine", round: 1, def: "f1", options: [
+    { key: "f1", label: "Inter, medium (same as your intro line)" },
+    { key: "f2", label: "DM Sans, medium (same as the stats card)" },
+    { key: "f3", label: "Instrument Sans, semibold" },
+    { key: "f4", label: "Archivo, medium" },
+    { key: "f5", label: "Inter, light (before)" },
+    { key: "f6", label: "DM Mono, small" },
+  ] },
   { id: "enginehl", label: "Hero headline highlight", target: "#engine", round: 2, def: "h3", options: [
     { key: "h3", label: "★ No accent, all dark (the intro above keeps the highlight)" },
     { key: "h1", label: "Warm grainy highlight, dark text" },
@@ -1361,6 +1395,7 @@ const SPECS: Spec[] = [
   ] },
   { id: "enginebg", label: "Hero background", target: "#engine", round: 2, def: "l5", options: [
     { key: "l5", label: "★ Light hero: Clay cream with pastel blobs (your pick)" },
+    { key: "l0", label: "No card: straight on the page" },
     { key: "d1", label: "Dark hero: navy grain" },
     { key: "d2", label: "Dark hero: near-black" },
     { key: "d3", label: "Dark hero: forest, lime glow" },
@@ -1373,9 +1408,9 @@ const SPECS: Spec[] = [
     { key: "l6", label: "Light hero: mint" },
     { key: "l7", label: "Light hero: sky to lilac gradient" },
   ] },
-  { id: "engine", label: "Hero: hiring-signal engine", target: "#engine", round: 2, def: "c", options: [
-    { key: "b", label: "★ Dark: the engine, its numbers and a real list" },
-    { key: "c", label: "Light grain version" },
+  { id: "engine", label: "Hero tone", target: "#engine", round: 2, def: "c", options: [
+    { key: "b", label: "Dark navy" },
+    { key: "c", label: "Light" },
     { key: "a", label: "Before: no hero" },
   ] },
   { id: "cardring", label: "Card border", target: "#work", round: 2, def: "c", options: [
@@ -1439,7 +1474,7 @@ const SPECS: Spec[] = [
   { id: "note", label: "Texture: paper note in hero", target: "main", round: 11, def: "a", options: [
     { key: "a", label: "Off" }, { key: "b", label: "Paper note: currently…" },
   ] },
-  { id: "chips", label: "Texture: card label chips", target: ".chip", round: 11, def: "a", options: [
+  { id: "chips", label: "Card label chips", target: ".chip", round: 11, def: "a", options: [
     { key: "a", label: "Before: white chip" }, { key: "b", label: "Gradient pills: coral, iris, moss" },
   ] },
   { id: "footer", label: "Footer", target: "footer", round: 23, def: "k", options: [
@@ -1459,7 +1494,7 @@ const SPECS: Spec[] = [
     { key: "e", label: "DM Mono" }, { key: "f", label: "Archivo Black" },
     { key: "g", label: "Cormorant Garamond, light" },
   ] },
-  { id: "pipeline", label: "stats card (was job pipeline)", target: ".surf", round: 20, def: "v", options: [
+  { id: "pipeline", label: "Stats card", target: ".surf", round: 20, def: "v", options: [
     { key: "v", label: "★ Stats: all four, in a clean grid" }, { key: "u", label: "Stats: one huge number at a time" },
     { key: "p", label: "★ Code: the pipeline as 4 lines" }, { key: "q", label: "Funnel: 20,000 → ~300,000 → 750+" },
     { key: "r", label: "20,000 career pages as dots" }, { key: "s", label: "Mono index table" },
@@ -1490,6 +1525,35 @@ const SPECS: Spec[] = [
     { key: "g", label: "One agent card: Scout" }, { key: "h", label: "Frosted glass, blue" },
   ] },
 ];
+// The dock lists only the live choice (starred) and a few real alternatives per section; every variant stays in the
+// code. Sections not listed here are left out of the dock.
+const DOCK_KEEP: Record<string, string[]> = {
+  enginevis: ["y4", "w", "y1", "y2", "y3", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "j", "p", "v", "l", "s", "u", "f"],
+  enginetop: ["i", "h", "a", "e"],
+  enginefont: ["f1", "f2", "f3", "f4", "f5", "f6"],
+  enginehl: ["h3", "h1", "h4", "h6"],
+  enginebg: ["l5", "l0", "l2", "l3", "l4", "l7", "d1"],
+  engine: ["c", "b"],
+  nav: ["t", "m", "q", "v"],
+  head: ["d", "a", "i"],
+  stats: ["e", "c"],
+  cardring: ["c", "d", "a"],
+  surface: ["c", "d", "f"],
+  card: ["d", "c", "b"],
+  chips: ["a", "b"],
+  useno: ["f", "g", "i", "k"],
+  yoke: ["zd", "zb", "y", "za"],
+  pipeline: ["v", "u", "p", "j"],
+  agents: ["e", "d", "g", "c"],
+  statfont: ["h", "i", "c"],
+  footer: ["k", "e", "j", "l"],
+};
+const SPECS: Spec[] = ALL_SPECS.filter((sp) => DOCK_KEEP[sp.id]).map((sp) => ({
+  ...sp,
+  options: DOCK_KEEP[sp.id].map((k) => sp.options.find((o) => o.key === k)).filter((o): o is Spec["options"][number] => !!o)
+    .map((o) => ({ ...o, label: (o.key === sp.def ? "★ " : "") + o.label.replace(/★\s*/g, "").replace(/\s*\((your pick|previous pick|rejected[^)]*)\)/g, "") })),
+}));
+
 
 // Which textured gradient pill each card's label gets (switcher "chips").
 const TONES: Record<string, "coral" | "iris" | "moss"> = {
@@ -1902,7 +1966,7 @@ export default function Home({ page = "home" }: { page?: "home" | "archive" }) {
 
         <Sw id="engine" def="c" v={{ a: null, b: <EngineHero dark />, c: <EngineHero /> }} />
 
-        <section id="work" aria-label="GTM work" className="scroll-mt-6 mt-12 md:mt-14 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
+        <section id="work" aria-label="GTM work" className="scroll-mt-6 mt-3 md:mt-4 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
           {CARDS.map((card) => (
             <CardTile key={card.slug} card={card} height="h-[340px] sm:h-[400px] md:h-[440px]" />
           ))}

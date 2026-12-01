@@ -143,7 +143,7 @@ export const caseStudies: CaseStudy[] = [
     heroEmbed: { src: "/useno-spotlight/index.html", title: "Animated walkthrough of the useno.app homepage" },
     heroStats: [
       { value: "~300,000", label: "open roles read every run" },
-      { value: "50", label: "agencies sent a personalized list" },
+      { value: "~300", label: "agencies sent a personalized list" },
       { value: "75+", label: "agencies reached on LinkedIn" },
     ],
     labels: { overview: "The bet", decisions: "The product", role: "Role and what's next" },
