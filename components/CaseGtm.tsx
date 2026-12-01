@@ -4,7 +4,7 @@ import { Sw, Dock, type Spec } from "@/components/Switch";
 import { UsenoTiles, YokeBalls, YokeLogo } from "@/components/Home";
 
 // Switchers for the two GTM case studies (useno, yoke): the hero visual, the hero numbers and the GTM section.
-type Play = { phase?: string; channel: string; did: string; result: string; unit: string };
+type Play = { phase?: string; channel: string; did: string; result: string; unit: string; href?: string; output?: string[] };
 type Stat = { value: string; label: string };
 
 const GRAIN_BG = { background: "radial-gradient(70% 90% at 0% 100%, #D6E4FF 0%, transparent 60%), radial-gradient(60% 80% at 60% 0%, #E6EEFF 0%, transparent 62%), #F5F8FF" };
@@ -261,6 +261,7 @@ export function HeroStats({ stats, before }: { stats: Stat[]; before: ReactNode 
 }
 
 const ICONS: Record<string, string> = {
+  Signals: "M12 14a2 2 0 100-4 2 2 0 000 4zM6.3 17.7a8 8 0 010-11.4M17.7 6.3a8 8 0 010 11.4M3.5 20.5a12 12 0 010-17M20.5 3.5a12 12 0 010 17",
   Outbound: "M21 3L10 14M21 3l-7 18-4-7-7-4z",
   Triage: "M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z",
   Drafts: "M4 20h4L19 9l-4-4L4 16zM14 6l4 4",
@@ -553,6 +554,13 @@ function Stack({ plays, tint }: { plays: Play[]; tint: string }) {
                 </div>
                 <p className="m-0 mt-auto pt-8 text-[20px] md:text-[24px] font-medium tracking-[-0.02em] text-[#111827]">{p.channel}</p>
                 <p className="m-0 mt-2 max-w-[52ch] text-[14px] md:text-[15px] leading-[1.55] text-[#374151]">{p.did}</p>
+                {p.output && (
+                  <div className="mt-4 max-w-[440px] rounded-[12px] bg-[#111827] px-4 py-3 font-[family-name:var(--font-dm-mono)] text-[11px] md:text-[12px] leading-[1.7] text-white overflow-x-auto">
+                    <p className="m-0 text-[#7C8799]">$ python3 scanner.py · Dec 1, 2026</p>
+                    {p.output.map((line) => <p key={line} className="m-0 whitespace-pre">{line}</p>)}
+                  </div>
+                )}
+                {p.href && <a href={p.href} target="_blank" rel="noopener" className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-[#111827] hover:bg-white transition-colors">View the code on GitHub ↗</a>}
               </div>
               <div className="relative md:min-w-[180px] md:text-right shrink-0">
                 {p.result ? (

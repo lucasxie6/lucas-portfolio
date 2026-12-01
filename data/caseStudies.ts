@@ -40,7 +40,7 @@ export interface CaseStudy {
   /** An optional headline shown above the overview paragraph; **double asterisks** pick words out in the tint. */
   overviewLead?: string;
   /** Optional "GTM motion" section shown first: each channel, what I did, and what it produced (real numbers only). */
-  gtm?: { lead: string; plays: { phase?: string; channel: string; did: string; result: string; unit: string }[] };
+  gtm?: { lead: string; plays: { phase?: string; channel: string; did: string; result: string; unit: string; href?: string; output?: string[] }[] };
   /** Optional "The system" section: the engine behind the GTM, as a few numbered steps and the tools used. */
   system?: { lead: string; steps: { n: string; label: string; layer?: string; tools?: string[] }[]; tools: string[] };
   /** Optional big numbers under the hero headline. */
@@ -297,6 +297,7 @@ export const caseStudies: CaseStudy[] = [
       lead: "The plays, **each one a GTM motion.**",
       plays: [
         { phase: "Outbound", channel: "My SF job search", did: "210 roles at 111 companies, scored A, B or C on fit and level, plus 54 people grouped by warm connection, each with a drafted opener.", result: "210", unit: "roles scored, 30 rated A" },
+        { phase: "Signals", channel: "Hiring signal scanner", did: "Reads Greenhouse, Lever and Ashby job boards and ranks companies by new roles, open GTM roles and the tools named in their job posts. Open source, Python standard library only.", result: "405", unit: "GTM roles found at 110 companies", href: "https://github.com/lucasxie6/hiring-signal-scanner", output: ["257  OpenAI     189 new  21 matching", "209  Samsara    110 new  28 matching", "176  Anthropic   91 new  25 matching", "165  Zscaler     47 new  36 matching", "147  Clera       88 new  13 matching"] },
         { phase: "Triage", channel: "Scout, the inbox sweep", did: "Reads Yoke email, Slack and Confluence five times every weekday, puts meetings on my calendar and files urgent asks as tasks.", result: "5×", unit: "sweeps every weekday" },
         { phase: "Drafts", channel: "Lindy and Xavi", did: "Draft LinkedIn and X posts every day and save them for me to edit. They never post on their own.", result: "", unit: "" },
         { phase: "Follow-ups", channel: "Hector", did: "Adds new HeyReach follow-up leads to my list, so replies get answered.", result: "", unit: "" },

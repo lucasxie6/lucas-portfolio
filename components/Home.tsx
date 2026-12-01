@@ -833,6 +833,7 @@ const AGENTS = [
   { name: "Fern", job: "refreshes the comparison pages", when: "monthly" },
   { name: "Beacon", job: "checks career pages against job boards", when: "daily" },
   { name: "Lindy", job: "drafts LinkedIn posts, never posts them", when: "daily" },
+  { name: "Scanner", job: "reads 110 job boards and ranks GTM buying signals", when: "on demand" },
 ];
 
 function BlueGlass({ children }: { children: React.ReactNode }) {
@@ -1311,7 +1312,7 @@ const ARCHIVE_SPEC: Spec = { id: "archive", label: "Archive layout", target: "#a
 
 // Footer records: uneven sizes, tilts and gaps on purpose, so the pile looks dropped, not laid out.
 // The lucas os card's terminal: a few of the real named agents and their jobs.
-const TERM_AGENTS = [["Scout", "yoke inbox sweep"], ["Lindy", "linkedin drafts"], ["Hector", "heyreach follow-ups"], ["Beacon", "career pages check"]];
+const TERM_AGENTS = [["Scout", "yoke inbox sweep"], ["Lindy", "linkedin drafts"], ["Hector", "heyreach follow-ups"], ["Beacon", "career pages check"], ["Scanner", "gtm buying signals"]];
 
 const FOOTER_RECORDS = [
   { src: "/covers/charli-xcx-brat.jpg", rot: "-8deg", cls: "w-20 md:w-[8vw] left-[1%] top-[34%] md:top-[30%]" },
