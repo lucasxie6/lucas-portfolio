@@ -25,7 +25,7 @@ export interface Item {
   italic?: boolean;
   chipBg: string;
   chipFg: string;
-  art?: "useno" | "sponty" | "alvarez" | "grove";
+  art?: "useno" | "sponty" | "alvarez" | "grove" | "yoke";
   disc?: string;
   /** What the project is, shown as a small icon beside the name on the homepage. */
   platform?: "web" | "mobile";
@@ -47,6 +47,7 @@ function Sparkle({ className = "" }: { className?: string }) {
 export function CoverArt({ it }: { it: Item }) {
   if (it.art === "useno") return <UsenoMark className="w-full h-full" />;
   if (it.art === "sponty") return <Sparkle className="w-full h-full" />;
+  if (it.art === "yoke") return <PipelineMark className="w-full h-full" />;
   if (it.art === "grove") {
     return (
       <span
@@ -78,6 +79,24 @@ export function CoverArt({ it }: { it: Item }) {
     );
   }
   return <>{it.title}</>;
+}
+
+// The yoke cover: many thin inputs routing into one node and out as one line, like a GTM pipeline.
+function PipelineMark({ className = "" }: { className?: string }) {
+  const ys = [26, 36, 46, 56, 66, 76];
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true" fill="none" stroke="#E8F0EA" strokeWidth={0.9} strokeLinecap="round">
+      {ys.map((y) => (
+        <g key={y}>
+          <circle cx={18} cy={y} r={1.6} fill="#E8F0EA" stroke="none" />
+          <path d={`M20 ${y}H38C46 ${y} 46 51 56 51`} opacity={0.7} />
+        </g>
+      ))}
+      <path d="M60 51H84" />
+      <circle cx={58} cy={51} r={3.2} fill="#C8F169" stroke="none" />
+      <circle cx={84} cy={51} r={1.6} fill="#E8F0EA" stroke="none" />
+    </svg>
+  );
 }
 
 // The useno "U": two rounded strokes that curl in toward each other.
@@ -125,6 +144,8 @@ export const items: Item[] = [
   { name: "underworld", kind: "lab", href: "/play/the-underworld", bg: "#83C8C4", fg: "#111827", title: "the\nunderworld", font: SERIF, size: 40, italic: true, chipBg: dark, chipFg: "#111827" },
   { name: "say hi", kind: "contact", href: EMAIL, bg: "#D9263D", fg: "#FFFFFF", title: "hi.", font: ARCHIVO, size: 84, chipBg: light, chipFg: "#FFFFFF" },
   { name: "???", kind: "unreleased", href: "/play/unreleased", bg: "#8C8A85", fg: "#F3F4F6", title: "???", font: ARCHIVO, size: 64, chipBg: light, chipFg: "#F3F4F6" },
+  // Added last so the v2 archive homepage's slot indices stay as they were.
+  { name: "yoke", kind: "gtm engineering", href: "/work/yoke", bg: "#121815", fg: "#E8F0EA", title: "yoke", font: MONO, size: 40, chipBg: "rgba(232,240,234,0.14)", chipFg: "#E8F0EA", art: "yoke", disc: "#C8F169", platform: "web" },
 ];
 
 // A silver CD with the record's colour as its centre label.
@@ -137,5 +158,5 @@ export const discBackground = (it: Item) => {
 };
 
 // The five case studies, in the order they appear on the shelf.
-export const PROJECT_SLUGS = ["useno", "sponty", "spark", "grove", "alvarez"] as const;
+export const PROJECT_SLUGS = ["useno", "yoke", "sponty", "spark", "grove", "alvarez"] as const;
 export const itemBySlug = (slug: string) => items.find((it) => it.href === `/work/${slug}`);

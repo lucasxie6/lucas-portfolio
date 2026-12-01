@@ -1,5 +1,5 @@
-import OnRotation from "@/components/OnRotation";
+import Home from "@/components/Home";
 
-export default function Home() {
-  return <OnRotation />;
+export default function Page() {
+  return <Home />;
 }

@@ -1,11 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PhotoGallery, { type Photo } from "@/components/PhotoGallery";
-import PlayerFooter from "@/components/PlayerFooter";
-import { EMAIL, INBOX } from "@/components/records";
 import CoverStrip from "@/components/CoverStrip";
-import SideCovers, { type Cover } from "@/components/SideCovers";
-import { albumCovers } from "@/data/covers";
 import { PlayableCover, TrackRow, type Track } from "@/components/NowPlaying";
 
 // Photos live in /public/photos, shown in this order. Set `size` to "big" (full row), "wide" (half) or "small" (a
@@ -18,17 +14,9 @@ const photos: Photo[] = [
   { src: "/photos/photo-09.jpg", alt: "Lucas with friends by a window", size: "small" },
   { src: "/photos/photo-10.jpg", alt: "Mirror selfie", size: "small" },
   { src: "/photos/photo-11.jpg", alt: "Lucas and a friend on a couch", size: "small" },
-  { src: "/photos/photo-06.jpg", alt: "Lucas and a friend in a dorm hallway", size: "wide" },
-  { src: "/photos/photo-36.jpg", alt: "Lucas with Sydney and friends", size: "wide" },
   { src: "/photos/photo-13.jpg", alt: "Lucas with a group of friends", size: "big", ratio: 1076 / 580 },
 ];
 
-// Album covers and a few photos, hanging in the side margins on wide screens.
-const photoCovers = ["photo-23", "photo-29", "photo-34", "photo-31", "photo-26", "photo-30", "photo-22"].map((name) => `/photos/${name}.jpg`);
-// A photo after every seven or so covers.
-const covers: Cover[] = albumCovers
-  .flatMap((src, i) => (i % 7 === 6 && photoCovers[(i - 6) / 7] ? [src, photoCovers[(i - 6) / 7]] : [src]))
-  .map((src) => ({ src }));
 
 // Listening stats on the card at the top.
 const wrapped = {
@@ -114,19 +102,14 @@ const alsoOnRotation = [
   },
 ];
 
-const links = [
-  { label: "linkedin", href: "https://www.linkedin.com/in/lucas-xie-630238244" },
-  { label: "github", href: "https://github.com/lucasxie6-bit" },
-];
 
 export default function About() {
   return (
     <section className="relative overflow-x-clip pt-6 pb-2">
-      <SideCovers covers={covers} />
       <div className="max-w-[800px] mx-auto px-6">
         {/* Wrapped-style card: the cover on the left, listening stats on the right */}
         <h1 className="sr-only">hi, i&apos;m lucas.</h1>
-        <div className="rounded-lg bg-[#E0803F] p-4 md:p-5 flex flex-col md:flex-row gap-6 md:gap-7 text-[#111827]">
+        <div className="rounded-[22px] p-5 md:p-6 flex flex-col md:flex-row gap-6 md:gap-7 text-[#111827] shadow-[0_24px_48px_-32px_rgba(150,70,20,0.6)]" style={{ background: "var(--grain-soft), radial-gradient(90% 120% at 100% 0%, #F2A46C 0%, transparent 55%), radial-gradient(70% 90% at 0% 100%, #D9742F 0%, transparent 60%), #E0803F", backgroundSize: "140px, auto, auto, auto" }}>
           {/* Cover with the record sliding out from behind it */}
           <div className="relative w-[70%] md:w-[250px] shrink-0 aspect-square md:mr-[92px]">
             <div
@@ -148,17 +131,24 @@ export default function About() {
           </div>
 
           <div className="flex-1 grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-8 content-between pt-1">
-            <StatList label="top artists" items={wrapped.artists} />
-            <StatList label="top songs" items={wrapped.songs} />
-            <BigStat label="year" value={wrapped.year} />
+            <StatList label="top artists" items={wrapped.artists.slice(0, 3)} />
+            <StatList label="top songs" items={wrapped.songs.slice(0, 3)} />
             <BigStat label="top genre" value={wrapped.genre} />
           </div>
         </div>
 
         <div className="mt-12 space-y-5 text-[19px] md:text-[20px] leading-[1.65] text-[#2B303A]">
           <p>
-            i design apps and websites. i like when something useful still has a bit of personality. right now i&apos;m
-            working on useno, an internship discovery platform.
+            i build gtm systems, and design the products they feed. right now i&apos;m on the gtm team at yoke, building
+            the content pipelines, agents and tracking behind its pipeline, and running useno, an internship discovery
+            platform with 1,100+ users.
+          </p>
+          <p>
+            i like when something useful still has a bit of personality.{" "}
+            <a href="/resume.pdf" target="_blank" rel="noopener" className="underline underline-offset-4 decoration-[#C9CDD4] hover:decoration-[#111827]">
+              here&apos;s my resume
+            </a>
+            .
           </p>
           <p>
             i&apos;m a huge pop fan, especially the unpolished, unglamorous side of it. it shapes a lot of how i design.
@@ -180,7 +170,7 @@ export default function About() {
             </Link>
           </div>
 
-          <div className="rounded-lg bg-gradient-to-br from-[#2A3558] to-[#1F2945] p-5 md:p-6 flex flex-col md:flex-row md:items-end gap-6 md:gap-8 text-white">
+          <div className="rounded-[22px] p-5 md:p-6 flex flex-col md:flex-row md:items-end gap-6 md:gap-8 text-white" style={{ background: "var(--grain-soft), radial-gradient(80% 120% at 100% 0%, #3A4878 0%, transparent 60%), linear-gradient(135deg, #2A3558, #1F2945)", backgroundSize: "120px, auto, auto" }}>
             <div className="flex items-end gap-5 md:gap-6 flex-1 min-w-0">
               <div className="relative w-[120px] md:w-[160px] shrink-0 aspect-square overflow-hidden bg-[#36426B] shadow-[0_16px_30px_-16px_rgba(0,0,0,0.6)]">
                 <Image
@@ -224,39 +214,11 @@ export default function About() {
         <PhotoGallery photos={photos} />
       </section>
 
-      {/* Contact on phones, where the player bar is too narrow for the links: a bonus-track listing, styled like the
-          favourites card above */}
-      <section aria-labelledby="contact-heading" className="md:hidden max-w-[800px] mx-auto px-6 mt-16">
-        <h2 id="contact-heading" className="mb-4 text-[17px] font-bold text-[#111827]">
-          bonus tracks
-        </h2>
-        <div className="rounded-lg bg-gradient-to-br from-[#2A3558] to-[#1F2945] p-5 text-white">
-          <p className="font-[family-name:var(--font-archivo)] text-[30px] leading-none tracking-[-0.03em]">say hi.</p>
-          <p className="mt-2 text-[14px] text-white/85">it goes straight to my inbox</p>
-          <ol className="mt-5 border-t border-white/10">
-            {[{ label: INBOX, href: `${EMAIL}?subject=hi`, external: false }, ...links.map((l) => ({ ...l, external: true }))].map((row, i) => (
-              <li key={row.label} className="border-b border-white/10 last:border-b-0">
-                <a
-                  href={row.href}
-                  {...(row.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex items-center py-3 hover:text-white/80"
-                >
-                  <span className="w-7 font-[family-name:var(--font-dm-mono)] text-[12px] text-white/45">{pad(i + 1)}</span>
-                  <span className="min-w-0 flex-1 truncate text-[14px] font-bold">{row.label}</span>
-                  <span aria-hidden="true" className="text-white/45">↗</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
 
-      <PlayerFooter links={links} className="mt-16 md:mt-20" />
     </section>
   );
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 function StatList({ label, items }: { label: string; items: string[] }) {
   return (
@@ -266,7 +228,7 @@ function StatList({ label, items }: { label: string; items: string[] }) {
         {items.map((item, i) => (
           <li key={i} className="flex items-baseline gap-2 sm:gap-3">
             <span className="w-2 text-[11px] text-[#111827]/55">{i + 1}</span>
-            <span className="text-[13px] min-[380px]:text-[14px] sm:text-[15px] font-bold leading-tight whitespace-nowrap">{item}</span>
+            <span className="text-[13px] min-[380px]:text-[14px] sm:text-[15px] font-semibold leading-tight whitespace-nowrap">{item}</span>
           </li>
         ))}
       </ol>
@@ -278,7 +240,7 @@ function BigStat({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-[12px] text-[#111827]/75">{label}</p>
-      <p className="mt-1 font-[family-name:var(--font-archivo)] text-[34px] md:text-[42px] leading-none tracking-[-0.03em]">{value}</p>
+      <p className="mt-1 font-[family-name:var(--font-archivo)] text-[28px] md:text-[34px] leading-none tracking-[-0.03em]">{value}</p>
     </div>
   );
 }

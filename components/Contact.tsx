@@ -63,7 +63,7 @@ export default function Contact() {
             <ExternalLink href="https://www.linkedin.com/in/lucas-xie-630238244">
               LinkedIn
             </ExternalLink>
-            <ExternalLink href="https://github.com/lucasxie6-bit">
+            <ExternalLink href="https://github.com/lucasxie6">
               GitHub
             </ExternalLink>
           </div>

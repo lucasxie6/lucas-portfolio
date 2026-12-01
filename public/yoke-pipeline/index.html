@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yoke content pipeline</title>
+<style>
+/* One 1440x810 frame scaled to fit the window: the content pipeline built at Yoke, drawn as nodes with the tool
+   each step runs on, and a lime dot travelling through it on a loop. */
+:root{--bg:#121815;--line:rgba(232,240,234,.28);--ink:#E8F0EA;--mute:rgba(232,240,234,.6);--lime:#C8F169;--card:#1A221E;--f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;font-family:var(--f);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1440px;height:810px;transform-origin:center}
+svg{position:absolute;inset:0}
+.node{position:absolute;width:236px;padding:18px 20px;border:1px solid rgba(232,240,234,.16);border-radius:14px;background:var(--card);color:var(--ink)}
+.node b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.node span{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--mute)}
+.tag{display:inline-block;margin-top:12px;padding:3px 9px;border-radius:999px;font:500 12px/1.4 ui-monospace,Menlo,monospace;color:var(--bg);background:var(--ink)}
+.node.out{border-color:var(--lime)}
+.node.out .tag{background:var(--lime)}
+.done{position:absolute;top:-11px;right:14px;padding:2px 8px;border-radius:999px;font:600 11px/1.5 var(--f);background:var(--lime);color:var(--bg);opacity:0;transition:opacity .4s}
+.node.lit .done{opacity:1}
+.title{position:absolute;left:80px;top:64px;color:var(--ink);font-size:30px;font-weight:600;letter-spacing:-.02em}
+.title small{display:block;margin-top:8px;font-size:16px;font-weight:400;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.pulse{display:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <p class="title">Competitor research → live pages<small>The content pipeline, every claim sourced</small></p>
+  <svg viewBox="0 0 1440 810" aria-hidden="true">
+    <path id="p" d="M316 420H380M616 420H680M916 420H980M1216 420H1260" stroke="var(--line)" stroke-width="2" fill="none"/>
+    <path d="M1260 420V560" stroke="var(--line)" stroke-width="2" fill="none"/>
+    <path d="M498 470V560Q498 600 538 600H760Q798 600 798 560V470" stroke="var(--line)" stroke-width="2" fill="none" stroke-dasharray="4 6"/>
+    <circle class="pulse" id="dot" r="7" fill="var(--lime)" cx="316" cy="420"/>
+  </svg>
+  <div class="node" style="left:80px;top:350px"><span class="done">done</span><b>Research</b><span>Competitor pricing, features and reviews</span><i class="tag">Claude · web</i></div>
+  <div class="node" style="left:380px;top:350px"><span class="done">done</span><b>Fact ledger</b><span>Every claim with a source and a date</span><i class="tag">sourced</i></div>
+  <div class="node" style="left:680px;top:350px"><span class="done">done</span><b>Draft</b><span>Page written from the ledger, house voice</span><i class="tag">template</i></div>
+  <div class="node" style="left:980px;top:350px"><span class="done">done</span><b>Fact check</b><span>An agent checks each claim against the ledger</span><i class="tag">agent</i></div>
+  <div class="node out" style="left:1124px;top:560px;width:236px"><b>50+ pages live</b><span>Comparison and alternatives pages, in search and AI answers</span><i class="tag">shipped</i></div>
+  <p style="position:absolute;left:548px;top:618px;font:500 13px/1.4 ui-monospace,Menlo,monospace;color:var(--mute)">failed claims go back to research</p>
+</div>
+<script>
+const stage=document.getElementById('stage');
+const fit=()=>{const s=Math.min(innerWidth/1440,innerHeight/810);stage.style.transform=`translate(-50%,-50%) scale(${s})`};
+fit();addEventListener('resize',fit);
+// The dot walks the four hops; each node lights "done" as the dot leaves it, then everything resets.
+const xs=[316,380,616,680,916,980,1216,1260],nodes=[...document.querySelectorAll('.node')],dot=document.getElementById('dot');
+let t=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(()=>{
+    t=(t+1)%90;
+    const hop=Math.min(Math.floor(t/18),4),f=(t%18)/18;
+    nodes.forEach((n,i)=>n.classList.toggle('lit',i<hop||(i===4&&hop===4)));
+    if(hop<4){dot.setAttribute('cx',xs[hop*2]+(xs[hop*2+1]-xs[hop*2])*f);dot.setAttribute('cy',420)}
+    else{dot.setAttribute('cx',1260);dot.setAttribute('cy',420+140*f)}
+  },60);
+}
+</script>
+</body>
+</html>

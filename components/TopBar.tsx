@@ -21,6 +21,9 @@ export default function TopBar({ className = "" }: { className?: string }) {
             {label}
           </Link>
         ))}
+        <a href="/resume.pdf" target="_blank" rel="noopener" className="-my-2 py-2 hover:!text-[#8B919C] transition-colors">
+          resume ↗
+        </a>
         <a href={EMAIL} className="-my-2 py-2 hover:!text-[#8B919C] transition-colors">
           say hi ↗
         </a>

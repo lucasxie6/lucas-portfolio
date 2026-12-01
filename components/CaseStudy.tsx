@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
+import { CaseDock, HeroVisual, HeroStats, GtmPlays, BetVisual, SystemLayers, GtmMotions } from "@/components/CaseGtm";
+import { SiteNav } from "@/components/NavVariants";
 import SpontyMap from "@/components/SpontyMap";
 import GroveDots from "@/components/GroveDots";
 import AlvarezHero from "@/components/AlvarezHero";
@@ -34,6 +35,8 @@ const SOFT = "#F5F7FA";
 
 const LABELS: Record<string, string> = {
   intro: "Overview",
+  gtm: "GTM motion",
+  system: "The system",
   overview: "Context",
   research: "Research",
   exploration: "Design Exploration",
@@ -1265,16 +1268,18 @@ export default function CaseStudy({ study }: { study: Study }) {
   const tint = study.tint ?? study.accent;
   const wash = study.wash ?? SPONTY_WASH;
   const labelOf = (id: string) => study.labels?.[id] ?? LABELS[id];
-  const showGallery = study.gallery.length > 0 || !!study.galleryArt || (!study.heroScreens && !study.heroImage && !study.heroEmbed && !study.heroArt);
+  const showGallery = study.gallery.length > 0 || !!study.galleryArt || (!study.heroScreens && !study.heroImage && !study.heroEmbed && !study.heroArt && !study.gtm);
   const sections = [
     "intro",
     "overview",
+    ...(study.gtm ? ["gtm"] : []),
+    ...(study.system ? ["system"] : []),
     ...(study.research ? ["research"] : []),
     ...(study.exploration ? ["exploration"] : []),
     ...(study.solution.length ? ["solution"] : []),
     ...(study.decisions ? ["decisions"] : []),
     "role",
-    "outcome",
+    ...(study.hideOutcome ? [] : ["outcome"]),
     ...(showGallery ? ["gallery"] : []),
   ];
 
@@ -1309,7 +1314,7 @@ export default function CaseStudy({ study }: { study: Study }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [study.slug]);
 
-  const back = `/play/${study.slug}`;
+  const back = "/#work";
   const showBar = !wide && pastTitle;
 
   // The floating bar scrolls sideways when it can't fit: fade whichever edge has more behind it,
@@ -1340,7 +1345,7 @@ export default function CaseStudy({ study }: { study: Study }) {
   return (
     <div className="min-h-screen bg-white font-[family-name:var(--font-dm-sans)]" style={{ color: INK }}>
       {/* Header */}
-      <SiteHeader workHref={back} className="h-[64px] md:h-[80px] px-6 md:px-8" />
+      <SiteNav />
 
       {/* Smaller screens: a floating pill bar once you're past the title */}
       <nav
@@ -1377,8 +1382,8 @@ export default function CaseStudy({ study }: { study: Study }) {
         {/* Wide screens: back to the work carousel, then the sections */}
         <aside className="hidden lg:block">
           <nav aria-label="On this page" className="sticky top-[88px]">
-            <Link href={back} className="text-[12px] hover:opacity-70 transition-opacity" style={{ color: MUTED }}>
-              All work
+            <Link href={back} className="text-[13px] hover:opacity-70 transition-opacity" style={{ color: MUTED }}>
+              ← Home
             </Link>
             <ol className="m-0 mt-12 p-0 list-none space-y-2.5">
               {sections.map((id) => (
@@ -1404,7 +1409,7 @@ export default function CaseStudy({ study }: { study: Study }) {
 
         <main>
           <Link href={back} className="lg:hidden inline-block mb-6 text-[13px]" style={{ color: MUTED }}>
-            ← All work
+            ← Home
           </Link>
 
           {/* Product shot */}
@@ -1413,7 +1418,11 @@ export default function CaseStudy({ study }: { study: Study }) {
               <div className="relative aspect-video overflow-hidden rounded-[8px]">
                 {study.heroArt === "sponty-map" ? <SpontyMap /> : study.heroArt === "alvarez-hoodie" ? <AlvarezHero /> : study.heroArt === "spark-phone" ? <SparkHero /> : <GroveDots />}
               </div>
-            ) : study.heroEmbed ? (
+            ) : study.heroEmbed || study.gtm ? (
+              study.gtm ? (
+                <HeroVisual
+                  slug={study.slug}
+                  before={study.heroEmbed &&
               <div className="relative aspect-video overflow-hidden rounded-[8px] bg-[#2a55c9]">
                 <iframe
                   src={study.heroEmbed.src}
@@ -1423,6 +1432,19 @@ export default function CaseStudy({ study }: { study: Study }) {
                   className="absolute inset-0 size-full border-0 pointer-events-none"
                 />
               </div>
+                  }
+                />
+              ) : (
+              <div className="relative aspect-video overflow-hidden rounded-[8px] bg-[#2a55c9]">
+                <iframe
+                  src={study.heroEmbed!.src}
+                  title={study.heroEmbed!.title}
+                  loading="lazy"
+                  tabIndex={-1}
+                  className="absolute inset-0 size-full border-0 pointer-events-none"
+                />
+              </div>
+              )
             ) : study.heroScreens ? (
               <div className="flex items-center justify-center gap-[3.5%] aspect-video px-[4%] py-[2%]">
                 {study.heroScreens.map((screen) => (
@@ -1444,6 +1466,7 @@ export default function CaseStudy({ study }: { study: Study }) {
           </div>
 
           {/* Overview: name, line, details */}
+          {study.gtm && <CaseDock slug={study.slug} />}
           <section id="intro" aria-labelledby="intro-title" className="scroll-mt-24 mt-10 md:mt-14">
             <h1
               id="intro-title"
@@ -1469,13 +1492,31 @@ export default function CaseStudy({ study }: { study: Study }) {
               </a>
             )}
 
+            {study.heroStats && (
+              <HeroStats
+                stats={study.heroStats}
+                before={
+              <dl className="cs-stats m-0 mt-8 flex flex-wrap gap-x-8 md:gap-x-10 gap-y-4">
+                {study.heroStats.map((st) => (
+                  <div key={st.label} className="flex flex-col-reverse">
+                    <dt className="mt-1 text-[12.5px]" style={{ color: MUTED }}>{st.label}</dt>
+                    <dd className="m-0 text-[22px] md:text-[26px] leading-none font-semibold tracking-[-0.03em]" style={{ color: INK }}>{st.value}</dd>
+                  </div>
+                ))}
+              </dl>
+                }
+              />
+            )}
+
+            {study.gtm && <GtmMotions plays={study.gtm.plays} tint={tint} />}
+
             {/* Role, timeline and platform, each with its label */}
             <dl className="m-0 mt-6 flex flex-wrap gap-x-9 md:gap-x-12 gap-y-4">
               {(
                 [
                   ["Role", study.meta.role],
                   ["Timeline", study.meta.timeline],
-                  ["Platform", study.meta.platform],
+                  [study.gtm ? "Channels" : "Platform", study.meta.platform],
                 ] as const
               ).map(([label, value]) => (
                 <div key={label}>
@@ -1520,12 +1561,30 @@ export default function CaseStudy({ study }: { study: Study }) {
                 study.overviewLead && <Lead tint={tint}>{study.overviewLead}</Lead>
               )}
               {study.overviewVisual === "chat" || study.overviewVisual === "receipt" || study.overviewVisual === "brief" || study.overviewVisual === "spark-compare" ? null : study.overviewVisual === "before-after" ? (
-                <BeforeAfter
-                  accent={study.accent}
-                  description={[study.overview].flat().map((c) => (typeof c === "string" ? c : `${c.label}: ${c.text}`)).join(" ")}
-                />
+<>
+                {study.gtm ? (
+                  <BetVisual
+                    slug={study.slug}
+                    before={
+                      <BeforeAfter
+                        accent={study.accent}
+                        description={[study.overview].flat().map((c) => (typeof c === "string" ? c : `${c.label}: ${c.text}`)).join(" ")}
+                      />
+                    }
+                  />
+                ) : (
+                  <BeforeAfter
+                    accent={study.accent}
+                    description={[study.overview].flat().map((c) => (typeof c === "string" ? c : `${c.label}: ${c.text}`)).join(" ")}
+                  />
+                )}
+                {study.gtm && typeof study.overview === "string" && <Prose>{study.overview}</Prose>}
+                </>
               ) : typeof study.overview === "string" ? (
-                <Prose>{study.overview}</Prose>
+                <>
+                  {study.gtm && <BetVisual slug={study.slug} before={null} />}
+                  <Prose>{study.overview}</Prose>
+                </>
               ) : study.overview.every((c) => typeof c === "string") ? (
                 (study.overview as string[]).map((para) => <Prose key={para}>{para}</Prose>)
               ) : (
@@ -1543,6 +1602,67 @@ export default function CaseStudy({ study }: { study: Study }) {
                 </div>
               )}
             </section>
+
+            {study.gtm && (
+              <section id="gtm" aria-labelledby="gtm-title" className="scroll-mt-24 mt-20 md:mt-24">
+                <Label id="gtm" text={labelOf("gtm")} tint={tint} n={sections.indexOf("gtm")} />
+                <Lead tint={tint}>{study.gtm.lead}</Lead>
+                <GtmPlays
+                  plays={study.gtm.plays}
+                  tint={tint}
+                  before={
+                <ol className="m-0 mt-10 p-0 list-none border-t border-[#E5E7EB]">
+                  {study.gtm.plays.map((p, i) => (
+                    <li key={p.channel} className="grid grid-cols-[28px_1fr] md:grid-cols-[40px_1fr_200px] gap-x-4 gap-y-3 border-b border-[#E5E7EB] py-6 md:py-7">
+                      <span className="font-[family-name:var(--font-dm-mono)] text-[12px] pt-1" style={{ color: FAINT }}>{String(i + 1).padStart(2, "0")}</span>
+                      <div>
+                        {p.phase && <p className="m-0 mb-1 font-[family-name:var(--font-dm-mono)] text-[11px] uppercase tracking-[0.12em]" style={{ color: tint }}>{p.phase}</p>}
+                        <p className="m-0 text-[18px] md:text-[20px] font-medium tracking-[-0.015em]" style={{ color: INK }}>{p.channel}</p>
+                        <p className="m-0 mt-2 text-[15px] md:text-[16px] leading-[1.55] max-w-[520px]" style={{ color: "#4B5563" }}>{p.did}</p>
+                      </div>
+                      <div className={`col-start-2 md:col-start-auto md:text-right ${p.result ? "" : "hidden md:block"}`}>
+                        {p.result && <p className="m-0 text-[30px] md:text-[40px] leading-none font-semibold tracking-[-0.04em]" style={{ color: tint }}>{p.result}</p>}
+                        {p.unit && <p className="m-0 mt-1.5 text-[13px]" style={{ color: FAINT }}>{p.unit}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                  }
+                />
+              </section>
+            )}
+            {study.system && (
+              <section id="system" aria-labelledby="system-title" className="scroll-mt-24 mt-20 md:mt-24">
+                <Label id="system" text={labelOf("system")} tint={tint} n={sections.indexOf("system")} />
+                <Lead tint={tint}>{study.system.lead}</Lead>
+                <SystemLayers steps={study.system.steps} tint={tint} before={
+                <ol className="m-0 mt-10 p-0 list-none grid gap-3 md:grid-cols-3">
+                  {study.system.steps.map((st, i) => (
+                    <li key={st.label} className="relative flex flex-col rounded-[20px] p-5 md:p-6" style={{ background: SOFT }}>
+                      {st.layer && (
+                        <p className="m-0 font-[family-name:var(--font-dm-mono)] text-[11px] uppercase tracking-[0.12em]" style={{ color: tint }}>
+                          {String(i + 1).padStart(2, "0")} · {st.layer}
+                        </p>
+                      )}
+                      <p className={`m-0 mt-4 leading-none font-semibold tracking-[-0.04em] whitespace-nowrap ${/[a-z]/i.test(st.n) ? "text-[20px] md:text-[24px]" : "text-[32px] md:text-[40px]"}`} style={{ color: INK }}>{st.n}</p>
+                      <p className="m-0 mt-2 text-[14px] leading-[1.5]" style={{ color: MUTED }}>{st.label}</p>
+                      {st.tools && (
+                        <div className="mt-auto pt-5 flex flex-wrap gap-1.5">
+                          {st.tools.map((t) => <span key={t} className="rounded-full bg-white px-2.5 py-1 text-[12px]" style={{ color: INK }}>{t}</span>)}
+                        </div>
+                      )}
+                      {i < study.system!.steps.length - 1 && <span aria-hidden="true" className="hidden md:block absolute -right-[11px] top-1/2 -translate-y-1/2 z-10 text-[16px]" style={{ color: FAINT }}>→</span>}
+                    </li>
+                  ))}
+                </ol>
+                } />
+                {study.system.tools.length > 0 && (
+                  <p className="m-0 mt-6 font-[family-name:var(--font-dm-mono)] text-[12px] leading-[1.8]" style={{ color: MUTED }}>
+                    {study.system.tools.join("  ·  ")}
+                  </p>
+                )}
+              </section>
+            )}
 
             {study.research && (
               <section id="research" aria-labelledby="research-title" className="scroll-mt-24 mt-20 md:mt-24">
@@ -1715,8 +1835,10 @@ export default function CaseStudy({ study }: { study: Study }) {
                       {item.embed ? (
                         <EmbedFrame src={item.embed} title={item.title} />
                       ) : item.src ? (
-                        <div className="relative aspect-[4/3] overflow-hidden rounded-[10px]" style={{ background: SOFT }}>
-                          <Image src={item.src} alt={item.visual ?? item.title} fill className="object-cover" sizes="(max-width: 640px) 100vw, 360px" />
+                        <div className="rounded-[20px] p-2.5 md:p-3" style={{ background: "linear-gradient(155deg, #F4F7FE 0%, #E8EEFB 100%)" }}>
+                          <div className="relative aspect-[4/3] overflow-hidden rounded-[13px] bg-white shadow-[0_14px_30px_-20px_rgba(27,45,88,0.35)]">
+                            <Image src={item.src} alt={item.visual ?? item.title} fill className="object-cover object-top" sizes="(max-width: 640px) 100vw, 420px" />
+                          </div>
                         </div>
                       ) : (
                         // Waiting on a real screenshot.
@@ -1792,6 +1914,7 @@ export default function CaseStudy({ study }: { study: Study }) {
               )}
             </section>
 
+            {!study.hideOutcome && (
             <section
               id="outcome"
               aria-labelledby="outcome-title"
@@ -1885,6 +2008,7 @@ export default function CaseStudy({ study }: { study: Study }) {
                 <Prose>{study.outcome}</Prose>
               )}
             </section>
+            )}
 
             {showGallery && (
               study.galleryArt === "alvarez-reel" ? (

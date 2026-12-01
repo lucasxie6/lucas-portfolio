@@ -11,6 +11,7 @@ import {
   DM_Mono,
   DM_Sans,
   Instrument_Serif,
+  Instrument_Sans,
   Courier_Prime,
   Archivo,
   Fredoka,
@@ -106,6 +107,13 @@ const courierPrime = Courier_Prime({
   display: "swap",
 });
 
+// Yoke's brand font, for the Yoke card on the homepage.
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument",
   subsets: ["latin"],
@@ -132,10 +140,10 @@ const baloo = Baloo_2({
 export const metadata: Metadata = {
   metadataBase: new URL("https://lucasxie.me"),
   title: "Lucas Xie",
-  description: "Lucas Xie designs apps and websites. Case studies from useno, sponty, spark, grove and alvarez.",
+  description: "Lucas Xie builds GTM systems and designs the products they feed. Work from yoke, useno, sponty, spark, grove and alvarez.",
   openGraph: {
     title: "Lucas Xie",
-    description: "i design apps and websites.",
+    description: "i build gtm systems, and design the products they feed.",
     url: "/",
     siteName: "Lucas Xie",
     type: "website",
@@ -152,7 +160,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${cormorant.variable} ${fraunces.variable} ${nunito.variable} ${archivoBlack.variable} ${bungee.variable} ${dmMono.variable} ${dmSans.variable} ${instrumentSerif.variable} ${courierPrime.variable} ${archivoVar.variable} ${fredoka.variable} ${dancingScript.variable} ${baloo.variable} h-full`}
+      className={`${inter.variable} ${cormorant.variable} ${fraunces.variable} ${nunito.variable} ${archivoBlack.variable} ${bungee.variable} ${dmMono.variable} ${dmSans.variable} ${instrumentSerif.variable} ${instrumentSans.variable} ${courierPrime.variable} ${archivoVar.variable} ${fredoka.variable} ${dancingScript.variable} ${baloo.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -12,6 +12,9 @@ export type Photo = {
 
 type Tile = { photo: Photo; span: number };
 
+// A grainy, print-like border around each photo.
+const FRAME = { background: "var(--grain-strong), linear-gradient(180deg, #E6E8EC, #F2F3F5)", backgroundSize: "110px, auto" };
+
 // Packs photos into rows of `cols` columns, in order. A photo that doesn't fit starts a new row, and any row left
 // short is filled by widening its tiles, so every row ends flush.
 function pack(photos: Photo[], cols: number): Tile[][] {
@@ -68,9 +71,10 @@ function Grid({
             {row.map(({ photo, span }) => (
               <figure
                 key={photo.src}
-                className="relative m-0 overflow-hidden bg-[#2B2F36]"
-                style={{ gridColumn: `span ${span} / span ${span}` }}
+                className="relative m-0 overflow-hidden rounded-[8px]"
+                style={{ gridColumn: `span ${span} / span ${span}`, ...FRAME }}
               >
+                <span className="absolute inset-[6px] overflow-hidden rounded-[3px] bg-[#2B2F36]">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
@@ -79,6 +83,7 @@ function Grid({
                   style={{ objectPosition: photo.focus ?? "50% 35%" }}
                   sizes={`(max-width: 768px) ${Math.round((span / cols) * 100)}vw, ${Math.round((span / cols) * 760)}px`}
                 />
+                </span>
               </figure>
             ))}
           </div>
@@ -91,7 +96,8 @@ function Grid({
 // A featured photo: full row width, cropped only lightly so the whole moment fits.
 function Featured({ photo }: { photo: Photo }) {
   return (
-    <figure className="relative m-0 overflow-hidden bg-[#2B2F36]" style={{ aspectRatio: Math.max(photo.ratio ?? 4 / 3, 3 / 2) }}>
+    <figure className="relative m-0 overflow-hidden rounded-[8px]" style={{ aspectRatio: Math.max(photo.ratio ?? 4 / 3, 3 / 2), ...FRAME }}>
+      <span className="absolute inset-[7px] overflow-hidden rounded-[3px] bg-[#2B2F36]">
       <Image
         src={photo.src}
         alt={photo.alt}
@@ -100,6 +106,7 @@ function Featured({ photo }: { photo: Photo }) {
         style={{ objectPosition: photo.focus ?? "50% 30%" }}
         sizes="(max-width: 800px) 100vw, 760px"
       />
+      </span>
     </figure>
   );
 }

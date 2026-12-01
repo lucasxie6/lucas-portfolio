@@ -24,6 +24,9 @@ export default function SiteHeader({
         <Link href="/about" aria-current={active === "about" ? "page" : undefined} className={`${tone("about")} hover:opacity-70 transition-opacity`}>
           About
         </Link>
+        <a href="/resume.pdf" target="_blank" rel="noopener" className="text-[#6B7280] hover:opacity-70 transition-opacity">
+          Resume
+        </a>
         <a href={EMAIL} className="text-[#6B7280] hover:opacity-70 transition-opacity">
           Contact
         </a>

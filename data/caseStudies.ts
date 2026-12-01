@@ -39,6 +39,14 @@ export interface CaseStudy {
   heroEmbed?: { src: string; title: string };
   /** An optional headline shown above the overview paragraph; **double asterisks** pick words out in the tint. */
   overviewLead?: string;
+  /** Optional "GTM motion" section shown first: each channel, what I did, and what it produced (real numbers only). */
+  gtm?: { lead: string; plays: { phase?: string; channel: string; did: string; result: string; unit: string }[] };
+  /** Optional "The system" section: the engine behind the GTM, as a few numbered steps and the tools used. */
+  system?: { lead: string; steps: { n: string; label: string; layer?: string; tools?: string[] }[]; tools: string[] };
+  /** Optional big numbers under the hero headline. */
+  heroStats?: { value: string; label: string }[];
+  /** Skip the Outcome section (when the hero numbers and GTM section already carry the results). */
+  hideOutcome?: boolean;
   /** One paragraph, or a pair of short labelled cards (the problem, then what was built). */
   overview: string | string[] | { label: string; text: string }[];
   /** Show a drawn before/after in place of the overview text (the text stays as its description for screen readers). */
@@ -122,73 +130,200 @@ export const caseStudies: CaseStudy[] = [
     tint: "#5A6E9F",
     kind: "startup",
     year: "2026",
-    line: "Internship discovery and application tracking, in one place.",
-    headline: "Find and track internships **in one place.**",
+    line: "A student internship product and the go-to-market behind it: Reddit, a public GitHub list, daily alerts and B2B outbound.",
+    headline: "How useno got to **1,100+ students.**",
     liveUrl: "https://useno.app",
-    meta: { role: "Founder, designer, developer", timeline: "June 2026 – present", platform: "Responsive web app" },
+    meta: { role: "Founder: go-to-market, growth and product", timeline: "June 2026 – present", platform: "Reddit, GitHub list, email alerts, Clay, Apollo, Instantly, HeyReach" },
     heroEmbed: { src: "/useno-spotlight/index.html", title: "Animated walkthrough of the useno.app homepage" },
-    overviewLead: "The right roles were buried in **the wrong ones.**",
-    overviewVisual: "before-after",
-    overview: [
-      { label: "The problem", text: "Job boards gave me hundreds of listings, but finding ones I actually qualified for was another story." },
-      {
-        label: "What I built",
-        text: "useno surfaces student-relevant internships directly from company career pages, with saving and application tracking in one place.",
-      },
+    heroStats: [
+      { value: "1,100+", label: "students signed up" },
+      { value: "~100", label: "weekly active users" },
+      { value: "$200", label: "first revenue" },
     ],
-    problem: "How might students find internships they **qualify for**, before they **close**?",
-    research: {
-      lead: "More listings didn't mean **better opportunities.**",
-      paragraphs: [
-        "I looked at how job boards surface internships, judging relevance, eligibility and fit for experience.",
+    labels: { overview: "The bet", decisions: "The product", role: "Role and what's next" },
+    hideOutcome: true,
+    system: {
+      lead: "Clean data, then research, **then action.**",
+      steps: [
+        { layer: "Clean data", n: "5,400+", label: "live roles, pulled and normalised from ~2,500 company career pages across 6 job-board systems", tools: ["Greenhouse", "Lever", "Ashby", "SmartRecruiters", "Supabase"] },
+        { layer: "Research and enrichment", n: "1,574", label: "SF and NYC companies scanned for hiring signals and enriched into lists for recruiting agencies", tools: ["Clay", "Apollo", "Grok"] },
+        { layer: "Action", n: "105+", label: "outbound targets: 75+ recruiting agencies and 30+ Canadian universities, plus daily alerts to 750+ students", tools: ["Instantly", "HeyReach", "email alerts"] },
       ],
-      chart: {
-        title: "Which listings say who can apply?",
-        note: "First page of results for “software engineering intern, New York”.",
-        rows: [
-          { name: "LinkedIn", logo: "linkedin", hits: 2, total: 25 },
-          { name: "Simplify", logo: "simplify", hits: 0, total: 21 },
-        ],
-      },
-      insight: "Students don't need more listings. They need a better way to find the right ones.",
+      tools: [],
     },
-    exploration: {
-      lead: "Make the right opportunities **easier to recognize.**",
-      paragraphs: ["Less time checking whether you qualify, more time on internships worth pursuing."],
-      closing: "The goal wasn't to show students more jobs. It was to help them make better decisions about **the ones they found.**",
+    gtm: {
+      lead: "The go-to-market, **in the order it happened.**",
+      plays: [
+        { phase: "Launch", channel: "Reddit + a public GitHub list", did: "Posted in student communities and launched a free public internship list on GitHub. No ad spend.", result: "500–600", unit: "sign-ups in 2–4 weeks" },
+        { phase: "Retention", channel: "Daily job alerts", did: "Opt-in emails with new roles the day they open, from the job pipeline: 3,000+ alert emails to about 300 students in 30 days.", result: "750+", unit: "students opted in" },
+        { phase: "Distribution", channel: "Student growth program", did: "A growth intern posting useno roles on LinkedIn, tracked by cost per post, per 1,000 views and per activation.", result: "", unit: "" },
+        { phase: "Partnerships", channel: "Canadian universities", did: "Reached out to 30+ universities across Canada, with mass outreach run through Apollo and Instantly.", result: "30+", unit: "universities reached" },
+        { phase: "Monetisation", channel: "B2B outbound", did: "Scanned 1,574 SF and NYC companies (5,000+ open roles) for hiring signals, enriched them into lists for recruiting agencies in Clay, and ran outbound sequences to 75+ agencies through Instantly and HeyReach. $200 in first revenue.", result: "75+", unit: "agencies reached" },
+      ],
     },
+    overviewLead: "Students miss internships because **the right ones are buried.**",
+    overviewVisual: "before-after",
+    overview: "Job boards show hundreds of listings, but finding the ones you qualify for, before they close, is the hard part. The bet: pull roles straight from company career pages, tell students the day they open, and grow through communities instead of ads.",
+    problem: "How might students find internships they **qualify for**, before they **close**?",
     solution: [],
     decisions: [
-      { title: "Search in plain words", line: "Matches how students talk, not recruiter keywords.", visual: "Search visual", embed: "/useno-decisions/01-search-in-plain-words.html" },
-      { title: "Listings straight from career pages", line: "Pulled from the source, filtered for early career.", visual: "Career-page listings visual", embed: "/useno-decisions/02-listings-from-career-pages.html" },
-      { title: "Eligibility before everything", line: "See if you qualify without opening the listing.", visual: "Eligibility visual", embed: "/useno-decisions/03-eligibility-before-everything.html" },
-      { title: "Saving and tracking in one place", line: "Save, apply and track without leaving useno.", visual: "Saving and tracking visual", embed: "/useno-decisions/04-saving-and-tracking.html" },
+      { title: "Search in plain words", line: "Type what you want the way you'd say it.", visual: "The useno search", src: "/useno-product/search.jpg" },
+      { title: "Listings straight from career pages", line: "Grouped by company, dated, one click to apply.", visual: "Internships grouped by company", src: "/useno-product/listings.jpg" },
+      { title: "Eligibility before everything", line: "Filter by student fit, start term and deadline.", visual: "The useno filters", src: "/useno-product/filters.jpg" },
+      { title: "Follow the companies you want", line: "Pick employers and see how many roles each has open.", visual: "Pick companies to follow", src: "/useno-product/employers.jpg" },
     ],
-    role: "Founder, product designer and developer.",
+    role: "Founder: go-to-market, product and engineering.",
     roleDetail: {
       parts: [
-        { title: "Founder", line: "Idea to 1,000 users" },
-        { title: "Designer", line: "Wireframe to final UI" },
-        { title: "Developer", line: "Prototype to launch" },
+        { title: "Go-to-market", line: "Reddit, alerts and B2B outbound" },
+        { title: "Founder", line: "Idea to 1,100+ users" },
+        { title: "Builder", line: "Pipeline, product and UI" },
       ],
+      closing: "Next: turning the agency hiring-signal lists into a paid product, and growing alerts past 750 students.",
     },
-    outcome: "From an idea to 1,000 users.",
+    outcome: "From an idea to 1,100+ users.",
     outcomeDetail: {
-      lead: "From an idea to **1,000 users.**",
+      lead: "From an idea to **1,100+ users.**",
       intro: "From an idea to",
       stats: [
-        { value: "1,000", label: "Users" },
-        { value: "10,000+", label: "Job views" },
+        { value: "1,100+", label: "Users" },
+        { value: "~100", label: "Weekly active users" },
         { value: "2,000", label: "Job applications" },
       ],
       paragraphs: [],
       highlights: [
-        { title: "Launched end to end", line: "Discovery, eligibility filtering and application tracking." },
-        { title: "Automated sourcing", line: "Six ATS platforms and hundreds of company career sites." },
-        { title: "Distribution into growth", line: "About 500–600 users from Reddit outreach in two to four weeks." },
+        { title: "Community-led launch", line: "About 500–600 sign-ups in two to four weeks from Reddit outreach and a free public GitHub internship list, with no ad spend." },
+        { title: "Lifecycle alerts", line: "750+ students opted in to daily job alerts; 3,000+ alert emails to about 300 students in 30 days." },
+        { title: "B2B outbound", line: "Scanned 1,574 SF and NYC companies (5,000+ open roles), built hiring-signal lists for recruiting agencies in Clay, and ran LinkedIn outbound to 75+ agencies with HeyReach. $200 in first revenue." },
+        { title: "Growth program", line: "A student growth intern posting useno roles on LinkedIn, tracked by cost per post, per 1,000 views and per activation." },
+        { title: "Automated sourcing", line: "A job pipeline across six ATS platforms: 5,400+ live roles from about 2,500 companies." },
       ],
       next: "Improving relevance, refining the search experience, and learning which opportunities students actually find valuable.",
     },
+    gallery: [],
+  },
+  {
+    slug: "yoke",
+    name: "yoke",
+    accent: "#121815",
+    // A deep olive, the readable cousin of the cover's lime node.
+    tint: "#5C7A2A",
+    panel: "#F1F3EF",
+    kind: "gtm engineering",
+    year: "2026",
+    line: "The content and data systems behind a startup's pipeline.",
+    headline: "Cutting cost per lead **by a third.**",
+    meta: { role: "GTM engineering intern", timeline: "October 2026 – present", platform: "SEO and GEO pipeline, AI search, HubSpot, LinkedIn" },
+    heroStats: [
+      { value: "~$100", label: "per lead, down from ~$150" },
+      { value: "50+", label: "pages shipped" },
+      { value: "10", label: "buyer questions tracked in AI search" },
+    ],
+    labels: { overview: "The bet", role: "Role and what's next" },
+    hideOutcome: true,
+    gtm: {
+      lead: "The go-to-market, **in the order it happened.**",
+      plays: [
+        { phase: "Measure", channel: "Paid vs non-paid demand", did: "Split Meta Ads, HubSpot and GA4 data into paid and non-paid leads, so the team counts real new demand.", result: "13%", unit: "non-paid at baseline" },
+        { phase: "Content", channel: "SEO and GEO page pipeline", did: "Competitor research, sourced claims, drafting and review in one flow, shipping comparison and alternatives pages.", result: "50+", unit: "pages shipped" },
+        { phase: "Trust", channel: "Fact-checking agent", did: "Researches each competitor into a sourced fact ledger and checks every claim on a page before it goes live.", result: "", unit: "" },
+        { phase: "AI search", channel: "ChatGPT and Perplexity tracking", did: "A baseline of buyer questions, re-run to see how often Yoke gets named in AI answers.", result: "10", unit: "buyer questions tracked" },
+        { phase: "New channels", channel: "Founder LinkedIn and affiliates", did: "Founder-led LinkedIn posts and an affiliate program, tracked end to end with UTMs.", result: "", unit: "" },
+      ],
+    },
+    system: {
+      lead: "Clean data, then research, **then action.**",
+      steps: [
+        { layer: "Clean data", n: "13%", label: "non-paid share of leads, found by splitting Meta Ads, HubSpot and GA4 data into paid and non-paid", tools: ["Meta Ads", "HubSpot", "GA4"] },
+        { layer: "Research and scoring", n: "10", label: "buyer questions tracked in AI search, plus a sourced fact ledger per competitor, checked by an agent", tools: ["ChatGPT", "Perplexity"] },
+        { layer: "Action", n: "50+", label: "comparison and alternatives pages shipped, plus founder LinkedIn and an affiliate program", tools: ["SEO pages", "LinkedIn", "UTMs"] },
+      ],
+      tools: [],
+    },
+    heroEmbed: { src: "/yoke-pipeline/index.html", title: "Animated diagram of the content pipeline built at Yoke" },
+    overviewLead: "Leads were costing **about $150 each.**",
+    overview: "Yoke, an AI LinkedIn outreach platform, got 87% of its leads from paid ads, at about $150 each. The GTM bet: build an organic SEO and GEO pipeline instead. Research each competitor, have an agent check every claim, ship comparison and alternatives pages that rank in Google and get named in ChatGPT and Perplexity answers, then count those leads as non-paid in HubSpot and GA4.",
+    problem: "How might a small team **halve its cost per lead** without spending more on ads?",
+    solution: [],
+    role: "GTM engineering intern.",
+    roleDetail: {
+      parts: [
+        { title: "Builder", line: "Pipelines, agents and pages" },
+        { title: "Analyst", line: "Lead data across HubSpot, GA4 and Meta" },
+        { title: "Marketer", line: "Founder LinkedIn and affiliates" },
+      ],
+      closing: "Next: pushing cost per lead to the $75 target, and non-paid leads to 35% of pipeline.",
+    },
+    outcome: "Cost per lead down a third.",
+    outcomeDetail: {
+      lead: "Cost per lead **down a third.**",
+      intro: "Blended cost per lead fell from about $150 to",
+      stats: [
+        { value: "~$100", label: "Per lead" },
+        { value: "50+", label: "Pages shipped" },
+        { value: "33%", label: "Lower cost per lead" },
+      ],
+      paragraphs: [],
+      highlights: [
+        { title: "Built to scale", line: "One pipeline turns competitor research into publish-ready pages, with every claim sourced." },
+        { title: "New channels", line: "Founder-led LinkedIn posts and an affiliate program, tracked end to end with UTMs." },
+        { title: "Fact-checked at the source", line: "Every comparison claim links back to a dated source before a page ships." },
+      ],
+      next: "Pushing cost per lead to the $75 target, and non-paid leads to 35% of pipeline.",
+    },
+    gallery: [],
+  },
+  {
+    slug: "lucas-os",
+    name: "lucas os",
+    accent: "#111827",
+    tint: "#4A5D9E",
+    panel: "#F1F3F8",
+    kind: "ai agents",
+    year: "2026",
+    line: "The AI agents that run my week.",
+    headline: "Running my own week **like a GTM pipeline.**",
+    meta: { role: "Builder and only user", timeline: "October 2026 – present", platform: "Claude Code, Gmail, Slack, Granola, Notion, HeyReach" },
+    heroStats: [
+      { value: "15+", label: "agents running" },
+      { value: "210", label: "SF roles scored" },
+      { value: "54", label: "people mapped" },
+    ],
+    labels: { overview: "The bet", gtm: "The plays", role: "Role and what's next" },
+    hideOutcome: true,
+    overviewLead: "Five inboxes, **one of me.**",
+    overview: "Between Yoke, useno, school and an SF job search, my work came in through email, Slack, meeting notes, Notion and Confluence. The bet: run my own week like a GTM pipeline. Pull the data in, score what matters, and let agents do the first draft of every action, all reading from one shared notes folder so they work from the same context.",
+    gtm: {
+      lead: "The plays, **each one a GTM motion.**",
+      plays: [
+        { phase: "Outbound", channel: "My SF job search", did: "210 roles at 111 companies, scored A, B or C on fit and level, plus 54 people grouped by warm connection, each with a drafted opener.", result: "210", unit: "roles scored, 30 rated A" },
+        { phase: "Triage", channel: "Scout, the inbox sweep", did: "Reads Yoke email, Slack and Confluence five times every weekday, puts meetings on my calendar and files urgent asks as tasks.", result: "5×", unit: "sweeps every weekday" },
+        { phase: "Drafts", channel: "Lindy and Xavi", did: "Draft LinkedIn and X posts every day and save them for me to edit. They never post on their own.", result: "", unit: "" },
+        { phase: "Follow-ups", channel: "Hector", did: "Adds new HeyReach follow-up leads to my list, so replies get answered.", result: "", unit: "" },
+        { phase: "Data checks", channel: "Beacon, Sage, Atlas and Drip", did: "Check useno's job data: company career pages against job boards, the curated seed list, dated guides and the hourly drain.", result: "4", unit: "checks on useno's data" },
+      ],
+    },
+    system: {
+      lead: "Clean data, then research, **then action.**",
+      steps: [
+        { layer: "Clean data", n: "5", label: "sources read: email, Slack, meeting notes, Notion and Confluence, plus one shared notes folder every agent reads first", tools: ["Gmail", "Slack", "Granola", "Notion", "Confluence"] },
+        { layer: "Research and scoring", n: "264", label: "roles and people scored and grouped for my SF search, plus a daily task proposal from Mason", tools: ["Claude", "Notion"] },
+        { layer: "Action", n: "15+", label: "agents drafting posts, filing tasks, adding follow-ups and checking data, each logging one line to a shared agent log", tools: ["LinkedIn", "HeyReach", "tasks"] },
+      ],
+      tools: [],
+    },
+    problem: "How might one person run the operations **of a small team?**",
+    solution: [],
+    role: "Builder and only user.",
+    roleDetail: {
+      parts: [
+        { title: "Builder", line: "Agents, schedules and shared context" },
+        { title: "Operator", line: "Yoke, useno and my job search run through it" },
+        { title: "Designer", line: "Lucas's Life, the app it all lands in" },
+      ],
+      closing: "Next: turning the job search into a daily loop, with new SF roles pulled in, scored and given a drafted opener every morning.",
+    },
+    outcome: "15+ agents running.",
     gallery: [],
   },
   {

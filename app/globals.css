@@ -352,3 +352,119 @@ html[data-text-size="xl"] {
 @media (prefers-reduced-motion: reduce) { .spark-fill { animation: none; } }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Homepage v3: the yoke card's pipeline dots hop one after another. */
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+
+/* Homepage v3 card surfaces: the grainy pastel card (from useno's UI), in light blues. Switcher "surface";
+   the default (c, sky) also applies with no switcher set, so production gets it. */
+:root { --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --grain-strong: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .95 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.surf { isolation: isolate; }
+.surf::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; mix-blend-mode: multiply; background-size: 180px;
+  background-image: var(--grain); }
+[data-sw-surface="b"] .surf { background: radial-gradient(70% 90% at 0% 100%, #D3E1FB 0%, transparent 60%), radial-gradient(60% 80% at 60% 0%, #E3D9FA 0%, transparent 62%), radial-gradient(70% 90% at 100% 70%, #FCE7F0 0%, transparent 65%), #F6F5FD; border-color: #ECEBF8; }
+html:not([data-sw-surface]) .surf, [data-sw-surface="c"] .surf { background: radial-gradient(70% 90% at 0% 100%, #D6E4FF 0%, transparent 60%), radial-gradient(60% 80% at 60% 0%, #E6EEFF 0%, transparent 62%), radial-gradient(70% 90% at 100% 70%, #DCE6FB 0%, transparent 65%), #F5F8FF; border-color: #E6ECF9; }
+[data-sw-surface="d"] .surf { background: radial-gradient(70% 90% at 0% 100%, #EAF1FF 0%, transparent 60%), radial-gradient(60% 80% at 60% 0%, #F1F5FF 0%, transparent 62%), radial-gradient(70% 90% at 100% 70%, #E8EFFD 0%, transparent 65%), #FAFBFF; border-color: #EEF2FB; }
+[data-sw-surface="e"] .surf { background: radial-gradient(70% 90% at 0% 100%, #D6E4FF 0%, transparent 60%), radial-gradient(70% 90% at 100% 20%, #E9F0FF 0%, transparent 65%), #F5F8FF; border-color: #E6ECF9; }
+[data-sw-surface="e"] .surf:nth-child(4n+2) { background: radial-gradient(70% 90% at 0% 100%, #E1DCFB 0%, transparent 60%), radial-gradient(70% 90% at 100% 20%, #EEEBFD 0%, transparent 65%), #F8F7FF; }
+[data-sw-surface="e"] .surf:nth-child(4n+3) { background: radial-gradient(70% 90% at 0% 100%, #D4EEFB 0%, transparent 60%), radial-gradient(70% 90% at 100% 20%, #E8F6FD 0%, transparent 65%), #F4FAFE; }
+[data-sw-surface="e"] .surf:nth-child(4n) { background: radial-gradient(70% 90% at 0% 100%, #DCE3FA 0%, transparent 60%), radial-gradient(70% 90% at 100% 20%, #F0F2FC 0%, transparent 65%), #F7F8FE; }
+[data-sw-surface="b"] .surf::after, html:not([data-sw-surface]) .surf::after, [data-sw-surface="c"] .surf::after, [data-sw-surface="e"] .surf::after { opacity: .36; }
+[data-sw-surface="d"] .surf::after { opacity: .26; }
+/* The same grain on small blue tiles (stats option b, headline option d). */
+.grain-blue { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(80% 100% at 0% 100%, #D6E4FF 0%, transparent 60%), radial-gradient(70% 90% at 100% 0%, #E6EEFF 0%, transparent 65%), #F2F6FF; }
+.grain-blue::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .36; mix-blend-mode: multiply; background-size: 180px; background-image: var(--grain); }
+
+/* Homepage v3 object visuals (after Ramp): one small thing, lots of air, a slow loop. */
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes wobble { 0%, 100% { transform: rotateY(-22deg) rotateZ(-2deg); } 50% { transform: rotateY(22deg) rotateZ(2deg); } }
+@keyframes drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4%); } }
+@keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: var(--off); } }
+@keyframes wave { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-9px); } 50% { transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) { .obj-anim, .obj-anim * { animation: none !important; } }
+@keyframes tilepulse { 0%, 70%, 100% { filter: none; transform: scale(1); } 80% { filter: saturate(2.2) brightness(0.97); transform: scale(1.06); } }
+@keyframes fillin { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes press { 0%, 40%, 100% { transform: scale(1); } 50% { transform: scale(.94); } 60% { transform: scale(1); } }
+@keyframes cursor { 0%, 100% { transform: translate(14px, 14px); opacity: 0; } 25% { opacity: 1; } 45%, 55% { transform: translate(0, 0); opacity: 1; } 80% { opacity: 0; } }
+
+/* Texture kit (switchable in the dev dock; defaults are off, so production is unchanged). */
+/* Grain wash: soft peach, lavender and mint with film grain (card surface option f). */
+[data-sw-surface="f"] .surf { background: radial-gradient(70% 90% at 0% 0%, #F8D2BE 0%, transparent 60%), radial-gradient(70% 90% at 100% 30%, #CFC6F4 0%, transparent 62%), radial-gradient(70% 80% at 30% 100%, #C4E6D8 0%, transparent 65%), #F1ECF4; border-color: #ECE7F1; }
+[data-sw-surface="f"] .surf::after { opacity: .4; }
+/* Halftone fade: a dot grid that fades out toward the text, for headers. */
+.tx-half { background-image: radial-gradient(circle, #1E3A8A 1.15px, transparent 1.7px); background-size: 14px 14px; opacity: .3; -webkit-mask-image: linear-gradient(to left, #000 15%, transparent 95%); mask-image: linear-gradient(to left, #000 15%, transparent 95%); }
+/* Paper: warm fibre texture, slight tilt, warm ink, for notes and quotes. */
+.tx-paper { isolation: isolate; color: #4A3F30; border-radius: 4px; background: repeating-linear-gradient(92deg, rgba(120,95,60,.05) 0 1px, transparent 1px 3px), #EEE5D2; box-shadow: 0 14px 30px -18px rgba(74,63,48,.5), 0 1px 2px rgba(74,63,48,.15); }
+.tx-paper::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background-image: var(--grain); background-size: 180px; opacity: .45; mix-blend-mode: multiply; }
+/* Linen weave: a fine crosshatch for quiet page backgrounds. */
+/* Textured gradient pills: coral, iris, moss, with grain, for the card labels. */
+[data-sw-chips="b"] .chip { isolation: isolate; overflow: hidden; border-color: transparent; color: #fff; backdrop-filter: none; box-shadow: 0 6px 14px -8px rgba(17,24,39,.5); }
+[data-sw-chips="b"] .chip span { color: rgba(255,255,255,.75); }
+[data-sw-chips="b"] .chip::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); background-size: 180px; opacity: .35; mix-blend-mode: multiply; }
+[data-sw-chips="b"] .chip[data-tone="coral"] { background: linear-gradient(135deg, #FF8E6E, #E4574C); }
+[data-sw-chips="b"] .chip[data-tone="iris"] { background: linear-gradient(135deg, #8E8DFF, #5A5ADF); }
+[data-sw-chips="b"] .chip[data-tone="moss"] { background: linear-gradient(135deg, #43B08B, #1F7A5E); }
+/* Embossed button: raised at rest, pressed in when held. */
+.tx-emb { background: #EEEEEC; box-shadow: 5px 5px 12px rgba(17,24,39,.09), -5px -5px 12px rgba(255,255,255,.95); transition: box-shadow .18s, transform .18s; }
+.tx-emb:active { box-shadow: inset 3px 3px 7px rgba(17,24,39,.12), inset -3px -3px 7px rgba(255,255,255,.9); transform: scale(.98); }
+/* More page backgrounds (switcher "page"). Grain sits in a faint layer behind the content. */
+/* Texture utilities used inside the pipeline and agents cards. */
+.tx-weave { background-color: #FAF8F3; background-image: repeating-linear-gradient(0deg, rgba(140,115,80,.07) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(140,115,80,.07) 0 1px, transparent 1px 4px); }
+.tx-grainwash { background: radial-gradient(70% 90% at 0% 0%, #F8D2BE 0%, transparent 60%), radial-gradient(70% 90% at 100% 30%, #CFC6F4 0%, transparent 62%), radial-gradient(70% 80% at 30% 100%, #C4E6D8 0%, transparent 65%), #F1ECF4; }
+.tx-grainwash::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px; opacity: .38; mix-blend-mode: multiply; }
+.tx-pill { isolation: isolate; overflow: hidden; box-shadow: 0 10px 22px -12px rgba(17,24,39,.5); }
+.tx-pill::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); background-size: 180px; opacity: .35; mix-blend-mode: multiply; }
+.tx-pill-coral { background: linear-gradient(135deg, #FF8E6E, #E4574C); }
+.tx-pill-iris { background: linear-gradient(135deg, #8E8DFF, #5A5ADF); }
+.tx-pill-moss { background: linear-gradient(135deg, #43B08B, #1F7A5E); }
+.tx-paper::after { z-index: -1; }
+/* Ping-pong balls for the yoke card: glossy sphere with grain, squash on landing. */
+.tx-ball { isolation: isolate; position: relative; overflow: hidden; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.85) 0 8%, rgba(255,255,255,0) 30%), radial-gradient(circle at 65% 75%, rgba(0,0,0,.22), rgba(0,0,0,0) 60%), var(--ball); box-shadow: inset -6px -10px 18px rgba(0,0,0,.12), 0 16px 26px -14px rgba(17,19,23,.45); }
+.tx-ball::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: var(--grain-strong); background-size: 90px; opacity: .75; mix-blend-mode: multiply; }
+@keyframes pong { 0%, 100% { transform: translateY(0) scale(1.08, .92); } 12% { transform: translateY(-6px) scale(.97, 1.03); } 50% { transform: translateY(-34px) scale(1, 1); } 88% { transform: translateY(-6px) scale(.98, 1.02); } }
+
+/* Headline highlight: grain baked into the background, so it shows on an inline span. */
+.grain-hl { background: var(--grain-soft), radial-gradient(80% 140% at 0% 100%, #D6E4FF 0%, transparent 60%), radial-gradient(70% 120% at 100% 0%, #E6EEFF 0%, transparent 65%), #EEF3FF; background-size: 120px, auto, auto, auto; }
+/* Resting drift for the yoke balls; the ping-pong bounce only plays on hover (and at a quicker pace). */
+@keyframes ballfloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.group:hover .ball-wrap { animation: pong 1.8s ease-in-out infinite !important; }
+/* Stats card: each number is visible for its 3s slot of the cycle, with a short fade. */
+@keyframes statcycle { 0% { opacity: 0; transform: translateY(8px); } 2% { opacity: 1; transform: none; } 12% { opacity: 1; transform: none; } 14.28%, 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes statbar { 0% { transform: scaleX(0); } 14.28% { transform: scaleX(1); } 14.29%, 100% { transform: scaleX(0); } }
+/* Yoke card: Yoke's own touches from yokegtm.com, a faint square grid and a highlighter swipe. */
+.tx-yoke-grid { background-image: linear-gradient(rgba(17,19,23,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(17,19,23,.06) 1px, transparent 1px); background-size: 32px 32px; }
+.tx-yoke-mark { background: linear-gradient(transparent 38%, #CDF05B 38%, #CDF05B 92%, transparent 92%); padding: 0 .12em; margin: 0 -.12em; }
+/* Stats card: neutral warm paper with grain, no blue. */
+.tx-neutral { background: linear-gradient(180deg, #F3F3F2, #F9F9F8); isolation: isolate; }
+.tx-neutral::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); background-size: 180px; opacity: .18; mix-blend-mode: multiply; }
+/* Stats card font switcher (default b, Instrument Serif). */
+[data-sw-statfont="b"] .stat-num { font-family: var(--font-instrument); font-weight: 400; letter-spacing: -0.03em; }
+[data-sw-statfont="c"] .stat-num { font-family: var(--font-instrument-sans); font-weight: 600; letter-spacing: -0.045em; }
+[data-sw-statfont="d"] .stat-num { font-family: var(--font-fraunces); font-weight: 300; letter-spacing: -0.04em; }
+[data-sw-statfont="e"] .stat-num { font-family: var(--font-dm-mono); font-weight: 400; letter-spacing: -0.06em; }
+[data-sw-statfont="f"] .stat-num { font-family: var(--font-archivo); font-weight: 400; letter-spacing: -0.04em; }
+[data-sw-statfont="g"] .stat-num { font-family: var(--font-playfair); font-weight: 300; letter-spacing: -0.02em; }
+/* Stats font: plain, sturdy defaults (the condensed serif read as an AI cliché). */
+html:not([data-sw-statfont]) .stat-num, [data-sw-statfont="h"] .stat-num { font-family: var(--font-dm-sans); font-weight: 500; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+[data-sw-statfont="i"] .stat-num { font-family: var(--font-archivo-var); font-weight: 300; letter-spacing: -0.03em; }
+[data-sw-statfont="j"] .stat-num { font-family: var(--font-archivo-var); font-weight: 400; font-stretch: 125%; letter-spacing: -0.02em; }
+
+@keyframes boardscroll { 0%, 6% { transform: translateY(0); } 94%, 100% { transform: translateY(-74%); } }
+@keyframes termin { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Card border switcher (data-sw-cardring on <html>; no attribute = default "c", the stats card).
+   A thin grainy gradient line drawn on the card's edge with a mask, so it never covers the card itself. */
+.card-link::before, .card-static::before {
+  content: ""; position: absolute; inset: 0; z-index: 30; pointer-events: none; border-radius: inherit; padding: 1.5px;
+  background: var(--grain-soft), linear-gradient(125deg, #F2D7C2 0%, #C9C1EF 45%, #D3E0F7 75%, #EDE3D6 100%); background-size: 120px, auto;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0;
+}
+[data-sw-cardring="b"] .card-link::before, html:not([data-sw-cardring]) .card-static::before, [data-sw-cardring="c"] .card-static::before { opacity: 1; }
+[data-sw-cardring="d"] .card-link::before { opacity: 1; background: rgba(17, 24, 39, 0.1); padding: 1px; }
+@keyframes termloop { 0% { opacity: 0; transform: translateY(4px); } 6%, 78% { opacity: 1; transform: none; } 86%, 100% { opacity: 0; transform: none; } }
+/* The stats card: a slightly thicker washed-rainbow border around its grey textured inside. */
+.card-static::before { padding: 3px; background: var(--grain-soft), conic-gradient(from 210deg, #F3AE93, #F1D579, #A9DDB1, #9EC3F3, #BCA8F1, #EDA8CB, #F3AE93); background-size: 120px, auto; }
+/* Stats card: drop the surface texture under it, so only the panel's own light grey grain shows (the shade Lucas picked). */
+.card-static { background: #fff !important; }
+.card-static::after { opacity: 0 !important; }
