@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CaseDock, HeroVisual, HeroStats, GtmPlays, BetVisual, SystemLayers, GtmMotions } from "@/components/CaseGtm";
+import { CaseDock, HeroVisual, HeroStats, GtmPlays, BetVisual, SystemLayers, GtmMotions, UsenoStory } from "@/components/CaseGtm";
 import { SiteNav } from "@/components/NavVariants";
 import SpontyMap from "@/components/SpontyMap";
 import GroveDots from "@/components/GroveDots";
@@ -35,6 +35,7 @@ const SOFT = "#F5F7FA";
 
 const LABELS: Record<string, string> = {
   intro: "Overview",
+  engine: "How it works",
   gtm: "GTM motion",
   system: "The system",
   overview: "Context",
@@ -1271,6 +1272,7 @@ export default function CaseStudy({ study }: { study: Study }) {
   const showGallery = study.gallery.length > 0 || !!study.galleryArt || (!study.heroScreens && !study.heroImage && !study.heroEmbed && !study.heroArt && !study.gtm);
   const sections = [
     "intro",
+    ...(study.engineStory ? ["engine"] : []),
     "overview",
     ...(study.gtm ? ["gtm"] : []),
     ...(study.system ? ["system"] : []),
@@ -1476,6 +1478,7 @@ export default function CaseStudy({ study }: { study: Study }) {
             >
               <Rich text={study.headline ?? study.line} color={tint} />
             </h1>
+            {study.subline && <p className="m-0 mt-3 max-w-[62ch] text-[16px] md:text-[17px] leading-[1.55]" style={{ color: MUTED }}>{study.subline}</p>}
 
             {study.liveUrl && (
               <a
@@ -1508,7 +1511,7 @@ export default function CaseStudy({ study }: { study: Study }) {
               />
             )}
 
-            {study.gtm && <GtmMotions plays={study.gtm.plays} tint={tint} />}
+            {study.gtm && !study.engineStory && <GtmMotions plays={study.gtm.plays} tint={tint} />}
 
             {/* Role, timeline and platform, each with its label */}
             <dl className="m-0 mt-6 flex flex-wrap gap-x-9 md:gap-x-12 gap-y-4">
@@ -1516,8 +1519,8 @@ export default function CaseStudy({ study }: { study: Study }) {
                 [
                   ["Role", study.meta.role],
                   ["Timeline", study.meta.timeline],
-                  [study.gtm ? "Channels" : "Platform", study.meta.platform],
-                ] as const
+                  ...(study.engineStory ? [] : [[study.gtm ? "Channels" : "Platform", study.meta.platform]]),
+                ] as [string, string][]
               ).map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-[12px]" style={{ color: MUTED }}>
@@ -1532,6 +1535,12 @@ export default function CaseStudy({ study }: { study: Study }) {
           </section>
 
           <article className="mt-16 md:mt-[84px]">
+            {study.engineStory && (
+              <section id="engine" aria-labelledby="engine-title" className="scroll-mt-24 mb-20 md:mb-24">
+                <Label id="engine" text={labelOf("engine")} tint={tint} n={sections.indexOf("engine")} />
+                <UsenoStory tint={tint} />
+              </section>
+            )}
             <section id="overview" aria-labelledby="overview-title" className="scroll-mt-24">
               <Label id="overview" text={labelOf("overview")} tint={tint} n={sections.indexOf("overview")} />
               {study.overviewVisual === "receipt" && study.receipt ? (

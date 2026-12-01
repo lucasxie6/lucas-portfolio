@@ -7,6 +7,10 @@ export interface CaseStudy {
   line: string;
   /** The big line under the product shot; defaults to `line`. **Double asterisks** fade words out. */
   headline?: string;
+  /** One plain-language line under the headline. */
+  subline?: string;
+  /** useno only: the 4-step "How it works" story (what, signals, GTM, results) after the hero. */
+  engineStory?: boolean;
   /** The live product, linked under the headline. */
   liveUrl?: string;
   /** The project's colour, used for its big name. */
@@ -131,22 +135,24 @@ export const caseStudies: CaseStudy[] = [
     kind: "startup",
     year: "2026",
     line: "A student internship product and the go-to-market behind it: Reddit, a public GitHub list, daily alerts and B2B outbound.",
-    headline: "How useno got to **1,100+ students.**",
+    headline: "useno turns ~300,000 open roles **into buying signals.**",
+    subline: "Every day it reads company job boards. When a company suddenly starts hiring, recruiting agencies get it on a ranked list with a ready-to-send message.",
+    engineStory: true,
     liveUrl: "https://useno.app",
     meta: { role: "Founder: go-to-market, growth and product", timeline: "June 2026 – present", platform: "Reddit, GitHub list, email alerts, Clay, Apollo, Instantly, HeyReach" },
     heroEmbed: { src: "/useno-spotlight/index.html", title: "Animated walkthrough of the useno.app homepage" },
     heroStats: [
-      { value: "1,100+", label: "students signed up" },
-      { value: "~100", label: "weekly active users" },
-      { value: "$200", label: "first revenue" },
+      { value: "~300,000", label: "open roles read every run" },
+      { value: "50", label: "agencies sent a personalized list" },
+      { value: "75+", label: "agencies reached on LinkedIn" },
     ],
     labels: { overview: "The bet", decisions: "The product", role: "Role and what's next" },
     hideOutcome: true,
     system: {
       lead: "Clean data, then research, **then action.**",
       steps: [
-        { layer: "Clean data", n: "5,400+", label: "live roles, pulled and normalised from ~2,500 company career pages across 6 job-board systems", tools: ["Greenhouse", "Lever", "Ashby", "SmartRecruiters", "Supabase"] },
-        { layer: "Research and enrichment", n: "1,574", label: "SF and NYC companies scanned for hiring signals and enriched into lists for recruiting agencies", tools: ["Clay", "Apollo", "Grok"] },
+        { layer: "Clean data", n: "~300,000", label: "open roles pulled from nearly 20,000 company career pages across 6 job systems", tools: ["Greenhouse", "Lever", "Ashby", "SmartRecruiters", "Supabase"] },
+        { layer: "Research and enrichment", n: "3", label: "buying signals per company (hiring velocity, new teams, roles open 30–90 days), scored into ranked accounts", tools: ["Clay", "Apollo", "Grok"] },
         { layer: "Action", n: "105+", label: "outbound targets: 75+ recruiting agencies and 30+ Canadian universities, plus daily alerts to 750+ students", tools: ["Instantly", "HeyReach", "email alerts"] },
       ],
       tools: [],
@@ -158,7 +164,7 @@ export const caseStudies: CaseStudy[] = [
         { phase: "Retention", channel: "Daily job alerts", did: "Opt-in emails with new roles the day they open, from the job pipeline: 3,000+ alert emails to about 300 students in 30 days.", result: "750+", unit: "students opted in" },
         { phase: "Distribution", channel: "Student growth program", did: "A growth intern posting useno roles on LinkedIn, tracked by cost per post, per 1,000 views and per activation.", result: "", unit: "" },
         { phase: "Partnerships", channel: "Canadian universities", did: "Reached out to 30+ universities across Canada, with mass outreach run through Apollo and Instantly.", result: "30+", unit: "universities reached" },
-        { phase: "Monetisation", channel: "B2B outbound", did: "Scanned 1,574 SF and NYC companies (5,000+ open roles) for hiring signals, enriched them into lists for recruiting agencies in Clay, and ran outbound sequences to 75+ agencies through Instantly and HeyReach. $200 in first revenue.", result: "75+", unit: "agencies reached" },
+        { phase: "Monetisation", channel: "B2B hiring-signal engine", did: "Built a hiring-signal engine that pulls ~300,000 open roles from nearly 20,000 company career pages across 6 job systems, detects buying signals (hiring velocity, new teams, roles open 30–90 days), scores accounts and feeds personalized lists into Clay and HeyReach outbound, so recruiting agencies reach companies the week they start hiring. $200 in first revenue.", result: "75+", unit: "agencies reached" },
       ],
     },
     overviewLead: "Students miss internships because **the right ones are buried.**",
@@ -194,9 +200,9 @@ export const caseStudies: CaseStudy[] = [
       highlights: [
         { title: "Community-led launch", line: "About 500–600 sign-ups in two to four weeks from Reddit outreach and a free public GitHub internship list, with no ad spend." },
         { title: "Lifecycle alerts", line: "750+ students opted in to daily job alerts; 3,000+ alert emails to about 300 students in 30 days." },
-        { title: "B2B outbound", line: "Scanned 1,574 SF and NYC companies (5,000+ open roles), built hiring-signal lists for recruiting agencies in Clay, and ran LinkedIn outbound to 75+ agencies with HeyReach. $200 in first revenue." },
+        { title: "B2B outbound", line: "A hiring-signal engine scores companies on hiring velocity, new teams and roles open 30–90 days, and feeds personalized lists into Clay and HeyReach outbound to 75+ recruiting agencies. $200 in first revenue." },
         { title: "Growth program", line: "A student growth intern posting useno roles on LinkedIn, tracked by cost per post, per 1,000 views and per activation." },
-        { title: "Automated sourcing", line: "A job pipeline across six ATS platforms: 5,400+ live roles from about 2,500 companies." },
+        { title: "Automated sourcing", line: "~300,000 open roles pulled from nearly 20,000 company career pages across 6 job systems." },
       ],
       next: "Improving relevance, refining the search experience, and learning which opportunities students actually find valuable.",
     },
@@ -212,10 +218,10 @@ export const caseStudies: CaseStudy[] = [
     kind: "gtm engineering",
     year: "2026",
     line: "The content and data systems behind a startup's pipeline.",
-    headline: "Cutting cost per lead **by a third.**",
+    headline: "Cutting cost per lead **from $150 toward $75.**",
     meta: { role: "GTM engineering intern", timeline: "October 2026 – present", platform: "SEO and GEO pipeline, AI search, HubSpot, LinkedIn" },
     heroStats: [
-      { value: "~$100", label: "per lead, down from ~$150" },
+      { value: "~$100", label: "per lead on the best days, from ~$150" },
       { value: "50+", label: "pages shipped" },
       { value: "10", label: "buyer questions tracked in AI search" },
     ],
@@ -254,14 +260,14 @@ export const caseStudies: CaseStudy[] = [
       ],
       closing: "Next: pushing cost per lead to the $75 target, and non-paid leads to 35% of pipeline.",
     },
-    outcome: "Cost per lead down a third.",
+    outcome: "Cost per lead heading toward $75.",
     outcomeDetail: {
-      lead: "Cost per lead **down a third.**",
-      intro: "Blended cost per lead fell from about $150 to",
+      lead: "Cost per lead **heading toward $75.**",
+      intro: "Blended cost per lead is still around $150, dipping as low as",
       stats: [
-        { value: "~$100", label: "Per lead" },
+        { value: "~$100", label: "Per lead, best days" },
         { value: "50+", label: "Pages shipped" },
-        { value: "33%", label: "Lower cost per lead" },
+        { value: "$75", label: "Target per lead" },
       ],
       paragraphs: [],
       highlights: [
@@ -297,7 +303,7 @@ export const caseStudies: CaseStudy[] = [
       lead: "The plays, **each one a GTM motion.**",
       plays: [
         { phase: "Outbound", channel: "My SF job search", did: "210 roles at 111 companies, scored A, B or C on fit and level, plus 54 people grouped by warm connection, each with a drafted opener.", result: "210", unit: "roles scored, 30 rated A" },
-        { phase: "Signals", channel: "Hiring signal scanner", did: "Reads Greenhouse, Lever and Ashby job boards and ranks companies by new roles, open GTM roles and the tools named in their job posts. Open source, Python standard library only.", result: "405", unit: "GTM roles found at 110 companies", href: "https://github.com/lucasxie6/hiring-signal-scanner", output: ["257  OpenAI     189 new  21 matching", "209  Samsara    110 new  28 matching", "176  Anthropic   91 new  25 matching", "165  Zscaler     47 new  36 matching", "147  Clera       88 new  13 matching"] },
+        { phase: "Signals", channel: "Hiring signal scanner", did: "An open-source version of the scoring behind useno's hiring-signal engine: reads Greenhouse, Lever and Ashby job boards and ranks companies by new roles, open GTM roles and the tools named in their job posts. Python standard library only.", result: "405", unit: "GTM roles found at 110 companies", href: "https://github.com/lucasxie6/hiring-signal-scanner", output: ["257  OpenAI     189 new  21 matching", "209  Samsara    110 new  28 matching", "176  Anthropic   91 new  25 matching", "165  Zscaler     47 new  36 matching", "147  Clera       88 new  13 matching"] },
         { phase: "Triage", channel: "Scout, the inbox sweep", did: "Reads Yoke email, Slack and Confluence five times every weekday, puts meetings on my calendar and files urgent asks as tasks.", result: "5×", unit: "sweeps every weekday" },
         { phase: "Drafts", channel: "Lindy and Xavi", did: "Draft LinkedIn and X posts every day and save them for me to edit. They never post on their own.", result: "", unit: "" },
         { phase: "Follow-ups", channel: "Hector", did: "Adds new HeyReach follow-up leads to my list, so replies get answered.", result: "", unit: "" },

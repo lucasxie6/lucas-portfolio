@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import NavVariants, { NAV_SPEC } from "@/components/NavVariants";
+import { EngineRaw, EngineColumnsPro, EngineNodes, EngineHub, EngineSteps, EngineLog, EngineSearch, EngineSpike, EngineFunnel, EngineWired, EngineBento, EngineTabs, EngineTimeline, EngineColumns } from "@/components/EngineVisuals";
 import { Sw, Dock, type Spec } from "@/components/Switch";
 import { EMAIL, CoverArt, itemBySlug } from "@/components/records";
 
@@ -280,15 +281,15 @@ const PROOF = [
   { n: "1,100+", l: "students signed up to useno" },
   { n: "$200", l: "useno's first revenue" },
   { n: "~100", l: "weekly active users on useno" },
-  { n: "5,400+", l: "live roles, straight from career pages" },
+  { n: "~300,000", l: "open roles tracked by the useno engine" },
   { n: "750+", l: "students on daily alerts" },
   { n: "50+", l: "pages shipped at yoke" },
-  { n: "~33%", l: "lower cost per lead at yoke" },
+  { n: "$75", l: "cost-per-lead target at yoke, from ~$150" },
 ];
 
 function StatsCard({ look }: { look: "cycle" | "grid" }) {
   if (look === "grid") {
-    const short = ["students", "first revenue", "weekly active users", "live roles"];
+    const short = ["students", "first revenue", "weekly active users", "open roles tracked"];
     return (
       <div className="tx-neutral relative h-full w-full grid grid-cols-[auto_auto] place-content-center gap-x-12 md:gap-x-24 gap-y-8 md:gap-y-10 px-6 pb-8">
         {PROOF.slice(0, 4).map((p, i) => (
@@ -323,8 +324,8 @@ function PipelineAlt({ look }: { look: "code" | "funnel" | "dots" | "index" | "t
       <div className="relative h-full w-full flex items-center justify-center bg-[#0F1420] px-6">
         <pre className="m-0 font-[family-name:var(--font-dm-mono)] text-[12px] md:text-[13.5px] leading-[1.75] text-[#C9D3E6] whitespace-pre-wrap">
 <span className="text-[#6B7A99]">{"// every morning"}</span>{"\n"}
-<span className="text-[#8FA8F0]">for</span>{" page "}<span className="text-[#8FA8F0]">of</span>{" careerPages "}<span className="text-[#6B7A99]">{"// ~2,500"}</span>{"\n"}
-{"  roles.upsert(fetch(page)) "}<span className="text-[#6B7A99]">{"// 5,400+ live"}</span>{"\n"}
+<span className="text-[#8FA8F0]">for</span>{" page "}<span className="text-[#8FA8F0]">of</span>{" careerPages "}<span className="text-[#6B7A99]">{"// ~20,000"}</span>{"\n"}
+{"  roles.upsert(fetch(page)) "}<span className="text-[#6B7A99]">{"// ~300,000 live"}</span>{"\n"}
 {"\n"}
 <span className="text-[#8FA8F0]">at</span>{" "}<span className="text-[#CDF05B]">&quot;7:00&quot;</span>{" email(students) "}<span className="text-[#6B7A99]">{"// 750+"}</span>
         </pre>
@@ -333,7 +334,7 @@ function PipelineAlt({ look }: { look: "code" | "funnel" | "dots" | "index" | "t
   if (look === "funnel")
     return (
       <div className="relative h-full w-full flex flex-col items-center justify-center gap-1.5 px-6">
-        {[["~2,500", "career pages", "100%"], ["5,400+", "live roles", "74%"], ["750+", "students at 7am", "46%"]].map(([n, l, w], i) => (
+        {[["~20,000", "career pages", "100%"], ["~300,000", "live roles", "74%"], ["750+", "students at 7am", "46%"]].map(([n, l, w], i) => (
           <div key={l} className="flex items-center justify-between rounded-[10px] px-4 py-2.5" style={{ width: w, minWidth: 200, background: ["#DCE6FB", "#AFC3EE", "#2C4FB8"][i], color: i === 2 ? "#fff" : "#1E3A8A" }}>
             <span className="text-[18px] md:text-[20px] font-semibold tracking-[-0.03em]">{n}</span>
             <span className={`text-[12px] ${i === 2 ? "text-white/80" : "text-[#1E3A8A]/70"}`}>{l}</span>
@@ -347,14 +348,14 @@ function PipelineAlt({ look }: { look: "code" | "funnel" | "dots" | "index" | "t
         <div className="grid gap-[3px]" style={{ gridTemplateColumns: "repeat(50, minmax(0, 1fr))", width: "min(86%, 420px)" }}>
           {Array.from({ length: 2500 }, (_, i) => <span key={i} className="block aspect-square rounded-full" style={{ background: i % 13 === 0 ? "#2C4FB8" : "#C9D3E6" }} />)}
         </div>
-        <p className="m-0 mt-4 text-[13px] text-[#374151]">2,500 career pages, one dot each. Checked every day.</p>
+        <p className="m-0 mt-4 text-[13px] text-[#374151]">~20,000 career pages, shown as dots. Checked every day.</p>
       </div>
     );
   if (look === "index")
     return (
       <div className="relative h-full w-full flex items-center justify-center px-6">
         <dl className="m-0 w-full max-w-[380px] font-[family-name:var(--font-dm-mono)] text-[13px] text-[#374151] divide-y divide-[#DCE3EF] border-y border-[#DCE3EF]">
-          {[["career pages watched", "~2,500"], ["live roles indexed", "5,400+"], ["students on alerts", "750+"], ["alerts sent", "7:00 am"]].map(([k, v]) => (
+          {[["career pages watched", "~20,000"], ["live roles indexed", "~300,000"], ["students on alerts", "750+"], ["alerts sent", "7:00 am"]].map(([k, v]) => (
             <div key={k} className="flex justify-between py-2.5"><dt>{k}</dt><dd className="m-0 text-[#111827]">{v}</dd></div>
           ))}
         </dl>
@@ -363,7 +364,7 @@ function PipelineAlt({ look }: { look: "code" | "funnel" | "dots" | "index" | "t
   return (
     <div className="relative h-full w-full flex flex-col justify-center px-8 md:px-12">
       <p className="m-0 text-[26px] md:text-[36px] leading-[1.12] font-medium tracking-[-0.03em] text-[#111827]">
-        ~2,500 career pages, <span className="text-[#9CA3AF]">checked every day.</span> 5,400+ live roles. <span className="text-[#2C4FB8]">750+ students emailed at 7am.</span>
+        ~20,000 career pages, <span className="text-[#9CA3AF]">checked every day.</span> ~300,000 live roles. <span className="text-[#2C4FB8]">750+ students emailed at 7am.</span>
       </p>
     </div>
   );
@@ -393,8 +394,8 @@ const PILLS = ["tx-pill tx-pill-coral", "tx-pill tx-pill-iris", "tx-pill tx-pill
 
 function PipelineVisual({ tex = "none" }: { tex?: Tex }) {
   const steps = [
-    { n: "~2,500", t: "company career pages", tool: "Greenhouse · Lever · Ashby +3" },
-    { n: "5,400+", t: "live roles indexed", tool: "Supabase" },
+    { n: "~20,000", t: "company career pages", tool: "Greenhouse · Lever · Ashby +3" },
+    { n: "~300,000", t: "live roles indexed", tool: "Supabase" },
     { n: "750+", t: "students on daily alerts", tool: "email at 7am", out: true },
   ];
   const plain = { tile: "bg-white border border-[#E3E7EF] text-[#111827] shadow-[0_14px_30px_-22px_rgba(27,45,88,0.55)]", out: "bg-[#1B2D58] border border-[#1B2D58] text-white shadow-[0_14px_30px_-22px_rgba(27,45,88,0.55)]", sub: "text-[#4B5563]", outSub: "text-white/75", mono: "text-[#8A93A6]", outMono: "text-[#C8D6F5]" };
@@ -563,7 +564,7 @@ export function YokeLogo({ look }: { look: "canvas" | "facts" | "icon" | "glass"
       <div className="relative h-full w-full flex flex-col items-center justify-center gap-6 bg-[#F7F4EC]">
         {lockup()}
         <div className="flex gap-6 md:gap-10 text-center">
-          {[["50+", "pages shipped"], ["~33%", "lower cost per lead"]].map(([n, l]) => (
+          {[["50+", "pages shipped"], ["$150 → $75", "cost per lead, the goal"]].map(([n, l]) => (
             <div key={l}><p className="m-0 text-[26px] md:text-[32px] font-semibold tracking-[-0.04em] text-[#111317] leading-none">{n}</p><p className="m-0 mt-1.5 text-[12px] text-[#686A63]">{l}</p></div>
           ))}
         </div>
@@ -709,16 +710,16 @@ function YokeSimple({ look }: { look: "num" | "cpl" | "pages" | "search" | "char
         <p className="m-0 flex items-baseline gap-3 md:gap-4 font-semibold tracking-[-0.05em] leading-none">
           <span className="text-[40px] md:text-[52px] text-[#9CA3AF]">$150</span>
           <span className="text-[28px] md:text-[34px] text-[#9CA3AF]">→</span>
-          <span className="text-[56px] md:text-[76px]" style={{ color: NAVY }}>$100</span>
+          <span className="text-[56px] md:text-[76px]" style={{ color: NAVY }}>$75</span>
         </p>
-        <p className="m-0 mt-3 text-[14px] text-[#6B7280]">cost per lead</p>
+        <p className="m-0 mt-3 text-[14px] text-[#6B7280]">cost per lead, the target</p>
       </div>
     );
   if (look === "strike")
     return (
       <div className={`${wrap} gap-2.5`}>
         <span className="rounded-full bg-white/70 px-4 py-2 text-[15px] text-[#9CA3AF] line-through decoration-[#9CA3AF]">$150 per lead</span>
-        <span className="rounded-full px-5 py-2.5 text-[18px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(44,79,184,0.7)]" style={{ background: BLUE }}>$100 per lead</span>
+        <span className="rounded-full px-5 py-2.5 text-[18px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(44,79,184,0.7)]" style={{ background: BLUE }}>$75 target</span>
       </div>
     );
   if (look === "pages")
@@ -753,9 +754,9 @@ function YokeSimple({ look }: { look: "num" | "cpl" | "pages" | "search" | "char
           <circle cx="10" cy="22" r="4.5" fill="#fff" stroke="#9CA3AF" strokeWidth="2" />
           <circle cx="210" cy="88" r="5.5" fill={BLUE} />
           <text x="10" y="12" fontSize="11" fill="#9CA3AF">$150</text>
-          <text x="210" y="106" fontSize="12" fontWeight="600" fill={NAVY} textAnchor="end">$100</text>
+          <text x="210" y="106" fontSize="12" fontWeight="600" fill={NAVY} textAnchor="end">$75 target</text>
         </svg>
-        <p className="m-0 mt-2 text-[13px] text-[#6B7280]">cost per lead</p>
+        <p className="m-0 mt-2 text-[13px] text-[#6B7280]">cost per lead, heading to the target</p>
       </div>
     );
   if (look === "word")
@@ -854,14 +855,14 @@ function PipelineSimple({ look }: { look: "num" | "flow" | "email" | "sources" |
   if (look === "num")
     return (
       <div className={wrap}>
-        <p className="m-0 text-[80px] md:text-[112px] leading-none font-semibold tracking-[-0.06em]" style={{ color: SITE_NAVY }}>5,400+</p>
+        <p className="m-0 text-[80px] md:text-[112px] leading-none font-semibold tracking-[-0.06em]" style={{ color: SITE_NAVY }}>~300,000</p>
         <p className="m-0 mt-2 text-[14px] text-[#6B7280]">live roles, straight from career pages</p>
       </div>
     );
   if (look === "flow")
     return (
       <div className={`${wrap} flex-row gap-3 md:gap-5`}>
-        {[["~2,500", "career pages"], ["5,400+", "live roles"], ["750+", "inboxes at 7am"]].map(([n, l], i) => (
+        {[["~20,000", "career pages"], ["~300,000", "live roles"], ["750+", "inboxes at 7am"]].map(([n, l], i) => (
           <span key={l} className="flex items-center gap-3 md:gap-5">
             {i > 0 && <span className="text-[20px] text-[#9CA3AF]">→</span>}
             <span className="flex flex-col items-center">
@@ -891,7 +892,7 @@ function PipelineSimple({ look }: { look: "num" | "flow" | "email" | "sources" |
         </div>
         <span className="text-[22px] text-[#9CA3AF]">→</span>
         <span className="grid place-items-center size-24 md:size-28 rounded-full text-white text-center shadow-[0_14px_30px_-14px_rgba(44,79,184,0.7)]" style={{ background: SITE_BLUE }}>
-          <span><span className="block text-[20px] md:text-[24px] font-semibold leading-none">5,400+</span><span className="block mt-1 text-[11px] opacity-80">roles</span></span>
+          <span><span className="block text-[20px] md:text-[24px] font-semibold leading-none">~300,000</span><span className="block mt-1 text-[11px] opacity-80">roles</span></span>
         </span>
       </div>
     );
@@ -911,7 +912,7 @@ function PipelineSimple({ look }: { look: "num" | "flow" | "email" | "sources" |
   return (
     <BlueGlass>
       <p className="m-0 font-[family-name:var(--font-instrument)] text-[30px] md:text-[36px] leading-none text-[#111827]">job pipeline</p>
-      <p className="m-0 mt-3 text-[14px] text-[#374151]">~2,500 career pages → 5,400+ roles → 750+ inboxes at 7am.</p>
+      <p className="m-0 mt-3 text-[14px] text-[#374151]">~20,000 career pages → ~300,000 roles → 750+ inboxes at 7am.</p>
     </BlueGlass>
   );
 }
@@ -1012,12 +1013,371 @@ const DESIGN: Card[] = [
 const STATS = [
   { n: "1,100+", l: "useno users" },
   { n: "50+", l: "pages shipped at yoke" },
-  { n: "~33%", l: "lower cost per lead" },
-  { n: "5,400+", l: "live roles indexed" },
+  { n: "$75", l: "cost-per-lead target at yoke" },
+  { n: "~300,000", l: "open roles tracked" },
 ];
+
+// The homepage hero: useno's B2B hiring-signal engine. Numbers from Lucas (approved wording) and the engine's fetch log;
+// the list rows are the top of one real agency list (Nov 2026), agency not named.
+const ENGINE_ROWS = [
+  { co: "Reliable Robotics", match: 29, open: 75 },
+  { co: "Mercor", match: 28, open: 108 },
+  { co: "Tailscale", match: 22, open: 87 },
+  { co: "Chainguard", match: 20, open: 106 },
+];
+
+// Hero visuals. Every value is from useno-b2b's Dec 1, 2026 run (data/roles.jsonl), its agency lists (outreach/v2-lists)
+// or the drafted first lines (outreach/v2-notes). Agencies are never named.
+const panel = (dark: boolean) => (dark ? "bg-black/30 ring-1 ring-white/10" : "bg-white/80 ring-1 ring-[#111827]/5");
+const mono = "font-[family-name:var(--font-dm-mono)]";
+const FIRST_LINE = "Hey {first}, saw {agency} focuses on engineering, product and AI hires. I pulled 30 companies opening those roles right now, like Reliable Robotics (29 open).";
+
+// 1. One real company moving through the pipeline, one stage lighting up at a time.
+const FLOW = [
+  { k: "career page", v: "jobs.ashbyhq.com/reliable-robotics", d: "75 open roles" },
+  { k: "signal", v: "34 new in 30 days", d: "23 more open 30–90 days" },
+  { k: "score", v: "29 matching roles", d: "#1 on an engineering agency's list" },
+  { k: "clay row", v: "Reliable Robotics · 29 · 75", d: "Sr. Mechanical Engineer, SF" },
+  { k: "heyreach", v: "first line drafted", d: "“…like Reliable Robotics (29 open).”" },
+];
+export function EngineFlow({ dark, compact = false }: { dark: boolean; compact?: boolean }) {
+  return (
+    <div>
+      <ol className={`m-0 p-0 list-none grid gap-2 sm:grid-cols-2 ${compact ? "" : "lg:grid-cols-5"}`}>
+        {FLOW.map((f, i) => (
+          <li key={f.k} className={`relative rounded-[18px] p-4 md:p-5 min-h-[132px] sm:last:col-span-2 ${compact ? "" : "lg:last:col-span-1"} opacity-60 animate-[stageon_10s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:opacity-100 ${panel(dark)}`} style={{ animationDelay: `${i * 2}s` }}>
+            <p className={`m-0 ${mono} text-[10.5px] uppercase tracking-[0.12em] ${dark ? "text-white/60" : "engine-hl"}`}>{String(i + 1).padStart(2, "0")} · {f.k}</p>
+            <p className="m-0 mt-3 text-[16px] md:text-[18px] font-semibold leading-snug tracking-[-0.01em] break-words">{f.v}</p>
+            <p className={`m-0 mt-1.5 text-[13px] leading-snug ${dark ? "text-white/60" : "text-[#6B7280]"}`}>{f.d}</p>
+            {!compact && i < FLOW.length - 1 && <span aria-hidden="true" className={`hidden lg:block absolute -right-[7px] top-1/2 -translate-y-1/2 z-10 text-[12px] ${dark ? "text-white/40" : "text-[#9CA3AF]"}`}>→</span>}
+          </li>
+        ))}
+      </ol>
+      <p className={`m-0 mt-3 ${mono} text-[11px] ${dark ? "text-white/40" : "text-[#9CA3AF]"}`}>real run, Dec 1, 2026 · agency not named</p>
+    </div>
+  );
+}
+
+// 0. A direct copy of Clay's hero diagram (Build lead lists → Enrich → Write emails, joined by curved arrows),
+// rebuilt with the engine's own data: Dec 1 run totals, real detections and the real drafted first line.
+const CLAY_BOXES = [
+  {
+    n: "1. Read", t: "career pages", tag: "bg-[#2C6BED] text-white", pick: "6 job systems",
+    rows: [["greenhouse", "boards.greenhouse.io/chainguard"], ["ashby", "jobs.ashbyhq.com/reliable-robotics"], ["lever", "jobs.lever.co/…"]],
+    foot: "293,255 roles read this run",
+  },
+  {
+    n: "2. Score", t: "buying signals", tag: "bg-[#22A06B] text-white", pick: "",
+    rows: [["", "Hiring velocity · Reliable Robotics, 34 in 30 days"], ["", "New team · Clera, Founding Sales Rep"], ["", "Open 30–90 days · Chainguard, 41 roles"]],
+    foot: "291 companies flagged across 33 lists",
+  },
+  {
+    n: "3. Write", t: "the first line", tag: "bg-[#7A5AF8] text-white", pick: "",
+    rows: [["heyreach", "Hey {first}, saw {agency} focuses on engineering…"], ["clay", "…I pulled 30 companies opening those roles"], ["heyreach", "…like Reliable Robotics (29 open)."]],
+    foot: "50 agencies sent a list · 75+ reached",
+  },
+];
+function ClayBox({ b, cls = "" }: { b: (typeof CLAY_BOXES)[number]; cls?: string }) {
+  return (
+    <div className={`w-full rounded-[14px] border-2 border-[#111827] bg-white p-3 text-[#111827] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)] ${cls}`}>
+      <p className="m-0 flex items-center gap-2 text-[14px] font-semibold"><span className={`rounded-[6px] px-2 py-0.5 ${b.tag}`}>{b.n}</span>{b.t}</p>
+      <div className="mt-2.5 rounded-[10px] border border-[#E5E7EB]">
+        {b.pick && <p className="m-0 flex items-center justify-between px-3 py-2 text-[12.5px] text-[#6B7280] border-b border-[#E5E7EB]">{b.pick}<span aria-hidden="true">⌄</span></p>}
+        {b.rows.map(([logo, text], i) => (
+          <p key={i} className={`m-0 flex items-center gap-2 px-3 py-2 text-[12.5px] ${i ? "border-t border-[#F0F1F3]" : ""}`}>
+            {logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`/logos/${logo}.png`} alt="" width={16} height={16} className="size-4 shrink-0 rounded-[4px]" />
+            ) : <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#22A06B]" />}
+            <span className="truncate">{text}</span>
+          </p>
+        ))}
+      </div>
+      <p className="m-0 mt-2.5 flex items-center gap-1.5 text-[12px] font-medium"><span aria-hidden="true">✓</span>{b.foot}</p>
+    </div>
+  );
+}
+function EngineClay({ dark }: { dark: boolean }) {
+  const arrow = dark ? "stroke-white/70" : "stroke-[#111827]/45";
+  return (
+    <div>
+      {/* Wide: Clay's layout. Box 1 left, box 2 up right, box 3 down right, curved arrows between, one looping back. */}
+      <div className="relative hidden lg:block h-[470px]">
+        <svg aria-hidden="true" className="absolute inset-0 size-full" viewBox="0 0 1000 470" preserveAspectRatio="none" fill="none">
+          <defs><marker id="clayhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" className={dark ? "fill-white/70" : "fill-[#111827]/45"} /></marker></defs>
+          <path d="M330 150 C 380 60, 420 50, 470 70" className={arrow} strokeWidth="2" markerEnd="url(#clayhead)" />
+          <path d="M760 250 C 800 280, 800 300, 770 320" className={arrow} strokeWidth="2" markerEnd="url(#clayhead)" />
+          <path d="M520 400 C 420 440, 300 430, 250 360" className={arrow} strokeWidth="2" markerEnd="url(#clayhead)" />
+        </svg>
+        <ClayBox b={CLAY_BOXES[0]} cls="absolute left-0 top-[110px] max-w-[330px]" />
+        <ClayBox b={CLAY_BOXES[1]} cls="absolute left-[46%] top-0 max-w-[360px]" />
+        <ClayBox b={CLAY_BOXES[2]} cls="absolute right-0 top-[270px] max-w-[380px]" />
+      </div>
+      {/* Narrow: the same three boxes stacked, arrows pointing down */}
+      <div className="lg:hidden flex flex-col items-stretch gap-2">
+        {CLAY_BOXES.map((b, i) => (
+          <div key={b.n} className="flex flex-col items-center gap-2">
+            <ClayBox b={b} />
+            {i < CLAY_BOXES.length - 1 && <span aria-hidden="true" className={`text-[18px] ${dark ? "text-white/60" : "text-[#111827]/40"}`}>↓</span>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// 2. Real detected signals ticking past.
+const SIGNALS = [
+  { co: "Clera", s: "Founding Sales Representative", t: "new sales team", d: "Nov 24" },
+  { co: "Mercor", s: "45 roles in 30 days", t: "Sales Lead, Partnerships Lead", d: "Nov" },
+  { co: "Perplexity", s: "Founding Account Executive, EMEA", t: "new team", d: "Nov 19" },
+  { co: "Tailscale", s: "47 roles in 30 days", t: "Director, Revenue Enablement", d: "Nov" },
+  { co: "Watershed", s: "Founding sales development rep", t: "new sales team", d: "Nov 25" },
+  { co: "Chainguard", s: "47 roles in 30 days", t: "20 of them GTM", d: "Nov" },
+  { co: "Andercore", s: "Founding GTM Associate", t: "new GTM team", d: "Nov 18" },
+  { co: "Reliable Robotics", s: "34 roles in 30 days", t: "23 more open 30–90 days", d: "Nov" },
+];
+function EngineFeed({ dark }: { dark: boolean }) {
+  const row = (x: (typeof SIGNALS)[number], key: string) => (
+    <li key={key} className={`flex items-baseline gap-3 py-2.5 border-b ${dark ? "border-white/10" : "border-[#111827]/10"} text-[13.5px]`}>
+      <span className={`${mono} w-[52px] shrink-0 text-[11px] ${dark ? "text-white/40" : "text-[#9CA3AF]"}`}>{x.d}</span>
+      <span className="w-[120px] sm:w-[150px] shrink-0 font-semibold truncate">{x.co}</span>
+      <span className="min-w-0 flex-1 truncate">{x.s}</span>
+      <span className={`hidden sm:inline shrink-0 rounded-full px-2.5 py-0.5 text-[11.5px] ${dark ? "bg-[#9DB4F2]/15 text-[#C9D6FA]" : "bg-[#E8EEFC] text-[#2C4FB8]"}`}>{x.t}</span>
+    </li>
+  );
+  return (
+    <div className={`relative h-[230px] overflow-hidden rounded-[16px] px-4 ${panel(dark)}`}>
+      <ul className="m-0 p-0 list-none animate-[feedup_20s_linear_infinite] motion-reduce:animate-none">
+        {[...SIGNALS, ...SIGNALS].map((x, i) => row(x, `${x.co}-${i}`))}
+      </ul>
+      <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-12 ${dark ? "bg-gradient-to-t from-[#141C33]" : "bg-gradient-to-t from-[#F4F6FB]"}`} />
+    </div>
+  );
+}
+
+// 3. A real job post, the signal words in it, the row it becomes and the line it feeds.
+function EnginePost({ dark }: { dark: boolean }) {
+  const hl = dark ? "bg-[#9DB4F2]/25 text-white" : "bg-[#DCE6FB] text-[#1E3A8A]";
+  const sub = dark ? "text-white/60" : "text-[#6B7280]";
+  return (
+    <div className="grid gap-2 md:grid-cols-[1.1fr_auto_1fr_auto_1.2fr] md:items-stretch">
+      <div className={`rounded-[14px] p-4 ${panel(dark)}`}>
+        <p className={`m-0 ${mono} text-[10.5px] uppercase tracking-[0.12em] ${sub}`}>job post · Nov 24</p>
+        <p className="m-0 mt-2 text-[16px] font-semibold leading-snug"><mark className={`rounded px-1 ${hl}`}>Founding</mark> <mark className={`rounded px-1 ${hl}`}>Sales</mark> Representative</p>
+        <p className={`m-0 mt-1 text-[13px] ${sub}`}>Clera · 213 of its 286 open roles posted in the last 30 days</p>
+      </div>
+      <span aria-hidden="true" className={`hidden md:grid place-items-center text-[14px] ${sub}`}>→</span>
+      <div className={`rounded-[14px] p-4 ${panel(dark)}`}>
+        <p className={`m-0 ${mono} text-[10.5px] uppercase tracking-[0.12em] ${sub}`}>signals</p>
+        <div className="mt-2 flex flex-wrap gap-1.5 text-[12px]">
+          {["new sales team", "hiring velocity: 213 in 30 days"].map((t) => <span key={t} className={`rounded-full px-2.5 py-1 ${hl}`}>{t}</span>)}
+        </div>
+      </div>
+      <span aria-hidden="true" className={`hidden md:grid place-items-center text-[14px] ${sub}`}>→</span>
+      <div className={`rounded-[14px] p-4 ${panel(dark)}`}>
+        <p className={`m-0 ${mono} text-[10.5px] uppercase tracking-[0.12em] ${sub}`}>first line, from the template</p>
+        <p className="m-0 mt-2 text-[13px] leading-[1.5]">{FIRST_LINE}</p>
+      </div>
+    </div>
+  );
+}
+
+// 4. A Clay-style table whose columns resolve left to right.
+const TABLE = [
+  { co: "Reliable Robotics", open: 75, recent: 34, sig: "velocity: 34 in 30 days" },
+  { co: "Mercor", open: 104, recent: 45, sig: "new GTM: Sales Lead" },
+  { co: "Tailscale", open: 85, recent: 47, sig: "new RevOps: Revenue Enablement" },
+  { co: "Chainguard", open: 106, recent: 47, sig: "20 GTM roles in 30 days" },
+];
+function EngineTable({ dark }: { dark: boolean }) {
+  const cols = ["company", "open roles", "new, 30 days", "signal", "first line (template)"];
+  const cell = (c: number) => ({ animationDelay: `${c * 0.9}s` });
+  const sub = dark ? "text-white/45" : "text-[#9CA3AF]";
+  return (
+    <div className={`overflow-x-auto rounded-[16px] p-4 ${panel(dark)}`}>
+      <table className="w-full min-w-[620px] border-collapse text-[13px] tabular-nums">
+        <thead><tr className={sub}>{cols.map((c) => <th key={c} className="text-left font-normal pb-2 pr-3">{c}</th>)}</tr></thead>
+        <tbody>
+          {TABLE.map((r) => (
+            <tr key={r.co} className={`border-t ${dark ? "border-white/10" : "border-[#111827]/10"}`}>
+              {[r.co, r.open, r.recent, r.sig, `…like ${r.co} (${r.recent} new)`].map((v, c) => (
+                <td key={c} className={`py-2 pr-3 opacity-0 animate-[colin_9s_ease-out_infinite] motion-reduce:animate-none motion-reduce:opacity-100 ${c === 0 ? "font-semibold" : ""} ${c === 4 ? (dark ? "text-white/70" : "text-[#4B5563]") : ""}`} style={cell(c)}>{v}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+// 5. Before: the static agency list.
+function EngineList({ dark }: { dark: boolean }) {
+  return (
+    <div className={`max-w-[440px] rounded-[16px] p-4 ${panel(dark)}`}>
+      <p className={`m-0 ${mono} text-[11px] ${dark ? "text-white/45" : "text-[#9CA3AF]"}`}>one agency&apos;s list · Nov 2026</p>
+      <table className="mt-3 w-full border-collapse text-[13px] tabular-nums">
+        <tbody>
+          {ENGINE_ROWS.map((r) => (
+            <tr key={r.co} className={`border-t ${dark ? "border-white/10" : "border-[#111827]/10"}`}><td className="py-1.5">{r.co}</td><td className="py-1.5 text-right font-semibold">{r.match}</td><td className="py-1.5 text-right opacity-60">{r.open}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function EngineHero({ dark = false }: { dark?: boolean }) {
+  const ink = dark ? "text-white" : "text-[#111827]";
+  const soft = dark ? "text-white/65" : "text-[#4B5563]";
+  const faint = dark ? "text-white/45" : "text-[#9CA3AF]";
+  return (
+    <section id="engine" aria-labelledby="engine-title" className="mt-10 md:mt-12">
+      <Link href="/work/useno" className={`group relative block overflow-hidden rounded-[32px] px-6 py-10 md:px-14 md:py-16 ${ink} ${dark ? "engine-bg-dark" : "engine-bg-light"}`}>
+        <Sw id="enginetop" def="i" v={{
+          i: (
+            <>
+              <h2 id="engine-title" className="m-0 text-[24px] md:text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">The useno hiring-signal engine</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
+          a: (
+            <>
+              <h2 id="engine-title" className="m-0 max-w-[820px] text-[32px] md:text-[56px] leading-[1.02] font-medium tracking-[-0.04em]">Recruiting agencies reach companies <span className={dark ? "text-white/60" : "engine-hl"}>the week they start hiring.</span></h2>
+              <p className={`m-0 mt-5 max-w-[60ch] text-[16px] md:text-[18px] leading-[1.5] ${soft}`}>It reads ~300,000 open roles on ~20,000 career pages and flags which companies just started hiring.</p>
+            </>
+          ),
+          b: (
+            <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+              <h2 className="m-0 text-[30px] md:text-[44px] leading-[1.04] font-medium tracking-[-0.035em]">Recruiting agencies reach companies <span className={dark ? "text-white/60" : "engine-hl"}>the week they start hiring.</span></h2>
+              <p className={`m-0 text-[15px] md:text-[16px] leading-[1.55] ${soft}`}>It reads ~300,000 open roles on ~20,000 career pages and flags which companies just started hiring.</p>
+            </div>
+          ),
+          c: (
+            <div className="text-center">
+              <h2 className="m-0 mx-auto max-w-[860px] text-[32px] md:text-[56px] leading-[1.02] font-medium tracking-[-0.04em]">Recruiting agencies reach companies <span className={dark ? "text-white/60" : "engine-hl"}>the week they start hiring.</span></h2>
+              <p className={`m-0 mx-auto mt-5 max-w-[56ch] text-[16px] md:text-[18px] leading-[1.5] ${soft}`}>It reads ~300,000 open roles on ~20,000 career pages and flags which companies just started hiring.</p>
+            </div>
+          ),
+          d: (
+            <>
+              <p className={`m-0 font-[family-name:var(--font-dm-mono)] text-[11.5px] uppercase tracking-[0.12em] ${faint}`}>useno b2b · hiring-signal engine</p>
+              <h2 className="m-0 mt-4 max-w-[820px] text-[32px] md:text-[56px] leading-[1.02] font-medium tracking-[-0.04em]">Recruiting agencies reach companies <span className={dark ? "text-white/60" : "engine-hl"}>the week they start hiring.</span></h2>
+            </>
+          ),
+          e: (
+            <>
+              <h2 className="m-0 max-w-[900px] text-[32px] md:text-[56px] leading-[1.02] font-medium tracking-[-0.04em] tabular-nums">293,255 roles read. <span className={dark ? "text-white/60" : "engine-hl"}>291 companies flagged.</span></h2>
+              <p className={`m-0 mt-5 max-w-[60ch] text-[16px] md:text-[18px] leading-[1.5] ${soft}`}>So recruiting agencies reach companies the week they start hiring.</p>
+            </>
+          ),
+          f: <h2 className="m-0 max-w-[820px] text-[34px] md:text-[64px] leading-[1] font-medium tracking-[-0.045em]">Recruiting agencies reach companies <span className={dark ? "text-white/60" : "engine-hl"}>the week they start hiring.</span></h2>,
+          g: (
+            <>
+              <p className={`m-0 text-[15px] ${soft}`}>Recruiting agencies reach companies the week they start hiring.</p>
+              <h2 className="m-0 mt-3 max-w-[900px] text-[30px] md:text-[50px] leading-[1.05] font-medium tracking-[-0.04em]">It reads ~300,000 open roles and flags <span className={dark ? "text-white/60" : "engine-hl"}>which companies just started hiring.</span></h2>
+            </>
+          ),
+          h: (
+            <>
+              <h2 className="m-0 max-w-[1100px] text-[28px] md:text-[38px] xl:text-[44px] leading-[1.02] font-medium tracking-[-0.04em]">Recruiting agencies reach companies <span className={dark ? "text-white/60" : "engine-hl"}>the week they start hiring.</span></h2>
+              <p className={`m-0 mt-5 max-w-[62ch] text-[16px] md:text-[18px] leading-[1.5] ${soft}`}>An engine I built for useno. It reads ~300,000 open roles a day.</p>
+            </>
+          ),
+        }} />
+        <div className="mt-12 md:mt-16">
+          <Sw id="enginevis" def="w" v={{
+            x: <EngineRaw />,
+            w: <EngineColumnsPro />,
+            j: <EngineClay dark={dark} />,
+            k: <EngineNodes dark={dark} />,
+            l: <EngineHub dark={dark} />,
+            m: <EngineSteps dark={dark} />,
+            n: <EngineLog />,
+            o: <EngineSearch />,
+            p: <EngineSpike dark={dark} />,
+            q: <EngineFunnel dark={dark} />,
+            r: <EngineWired />,
+            s: <EngineBento />,
+            t: <EngineTabs dark={dark} />,
+            u: <EngineTimeline dark={dark} />,
+            v: <EngineColumns dark={dark} />,
+            f: <EngineFlow dark={dark} />,
+            g: <EngineFeed dark={dark} />,
+            h: <EnginePost dark={dark} />,
+            i: <EngineTable dark={dark} />,
+            e: <EngineList dark={dark} />,
+          }} />
+        </div>
+        <p className={`m-0 mt-8 text-[13px] ${faint} group-hover:underline underline-offset-4`}>how it works, in the useno case study ↗</p>
+      </Link>
+    </section>
+  );
+}
 
 const SPECS: Spec[] = [
   NAV_SPEC,
+  { id: "enginevis", label: "Hero visual", target: "#engine", round: 5, def: "w", options: [
+    { key: "w", label: "★ Three textured columns, real logos" },
+    { key: "x", label: "Raw outputs: list CSV, fetch log, message (rejected: too AI)" },
+    { key: "j", label: "Copy of Clay: read → score → write, joined by arrows" },
+    { key: "p", label: "Copy of Ramp: Clera's spike, 197 roles this week" },
+    { key: "k", label: "Copy of Retool: workflow nodes with tool tags" },
+    { key: "l", label: "Copy of Customer.io: sources → hub → Clay, HeyReach" },
+    { key: "m", label: "Copy of Midday: steps left, flagged table right" },
+    { key: "n", label: "Copy of Firecrawl: 3 commands + the run log" },
+    { key: "o", label: "Copy of Amplemarket: the signal as a search" },
+    { key: "q", label: "Copy of Wild: ~300,000 → 291 → 30 → 1 as squares" },
+    { key: "r", label: "Copy of Dovetail: dark, logos wired to signals" },
+    { key: "s", label: "Copy of Attio: dark bento of real records" },
+    { key: "t", label: "Copy of Rox: step tabs + one big message panel" },
+    { key: "u", label: "Copy of Zaro: timeline, read → reach that week" },
+    { key: "v", label: "Copy of V7: connect → analyze → generate" },
+    { key: "f", label: "Pipeline flow: Reliable Robotics, stage by stage" },
+    { key: "g", label: "Live signal feed, real detections" },
+    { key: "h", label: "Job post → signals → first line" },
+    { key: "i", label: "Clay-style table filling in" },
+    { key: "e", label: "Before: static agency list" },
+  ] },
+  { id: "enginetop", label: "Hero top: headline + line", target: "#engine", round: 3, def: "i", options: [
+    { key: "i", label: "★ A name, not a slogan: The useno hiring-signal engine" },
+    { key: "h", label: "Headline + short line (previous pick)" },
+    { key: "a", label: "Big headline + one line" },
+    { key: "b", label: "Headline left, line right" },
+    { key: "c", label: "Centred" },
+    { key: "d", label: "Mono kicker + headline, no line" },
+    { key: "e", label: "Numbers as the headline: 293,255 → 291" },
+    { key: "f", label: "Headline only, bigger" },
+    { key: "g", label: "Line as the headline, headline small" },
+  ] },
+  { id: "enginehl", label: "Hero headline highlight", target: "#engine", round: 2, def: "h3", options: [
+    { key: "h3", label: "★ No accent, all dark (the intro above keeps the highlight)" },
+    { key: "h1", label: "Warm grainy highlight, dark text" },
+    { key: "h2", label: "Blue grainy highlight (like the homepage line)" },
+    { key: "h4", label: "Darker grey" },
+    { key: "h5", label: "Terracotta" },
+    { key: "h6", label: "Thick underline" },
+  ] },
+  { id: "enginebg", label: "Hero background", target: "#engine", round: 2, def: "l5", options: [
+    { key: "l5", label: "★ Light hero: Clay cream with pastel blobs (your pick)" },
+    { key: "d1", label: "Dark hero: navy grain" },
+    { key: "d2", label: "Dark hero: near-black" },
+    { key: "d3", label: "Dark hero: forest, lime glow" },
+    { key: "d4", label: "Dark hero: plum" },
+    { key: "d5", label: "Dark hero: blue to violet mesh" },
+    { key: "l1", label: "Light hero: blue grain" },
+    { key: "l2", label: "Light hero: plain white, thin border" },
+    { key: "l3", label: "Light hero: warm paper grain" },
+    { key: "l4", label: "Light hero: lavender wash" },
+    { key: "l6", label: "Light hero: mint" },
+    { key: "l7", label: "Light hero: sky to lilac gradient" },
+  ] },
+  { id: "engine", label: "Hero: hiring-signal engine", target: "#engine", round: 2, def: "c", options: [
+    { key: "b", label: "★ Dark: the engine, its numbers and a real list" },
+    { key: "c", label: "Light grain version" },
+    { key: "a", label: "Before: no hero" },
+  ] },
   { id: "cardring", label: "Card border", target: "#work", round: 2, def: "c", options: [
     { key: "c", label: "★ Grain-wash border on the stats card only" },
     { key: "b", label: "Grain-wash border on the cards that open pages" },
@@ -1053,7 +1413,7 @@ const SPECS: Spec[] = [
   { id: "yoke", label: "yoke card", target: ".surf", round: 16, def: "zd", options: [
     { key: "zd", label: "★ Bouncing balls in Yoke colours + logo" },
     { key: "zb", label: "★ Yoke logo in frosted glass, Yoke colours" }, { key: "y", label: "Yoke logo on Yoke canvas" },
-    { key: "z", label: "Yoke logo + 50+ pages, ~33% CPL" }, { key: "za", label: "Yoke app icon, floating" },
+    { key: "z", label: "Yoke logo + 50+ pages, $75 CPL target" }, { key: "za", label: "Yoke app icon, floating" },
     { key: "zc", label: "Dark: reversed logo, lime line" },
     { key: "w", label: "Frosted glass, Yoke coral/lime/blue + grain" }, { key: "x", label: "Frosted glass, Yoke colours: steps" },
     { key: "u", label: "Frosted glass: yoke + one line" }, { key: "v", label: "Frosted glass: Connect → Message → Reply" },
@@ -1062,9 +1422,9 @@ const SPECS: Spec[] = [
     { key: "r", label: "LinkedIn: a reply notification" }, { key: "s", label: "LinkedIn: profile card, Pending ✓" },
     { key: "t", label: "LinkedIn: six people, one replied" },
     { key: "e", label: "Ramp: hopping dots" },
-    { key: "f", label: "Just 50+, huge" }, { key: "g", label: "$150 → $100 cost per lead" },
+    { key: "f", label: "Just 50+, huge" }, { key: "g", label: "$150 → $75 cost-per-lead target" },
     { key: "h", label: "Two pills: old price struck out" }, { key: "i", label: "A small stack of pages, 50+ badge" },
-    { key: "j", label: "Search bar: yoke vs ▍" }, { key: "k", label: "One line going down, $150 to $100" },
+    { key: "j", label: "Search bar: yoke vs ▍" }, { key: "k", label: "One line going down, $150 to the $75 target" },
     { key: "l", label: "Just the word yoke, mono" }, { key: "m", label: "50 squares, one per page" },
     { key: "a", label: "Before: green and black" }, { key: "b", label: "Blue nodes" },
     { key: "c", label: "Frosted, light blue" }, { key: "d", label: "Blue, left to right" },
@@ -1101,8 +1461,8 @@ const SPECS: Spec[] = [
   ] },
   { id: "pipeline", label: "stats card (was job pipeline)", target: ".surf", round: 20, def: "v", options: [
     { key: "v", label: "★ Stats: all four, in a clean grid" }, { key: "u", label: "Stats: one huge number at a time" },
-    { key: "p", label: "★ Code: the pipeline as 4 lines" }, { key: "q", label: "Funnel: 2,500 → 5,400+ → 750+" },
-    { key: "r", label: "2,500 dots, one per career page" }, { key: "s", label: "Mono index table" },
+    { key: "p", label: "★ Code: the pipeline as 4 lines" }, { key: "q", label: "Funnel: 20,000 → ~300,000 → 750+" },
+    { key: "r", label: "20,000 career pages as dots" }, { key: "s", label: "Mono index table" },
     { key: "t", label: "Just a sentence, big type" },
     { key: "i", label: "Texture: Paper" },
     { key: "j", label: "★ Texture: Frosted glass" },
@@ -1112,7 +1472,7 @@ const SPECS: Spec[] = [
     { key: "n", label: "Texture: Grain wash behind" },
     { key: "o", label: "Texture: Textured gradient pills" },
     { key: "b", label: "Ramp: one gauge, 750+ of 1,100+" }, { key: "a", label: "Before: three steps" },
-    { key: "c", label: "Just 5,400+, huge" }, { key: "d", label: "2,500 → 5,400+ → 750+" },
+    { key: "c", label: "Just ~300,000, huge" }, { key: "d", label: "20,000 → ~300,000 → 750+" },
     { key: "e", label: "The 7am email" },
     { key: "h", label: "Frosted glass, blue" },
   ] },
@@ -1539,6 +1899,8 @@ export default function Home({ page = "home" }: { page?: "home" | "archive" }) {
             </dl>
           ),
         }} />
+
+        <Sw id="engine" def="c" v={{ a: null, b: <EngineHero dark />, c: <EngineHero /> }} />
 
         <section id="work" aria-label="GTM work" className="scroll-mt-6 mt-12 md:mt-14 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
           {CARDS.map((card) => (

@@ -95,7 +95,7 @@ export function BetVisual({ slug, before }: { slug: string; before: ReactNode })
             <div className="relative flex flex-wrap items-end justify-between gap-6">
               <div>
                 <p className="m-0 text-[48px] md:text-[64px] leading-none font-semibold tracking-[-0.05em] text-[#111827]">~$150</p>
-                <p className="m-0 mt-2 text-[14px] text-[#4B5563]">per lead, before</p>
+                <p className="m-0 mt-2 text-[14px] text-[#4B5563]">per lead, the long-term average</p>
               </div>
               <p className="m-0 text-[13px] text-[#6B7280]">lead mix at baseline</p>
             </div>
@@ -176,11 +176,11 @@ export function BetVisual({ slug, before }: { slug: string; before: ReactNode })
 
 export const CASE_SPECS = (slug: string): Spec[] => [
   {
-    id: "cshero", label: "Case study hero", target: ".cs-hero", round: 5, def: slug === "useno" ? "j" : "b",
+    id: "cshero", label: "Case study hero", target: ".cs-hero", round: 6, def: slug === "useno" ? "k" : "b",
     options: slug === "lucas-os"
       ? [{ key: "b", label: "★ Terminal: the real agents, one by one" }, { key: "a", label: "Before: placeholder" }]
       : slug === "useno"
-      ? [{ key: "j", label: "★ Real board (updated UI), scrolling" }, { key: "h", label: "Real site: landing" }, { key: "f", label: "Real site: the internships board (repeats the bet)" }, { key: "g", label: "Real site: three pages fanned" }, { key: "i", label: "Real site: board + employers" }, { key: "b", label: "Same as the homepage useno card" }, { key: "a", label: "Before: animated walkthrough" }, { key: "c", label: "Tile grid, floating (homepage alt)" }, { key: "d", label: "One glossy U icon (homepage alt)" }, { key: "e", label: "Photo + small useno card (homepage alt)" }]
+      ? [{ key: "k", label: "★ Two sides, labelled: students and agencies" }, { key: "j", label: "Real board (updated UI), scrolling" }, { key: "h", label: "Real site: landing" }, { key: "f", label: "Real site: the internships board (repeats the bet)" }, { key: "g", label: "Real site: three pages fanned" }, { key: "i", label: "Real site: board + employers" }, { key: "b", label: "Same as the homepage useno card" }, { key: "a", label: "Before: animated walkthrough" }, { key: "c", label: "Tile grid, floating (homepage alt)" }, { key: "d", label: "One glossy U icon (homepage alt)" }, { key: "e", label: "Photo + small useno card (homepage alt)" }]
       : [{ key: "b", label: "★ Same as the homepage yoke card" }, { key: "a", label: "Before: animated pipeline" }, { key: "c", label: "Yoke logo in frosted glass (homepage alt)" }, { key: "d", label: "Dark: reversed logo (homepage alt)" }, { key: "e", label: "Logo + two numbers (homepage alt)" }],
   },
   {
@@ -225,9 +225,9 @@ export function HeroVisual({ slug, before }: { slug: string; before: ReactNode }
   );
   if (slug === "lucas-os") return <Sw id="cshero" def="b" v={{ a: before, b: frame(<OsTerminal />) }} />;
   const v: Record<string, ReactNode> = slug === "useno"
-    ? { j: frame(<ScrollingBoard />), f: frame(<RealSite look="board" />), g: frame(<RealSite look="fan" />), h: frame(<RealSite look="landing" />), i: frame(<RealSite look="pair" />), a: before, b: frame(<UsenoTiles look="banner" />), c: frame(<UsenoTiles look="grid" />), d: frame(<UsenoTiles look="icon" />), e: frame(<UsenoTiles look="photo" />, undefined, false) }
+    ? { k: <TwoSides />, j: frame(<ScrollingBoard />), f: frame(<RealSite look="board" />), g: frame(<RealSite look="fan" />), h: frame(<RealSite look="landing" />), i: frame(<RealSite look="pair" />), a: before, b: frame(<UsenoTiles look="banner" />), c: frame(<UsenoTiles look="grid" />), d: frame(<UsenoTiles look="icon" />), e: frame(<UsenoTiles look="photo" />, undefined, false) }
     : { a: before, b: frame(<YokeBalls />, undefined, false), c: frame(<YokeLogo look="glass" />, undefined, false), d: frame(<YokeLogo look="dark" />, undefined, false), e: frame(<YokeLogo look="facts" />, undefined, false) };
-  return <Sw id="cshero" def={slug === "useno" ? "j" : "b"} v={v} />;
+  return <Sw id="cshero" def={slug === "useno" ? "k" : "b"} v={v} />;
 }
 
 export function HeroStats({ stats, before }: { stats: Stat[]; before: ReactNode }) {
@@ -662,6 +662,164 @@ function OsBet() {
           ))}
         </div>
         <p className="relative m-0 mt-4 text-[13px] text-[#374151]">Every agent reads it before it works, so they all start from the same context.</p>
+      </div>
+    </div>
+  );
+}
+
+// useno hero: the two products side by side, each labelled, so the agency side ("buying signals") is visible up front.
+// Agency rows: the top of one real agency list (Nov 2026), agency not named.
+const AGENCY_ROWS = [["Reliable Robotics", 29, 75], ["Mercor", 28, 108], ["Tailscale", 22, 87], ["Chainguard", 20, 106]] as const;
+function TwoSides() {
+  const tag = "inline-block rounded-full bg-white/80 px-3 py-1 text-[12.5px] font-medium text-[#111827]";
+  return (
+    <div className="cs-hero relative overflow-hidden rounded-[8px] p-3 md:p-5 grid gap-3 md:grid-cols-2" style={GRAIN_BG}>
+      <Grain />
+      <div className="relative flex flex-col gap-3">
+        <span className={tag}>for students · every new internship</span>
+        <Browser src="/useno-product/listings.jpg" url="useno.app/internships" />
+      </div>
+      <div className="relative flex flex-col gap-3">
+        <span className={tag}>for agencies · who&apos;s about to hire</span>
+        <div className="flex-1 rounded-[10px] bg-white border border-[#E5E7EB] p-4 shadow-[0_30px_60px_-30px_rgba(27,45,88,0.55)]">
+          <p className="m-0 font-[family-name:var(--font-dm-mono)] text-[10.5px] text-[#9CA3AF]">one agency&apos;s list · Nov 2026</p>
+          <table className="mt-2 w-full border-collapse text-[12.5px] tabular-nums">
+            <thead><tr className="text-[#9CA3AF]"><th className="text-left font-normal pb-1">company</th><th className="text-right font-normal pb-1">30-day matches</th><th className="text-right font-normal pb-1">open</th></tr></thead>
+            <tbody>{AGENCY_ROWS.map(([co, m, o]) => <tr key={co} className="border-t border-[#F0F1F3]"><td className="py-1.5 font-medium text-[#111827]">{co}</td><td className="py-1.5 text-right font-semibold text-[#111827]">{m}</td><td className="py-1.5 text-right text-[#6B7280]">{o}</td></tr>)}</tbody>
+          </table>
+          <p className="m-0 mt-3 rounded-[8px] bg-[#F4F6FB] p-2.5 text-[12px] leading-[1.5] text-[#374151]">“…I pulled 30 companies opening those roles right now, like Reliable Robotics (29 open).”</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// useno "How it works": what it is → how roles become signals → the GTM it powered → results. Real numbers only:
+// run totals from useno-b2b/data/fetch.log, the Reliable Robotics example from the Dec 1 run and the agency lists,
+// GTM and student numbers from Lucas. Agency outbound results aren't known yet, so that tile says so.
+const RUNS = [328230, 292349, 269412, 264623, 296286, 293255];
+const MOTIONS = [
+  { t: "Agency outbound", d: "Personalized lists for 50 agencies, and outreach to 75+ agencies through HeyReach.", tools: ["Clay", "HeyReach"] },
+  { t: "A real placement", d: "Spotted a startup hiring a software engineer, sent them 3 students, and they hired one.", tools: [] },
+  { t: "Daily alerts", d: "750+ students opted in; 3,000+ alert emails in 30 days.", tools: ["email alerts"] },
+  { t: "Reddit and a public GitHub list", d: "~500–600 sign-ups in 2–4 weeks, with no ad spend.", tools: ["Reddit", "GitHub"] },
+];
+const RESULTS = [
+  { n: "1,100+", l: "users" },
+  { n: "~100", l: "weekly active users" },
+  { n: "$200", l: "first revenue" },
+  { n: "750+", l: "students on daily alerts" },
+  { n: "~500–600", l: "sign-ups in 2–4 weeks" },
+  { n: "1", l: "placement: 3 students sent, 1 hired" },
+];
+
+export function UsenoStory({ tint }: { tint: string }) {
+  const step = (n: number, title: string, text: string, visual: ReactNode, wide = false) => (
+    <li key={n} className={`grid gap-5 ${wide ? "" : "md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)]"} md:gap-8 border-t border-[#ECEEF2] pt-8 first:border-t-0 first:pt-0`}>
+      <div>
+        <div className="flex items-center gap-3">
+          <span className="grid place-items-center shrink-0 size-9 rounded-full text-[14px] font-semibold text-white tabular-nums" style={{ background: tint }}>{n}</span>
+          <p className="m-0 text-[19px] md:text-[21px] font-semibold tracking-[-0.02em] text-[#111827]">{title}</p>
+        </div>
+        <p className="m-0 mt-3 text-[15px] leading-[1.6] text-[#4B5563]">{text}</p>
+      </div>
+      <div className="min-w-0">{visual}</div>
+    </li>
+  );
+  return (
+    <ol className="m-0 mt-8 p-0 list-none flex flex-col gap-10">
+      {step(1, "What it is", "An engine that reads ~300,000 open roles from nearly 20,000 company career pages across 6 job systems, every day.",
+        <div className="rounded-[14px] bg-[#111827] px-4 py-3.5 font-[family-name:var(--font-dm-mono)] text-[12px] leading-[1.8] text-white">
+          <p className="m-0 text-[#7C8799]">$ fetch roles · last 6 runs</p>
+          {RUNS.map((r, i) => (
+            <p key={i} className="m-0 flex items-center gap-3">
+              <span className="w-12 text-[#7C8799]">run {i + 1}</span>
+              <span className="h-1.5 rounded-full bg-[#8FA8F0]" style={{ width: `${(r / 330000) * 55}%` }} />
+              <span className="tabular-nums">{r.toLocaleString("en-US")} roles</span>
+            </p>
+          ))}
+        </div>)}
+      {step(2, "Roles into buying signals", "A job post on its own means little. The engine watches for three patterns that mean a company is about to need recruiters. Each card is a real company it caught in the Dec 1, 2026 run, then where the companies end up.",
+        <SignalDetect />, true)}
+      {step(3, "The GTM it powered", "The lists became agency outbound, and the same pipeline fed the student side.",
+        <div className="grid gap-2 sm:grid-cols-2">
+          {MOTIONS.map((m, i) => (
+            <div key={m.t} className="relative overflow-hidden rounded-[14px] p-4" style={{ background: TILE[i % TILE.length] }}>
+              <Grain opacity={0.3} />
+              <div className="relative flex items-center justify-between gap-2">
+                <p className="m-0 text-[15px] font-semibold text-[#111827]">{m.t}</p>
+                {m.tools.length > 0 && <span className="flex -space-x-1.5">{m.tools.map((t) => <ToolTile key={t} name={t} size={28} />)}</span>}
+              </div>
+              <p className="relative m-0 mt-2 text-[13.5px] leading-[1.5] text-[#374151]">{m.d}</p>
+            </div>
+          ))}
+        </div>)}
+      {step(4, "Results", "What it produced so far.",
+        <div className="grid grid-cols-2 gap-2">
+          {RESULTS.map((r) => (
+            <div key={r.l} className="rounded-[14px] border border-[#ECEEF2] bg-white p-4">
+              <p className="m-0 text-[22px] md:text-[26px] leading-none font-semibold tracking-[-0.04em] text-[#111827] tabular-nums whitespace-nowrap">{r.n}</p>
+              <p className="m-0 mt-2 text-[12.5px] leading-[1.4] text-[#6B7280]">{r.l}</p>
+            </div>
+          ))}
+          <div className="col-span-2 rounded-[14px] border border-dashed border-[#C9CED6] p-4">
+            <p className="m-0 text-[14px] font-medium text-[#111827]">Agency outbound results</p>
+            <p className="m-0 mt-1 text-[13px] text-[#6B7280]">Replies, calls and paying agencies are still being counted. Numbers go here once they&apos;re in.</p>
+          </div>
+        </div>)}
+    </ol>
+  );
+}
+
+// Step 2: each signal as its rule plus the real company it caught in the Dec 1, 2026 run, then where that lands.
+const CLERA = [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 197];
+function SignalDetect() {
+  const cardCls = "flex flex-col rounded-[16px] border border-[#ECEAE5] bg-white p-5";
+  const rule = "m-0 font-[family-name:var(--font-dm-mono)] text-[11px] tracking-[0.08em] text-[#9CA3AF]";
+  const caught = (co: string, what: string) => (
+    <p className="m-0 mt-auto pt-4 flex items-center gap-2 text-[13.5px]"><span className="rounded-full bg-[#111827] px-2 py-0.5 text-[11px] font-medium text-white">flagged</span><span className="font-semibold text-[#111827]">{co}</span><span className="text-[#6B7280]">{what}</span></p>
+  );
+  return (
+    <div>
+      <div className="grid gap-3 md:grid-cols-3">
+        <div className={cardCls}>
+          <p className={rule}>SIGNAL 1 · HIRING VELOCITY</p>
+          <p className="m-0 mt-2 text-[15px] font-medium text-[#111827]">A sudden jump in new roles</p>
+          <div className="mt-4 flex items-end gap-1 h-[64px]">
+            {CLERA.map((v, i) => <span key={i} className={`flex-1 rounded-t-[3px] ${i === 11 ? "bg-[#111827]" : "bg-[#E7E5E0]"}`} style={{ height: `${Math.max(3, (v / 197) * 100)}%` }} />)}
+          </div>
+          <p className="m-0 mt-1.5 text-[11.5px] text-[#9CA3AF]">new roles per week, last 12 weeks</p>
+          {caught("Clera", "197 new roles in one week")}
+        </div>
+        <div className={cardCls}>
+          <p className={rule}>SIGNAL 2 · A NEW TEAM FORMING</p>
+          <p className="m-0 mt-2 text-[15px] font-medium text-[#111827]">A first-of-its-kind role</p>
+          <p className="m-0 mt-4 rounded-[10px] bg-[#F7F6F3] px-3 py-2.5 text-[14px] text-[#111827]"><mark className="rounded bg-[#111827] px-1 text-white">Founding</mark> Account Executive, EMEA</p>
+          <p className="m-0 mt-1.5 text-[11.5px] text-[#9CA3AF]">posted Nov 19, 2026</p>
+          {caught("Perplexity", "building a sales team in EMEA")}
+        </div>
+        <div className={cardCls}>
+          <p className={rule}>SIGNAL 3 · ROLES OPEN 30–90 DAYS</p>
+          <p className="m-0 mt-2 text-[15px] font-medium text-[#111827]">Roles they can&apos;t fill alone</p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <span className="text-[40px] leading-none font-semibold tracking-[-0.045em] tabular-nums text-[#111827]">41</span>
+            <span className="text-[13px] text-[#6B7280]">roles still open after 30 to 90 days</span>
+          </div>
+          {caught("Chainguard", "a reason to call a recruiter")}
+        </div>
+      </div>
+      <div className="mt-3 grid gap-3 md:grid-cols-[1.2fr_1fr]">
+        <div className="rounded-[16px] border border-[#ECEAE5] bg-white p-5">
+          <p className="m-0 font-[family-name:var(--font-dm-mono)] text-[11px] tracking-[0.08em] text-[#9CA3AF]">THEN · SCORED AND RANKED PER AGENCY NICHE</p>
+          <p className="m-0 mt-2 text-[14px] text-[#111827]">An agency hiring for engineering, product and AI gets:</p>
+          {[["1", "Reliable Robotics", "29 matching roles"], ["2", "Mercor", "28"], ["3", "Tailscale", "22"], ["4", "Chainguard", "20"]].map(([n, co, m]) => (
+            <p key={co} className="m-0 flex items-baseline gap-3 border-t border-[#F0EEEA] py-2 text-[13.5px] first-of-type:mt-3"><span className="w-4 text-[#9CA3AF] tabular-nums">{n}</span><span className="flex-1 font-medium text-[#111827]">{co}</span><span className="tabular-nums text-[#6B7280]">{m}</span></p>
+          ))}
+        </div>
+        <div className="rounded-[16px] bg-[#111827] p-5 text-white">
+          <p className="m-0 font-[family-name:var(--font-dm-mono)] text-[11px] tracking-[0.08em] text-white/50">AND THE FIRST LINE, SENT IN HEYREACH</p>
+          <p className="m-0 mt-3 text-[14px] leading-[1.6] text-white/85">“Hey {"{first}"}, saw {"{agency}"} focuses on engineering, product and AI hires. I pulled 30 companies opening those roles right now, like Reliable Robotics (29 open). Happy to send it if it&apos;s useful.”</p>
+        </div>
       </div>
     </div>
   );

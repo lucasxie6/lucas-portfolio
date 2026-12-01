@@ -468,3 +468,33 @@ html:not([data-sw-statfont]) .stat-num, [data-sw-statfont="h"] .stat-num { font-
 /* Stats card: drop the surface texture under it, so only the panel's own light grey grain shows (the shade Lucas picked). */
 .card-static { background: #fff !important; }
 .card-static::after { opacity: 0 !important; }
+/* hero visuals */
+@keyframes stageon { 0%, 22%, 100% { opacity: .6; transform: none; box-shadow: none; } 3%, 18% { opacity: 1; transform: translateY(-3px); box-shadow: 0 0 0 1.5px rgba(157,180,242,.7); } }
+@keyframes feedup { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes colin { 0% { opacity: 0; transform: translateX(-4px); } 6%, 85% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
+
+/* Homepage hero backgrounds for the enginebg switcher, default first in each group */
+.engine-bg-dark { background: var(--grain-soft), radial-gradient(70% 90% at 100% 0%, #34508F 0%, transparent 60%), radial-gradient(60% 80% at 0% 100%, #1E2B52 0%, transparent 60%), #141C33; background-size: 120px, auto, auto, auto; }
+html[data-sw-enginebg="d2"] .engine-bg-dark { background: var(--grain-soft), radial-gradient(60% 80% at 80% 0%, #1F2330 0%, transparent 60%), #0A0B0F; background-size: 120px, auto, auto; }
+html[data-sw-enginebg="d3"] .engine-bg-dark { background: var(--grain-soft), radial-gradient(50% 70% at 90% 10%, rgba(205,240,91,0.28) 0%, transparent 60%), #0F2A1E; background-size: 120px, auto, auto; }
+html[data-sw-enginebg="d4"] .engine-bg-dark { background: var(--grain-soft), radial-gradient(70% 90% at 100% 0%, #6B3A8C 0%, transparent 60%), #241332; background-size: 120px, auto, auto; }
+html[data-sw-enginebg="d5"] .engine-bg-dark { background: var(--grain-soft), radial-gradient(60% 80% at 0% 0%, #2F5BD3 0%, transparent 60%), radial-gradient(60% 80% at 100% 100%, #7A3FD0 0%, transparent 60%), #151A3A; background-size: 120px, auto, auto, auto; }
+.engine-bg-light { background: radial-gradient(30% 40% at 8% 20%, #FBD5E5 0%, transparent 70%), radial-gradient(30% 40% at 92% 30%, #D5E6FB 0%, transparent 70%), radial-gradient(35% 45% at 70% 95%, #FBEBC9 0%, transparent 70%), #F6F3EE; }
+html[data-sw-enginebg="l1"] .engine-bg-light { background: var(--grain-soft), radial-gradient(70% 90% at 100% 0%, #DCE6FB 0%, transparent 60%), #F4F6FB; background-size: 120px, auto, auto; }
+html[data-sw-enginebg="l2"] .engine-bg-light { background: #FFFFFF; box-shadow: inset 0 0 0 1px #E5E7EB; }
+html[data-sw-enginebg="l3"] .engine-bg-light { background: var(--grain), #F4F2EE; background-size: 160px, auto; }
+html[data-sw-enginebg="l4"] .engine-bg-light { background: var(--grain-soft), radial-gradient(70% 90% at 90% 10%, #E6DDF8 0%, transparent 60%), #F6F3FC; background-size: 120px, auto, auto; }
+html[data-sw-enginebg="l6"] .engine-bg-light { background: var(--grain-soft), radial-gradient(60% 80% at 100% 0%, #CFEFD9 0%, transparent 60%), #ECF6EF; background-size: 120px, auto, auto; }
+html[data-sw-enginebg="l7"] .engine-bg-light { background: var(--grain-soft), linear-gradient(135deg, #DCE6FB 0%, #F7F0FF 100%); background-size: 120px, auto; }
+
+/* Hero headline highlight for the enginehl switcher with the default first.
+   On wide screens it is its own block so its box never covers the line above */
+@media (min-width: 768px) { html[data-sw-enginehl="h1"] .engine-hl, html[data-sw-enginehl="h2"] .engine-hl { display: inline-block; margin-top: 0.08em; padding-bottom: 0.04em !important; } }
+@media (max-width: 767px) { #engine h2 { line-height: 1.2 !important; } }
+.engine-hl { color: #111827; }
+html[data-sw-enginehl="h1"] .engine-hl { color: #111827; background: var(--grain-soft), radial-gradient(80% 140% at 0% 100%, #E4DBCB 0%, transparent 60%), #EFE9DF; background-size: 120px, auto, auto; border-radius: 0.18em; padding: 0 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html[data-sw-enginehl="h2"] .engine-hl { color: #1E3A8A; background: var(--grain-soft), radial-gradient(80% 140% at 0% 100%, #D6E4FF 0%, transparent 60%), #EEF3FF; background-size: 120px, auto, auto; }
+html[data-sw-enginehl="h3"] .engine-hl { color: #111827; background: none; padding: 0; }
+html[data-sw-enginehl="h4"] .engine-hl { color: #6B7280; background: none; padding: 0; }
+html[data-sw-enginehl="h5"] .engine-hl { color: #B4532A; background: none; padding: 0; }
+html[data-sw-enginehl="h6"] .engine-hl { color: #111827; background: none; padding: 0; text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; text-decoration-color: rgba(17,24,39,0.35); }
