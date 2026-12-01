@@ -143,7 +143,7 @@ export const caseStudies: CaseStudy[] = [
     heroEmbed: { src: "/useno-spotlight/index.html", title: "Animated walkthrough of the useno.app homepage" },
     heroStats: [
       { value: "~300,000", label: "open roles read every run" },
-      { value: "~300", label: "agencies sent a personalized list" },
+      { value: "~300", label: "agencies reached out to" },
       { value: "75+", label: "agencies reached on LinkedIn" },
     ],
     labels: { overview: "The bet", decisions: "The product", role: "Role and what's next" },
@@ -153,7 +153,7 @@ export const caseStudies: CaseStudy[] = [
       steps: [
         { layer: "Clean data", n: "~300,000", label: "open roles pulled from nearly 20,000 company career pages across 6 job systems", tools: ["Greenhouse", "Lever", "Ashby", "SmartRecruiters", "Supabase"] },
         { layer: "Research and enrichment", n: "3", label: "buying signals per company (hiring velocity, new teams, roles open 30–90 days), scored into ranked accounts", tools: ["Clay", "Apollo", "Grok"] },
-        { layer: "Action", n: "105+", label: "outbound targets: 75+ recruiting agencies and 30+ Canadian universities, plus daily alerts to 750+ students", tools: ["Instantly", "HeyReach", "email alerts"] },
+        { layer: "Action", n: "330+", label: "outbound targets: ~300 recruiting agencies and 30+ Canadian universities, plus daily alerts to 750+ students", tools: ["Instantly", "HeyReach", "email alerts"] },
       ],
       tools: [],
     },
@@ -200,7 +200,7 @@ export const caseStudies: CaseStudy[] = [
       highlights: [
         { title: "Community-led launch", line: "About 500–600 sign-ups in two to four weeks from Reddit outreach and a free public GitHub internship list, with no ad spend." },
         { title: "Lifecycle alerts", line: "750+ students opted in to daily job alerts; 3,000+ alert emails to about 300 students in 30 days." },
-        { title: "B2B outbound", line: "A hiring-signal engine scores companies on hiring velocity, new teams and roles open 30–90 days, and feeds personalized lists into Clay and HeyReach outbound to 75+ recruiting agencies. $200 in first revenue." },
+        { title: "B2B outbound", line: "A hiring-signal engine scores companies on hiring velocity, new teams and roles open 30–90 days, and feeds personalized lists into Clay and HeyReach outbound to ~300 recruiting agencies. $200 in first revenue." },
         { title: "Growth program", line: "A student growth intern posting useno roles on LinkedIn, tracked by cost per post, per 1,000 views and per activation." },
         { title: "Automated sourcing", line: "~300,000 open roles pulled from nearly 20,000 company career pages across 6 job systems." },
       ],

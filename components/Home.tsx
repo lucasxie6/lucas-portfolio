@@ -1074,7 +1074,7 @@ const CLAY_BOXES = [
   {
     n: "3. Write", t: "the first line", tag: "bg-[#7A5AF8] text-white", pick: "",
     rows: [["heyreach", "Hey {first}, saw {agency} focuses on engineering…"], ["clay", "…I pulled 30 companies opening those roles"], ["heyreach", "…like Reliable Robotics (29 open)."]],
-    foot: "~300 agencies sent a list",
+    foot: "~300 agencies reached out to",
   },
 ];
 function ClayBox({ b, cls = "" }: { b: (typeof CLAY_BOXES)[number]; cls?: string }) {

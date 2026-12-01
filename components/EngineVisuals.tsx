@@ -1,7 +1,7 @@
 // More homepage hero visuals for useno's hiring-signal engine, each a direct copy of one reference on the moodboard
 // ("More: how it works / the engine explained"), rebuilt with real data only:
 // - run totals: useno-b2b/data/fetch.log; roles, signals and weekly counts: data/roles.jsonl (Dec 1, 2026 run)
-// - flagged companies and lists: outreach/v2-lists (291 companies, 33 lists); ~300 agencies sent a list: from Lucas
+// - flagged companies and lists: outreach/v2-lists (291 companies, 33 lists); ~300 agencies reached out to: from Lucas
 // - the first line: outreach/v2-notes (agency not named)
 /* eslint-disable @next/next/no-img-element */
 
@@ -235,7 +235,7 @@ export function EngineBento() {
       </div>
       <div className={tile}>
         <p className="m-0 text-[13px]">Lists</p>
-        {[["Agency lists", "~300"], ["Companies flagged", "291"], ["Agencies reached", "75+"]].map(([k, v]) => <p key={k} className="m-0 mt-2 flex justify-between text-[12.5px] text-white/80"><span>{k}</span><span className="tabular-nums">{v}</span></p>)}
+        {[["Agencies reached", "~300"], ["Companies flagged", "291"], ["On LinkedIn", "75+"]].map(([k, v]) => <p key={k} className="m-0 mt-2 flex justify-between text-[12.5px] text-white/80"><span>{k}</span><span className="tabular-nums">{v}</span></p>)}
       </div>
       <div className={`${tile} md:col-span-1`}>
         <p className="m-0 text-[13px]">Records</p>
@@ -318,7 +318,7 @@ export function EngineColumns({ dark }: { dark: boolean }) {
             </div>
           ))}
         </div>
-        <p className={`m-0 mt-2 text-[11.5px] ${sub}`}>~300 agencies sent a list</p>
+        <p className={`m-0 mt-2 text-[11.5px] ${sub}`}>~300 agencies reached out to</p>
       </div>
     </div>
   );
@@ -376,7 +376,7 @@ export function EngineColumnsPro() {
         {grain}
         {title("A ranked list per agency")}
         {rows([["Reliable Robotics", "#1 for engineering, product and AI"], ["DataDome", "#1 for first sales and GTM"], ["Cribl", "#1 for senior engineering and ML"]])}
-        {stat("~300", "agencies sent a list")}
+        {stat("~300", "agencies reached out to")}
       </div>
     </div>
   );
@@ -440,7 +440,7 @@ export function EngineRaw() {
 const NUMS = [
   { n: "293,255", l: "open roles read in the Dec 1 run", t: "Read", proof: "6 job systems, every day" },
   { n: "291", l: "companies flagged", t: "Flag", proof: "Clera: +197 roles this week → flagged" },
-  { n: "~300", l: "agencies sent a list", t: "Reach", proof: "#1 on one: Reliable Robotics, 29 open" },
+  { n: "~300", l: "agencies reached out to", t: "Reach", proof: "Notes led with a company, like Reliable Robotics, 29 open" },
 ];
 
 // Cursor: flat warm-grey boxes, number top-left, caption bottom-left, nothing else.
@@ -526,7 +526,7 @@ export function NumsCollins() {
       </div>
       <div className={card}>
         <p className="m-0 text-[48px] md:text-[56px] leading-none font-light tracking-[-0.04em] tabular-nums">~300</p>
-        <div><p className="m-0 text-[13.5px] font-medium">Agencies sent a list</p><p className="m-0 mt-1.5 text-[12.5px] leading-[1.5] text-[#6B7280]">#1 on one: Reliable Robotics, 29 open.</p></div>
+        <div><p className="m-0 text-[13.5px] font-medium">Agencies reached out to</p><p className="m-0 mt-1.5 text-[12.5px] leading-[1.5] text-[#6B7280]">Notes led with a company, like Reliable Robotics, 29 open.</p></div>
       </div>
     </div>
   );
