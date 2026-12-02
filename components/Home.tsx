@@ -1040,20 +1040,20 @@ const FLOW = [
   { k: "clay row", v: "Reliable Robotics · 29 · 75", d: "Sr. Mechanical Engineer, SF" },
   { k: "heyreach", v: "first line drafted", d: "“…like Reliable Robotics (29 open).”" },
 ];
-export function EngineFlow({ dark, compact = false }: { dark: boolean; compact?: boolean }) {
+export function EngineFlow({ dark, compact = false, steps = FLOW, note = "real run, Dec 1, 2026 · agency not named" }: { dark: boolean; compact?: boolean; steps?: typeof FLOW; note?: string }) {
   return (
     <div>
       <ol className={`m-0 p-0 list-none grid gap-2 sm:grid-cols-2 ${compact ? "" : "lg:grid-cols-5"}`}>
-        {FLOW.map((f, i) => (
+        {steps.map((f, i) => (
           <li key={f.k} className={`relative rounded-[18px] p-4 md:p-5 min-h-[132px] sm:last:col-span-2 ${compact ? "" : "lg:last:col-span-1"} opacity-60 animate-[stageon_10s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:opacity-100 ${panel(dark)}`} style={{ animationDelay: `${i * 2}s` }}>
             <p className={`m-0 ${mono} text-[10.5px] uppercase tracking-[0.12em] ${dark ? "text-white/60" : "engine-hl"}`}>{String(i + 1).padStart(2, "0")} · {f.k}</p>
             <p className="m-0 mt-3 text-[16px] md:text-[18px] font-semibold leading-snug tracking-[-0.01em] break-words">{f.v}</p>
             <p className={`m-0 mt-1.5 text-[13px] leading-snug ${dark ? "text-white/60" : "text-[#6B7280]"}`}>{f.d}</p>
-            {!compact && i < FLOW.length - 1 && <span aria-hidden="true" className={`hidden lg:block absolute -right-[7px] top-1/2 -translate-y-1/2 z-10 text-[12px] ${dark ? "text-white/40" : "text-[#9CA3AF]"}`}>→</span>}
+            {!compact && i < steps.length - 1 && <span aria-hidden="true" className={`hidden lg:block absolute -right-[7px] top-1/2 -translate-y-1/2 z-10 text-[12px] ${dark ? "text-white/40" : "text-[#9CA3AF]"}`}>→</span>}
           </li>
         ))}
       </ol>
-      <p className={`m-0 mt-3 ${mono} text-[11px] ${dark ? "text-white/40" : "text-[#9CA3AF]"}`}>real run, Dec 1, 2026 · agency not named</p>
+      <p className={`m-0 mt-3 ${mono} text-[11px] ${dark ? "text-white/40" : "text-[#9CA3AF]"}`}>{note}</p>
     </div>
   );
 }
@@ -1228,12 +1228,12 @@ function EngineList({ dark }: { dark: boolean }) {
   );
 }
 
-function EngineHero({ dark = false }: { dark?: boolean }) {
+function EngineHero({ dark = false, mt = "mt-10 md:mt-12", vis }: { dark?: boolean; mt?: string; vis?: React.ReactNode }) {
   const ink = dark ? "text-white" : "text-[#111827]";
   const soft = dark ? "text-white/65" : "text-[#4B5563]";
   const faint = dark ? "text-white/45" : "text-[#9CA3AF]";
   return (
-    <section id="engine" aria-labelledby="engine-title" className="mt-10 md:mt-12">
+    <section id="engine" aria-labelledby="engine-title" className={mt}>
       <Link href="/work/useno" className={`group relative block overflow-hidden px-6 py-10 md:px-14 md:py-16 ${ink} ${dark ? "engine-bg-dark" : "engine-bg-light"}`}>
         <Sw id="enginetop" def="i" v={{
           i: (
@@ -1287,7 +1287,7 @@ function EngineHero({ dark = false }: { dark?: boolean }) {
           ),
         }} />
         <div className="mt-12 md:mt-16">
-          <Sw id="enginevis" def="y4" v={{
+          {vis ?? <Sw id="enginevis" def="y4" v={{
             x: <EngineRaw />,
             w: <EngineColumnsPro />,
             y1: <NumsCursor />,
@@ -1321,7 +1321,7 @@ function EngineHero({ dark = false }: { dark?: boolean }) {
             h: <EnginePost dark={dark} />,
             i: <EngineTable dark={dark} />,
             e: <EngineList dark={dark} />,
-          }} />
+          }} />}
         </div>
         <p className={`m-0 mt-8 text-[13px] ${faint} group-hover:underline underline-offset-4`}>how it works, in the useno case study ↗</p>
       </Link>
@@ -1831,7 +1831,70 @@ export function RecordsFooter({ look, compact = false }: { look: "fan" | "saved"
   );
 }
 
-export default function Home({ page = "home" }: { page?: "home" | "archive" }) {
+// One version of the homepage per job track (/gtm, /revops, /growth, /engineering): only the headline and the order
+// of the engine and the cards change. "engine" in the order is the engine block; anything else is a card slug.
+export type Track = { note?: string; pre: string; hl: string; post: string; order: string[]; proof?: { t: string; d: string; href?: string }[] };
+// The engine as a simple flow from career pages to a paid placement, for the GTM track pages.
+const GTM_FLOW = [
+  { k: "career pages", v: "~300,000 open roles", d: "from nearly 20,000 company career pages" },
+  { k: "signal detection", v: "291 companies flagged", d: "hiring velocity, new teams, roles open 30–90 days" },
+  { k: "clay enrichment", v: "a ranked list per agency", d: "like Reliable Robotics, 29 matching roles" },
+  { k: "heyreach outbound", v: "~300 agencies reached out to", d: "each note opens with a hiring company" },
+  { k: "first paid placement", v: "3 candidates sent, 1 hired", d: "a startup hiring a software engineer" },
+];
+const SPANS: Record<number, string[]> = { 1: ["md:col-span-12"], 2: ["md:col-span-7", "md:col-span-5"], 3: ["md:col-span-6", "md:col-span-3", "md:col-span-3"], 4: ["md:col-span-7", "md:col-span-5", "md:col-span-6", "md:col-span-6"] };
+
+function TrackBody({ track }: { track: Track }) {
+  const runs: (string | string[])[] = [];
+  for (const k of track.order) {
+    const last = runs.at(-1);
+    if (k === "engine" || k === "flow" || k === "proof") runs.push(k);
+    else if (Array.isArray(last)) last.push(k);
+    else runs.push([k]);
+  }
+  let workId = false;
+  return (
+    <>
+      {track.note && <p className="m-0 mt-14 md:mt-20 max-w-[900px] text-[15px] md:text-[16px] leading-[1.5] text-[#374151]">{track.note}</p>}
+      <h1 className={`${track.note ? "mt-4" : "mt-14 md:mt-20"} max-w-[900px] text-[30px] md:text-[44px] leading-[1.12] font-medium tracking-[-0.025em]`}>
+        {track.pre}<span className="grain-hl rounded-[0.22em] px-[0.14em] -mx-[0.14em] text-[#1E3A8A] [box-decoration-break:clone]">{track.hl}</span>{track.post}{" "}
+        <span className="text-[#9CA3AF]">gtm at yoke, founder of useno.</span>
+      </h1>
+      {runs.map((r, i) =>
+        r === "engine" || r === "flow" ? (
+          <EngineHero key="engine" mt={i ? "mt-3 md:mt-4" : undefined} vis={r === "flow" ? <EngineFlow dark={false} steps={GTM_FLOW} note="real numbers from the useno engine · agencies not named" /> : undefined} />
+        ) : r === "proof" ? (
+          <ul key="proof" className={`m-0 p-0 list-none border-y border-[#E5E7EB] divide-y divide-[#E5E7EB] ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
+            {track.proof?.map((x) => {
+              const row = (
+                <>
+                  <span className="text-[15px] font-medium text-[#111827]">{x.t}</span>
+                  <span className="text-[14.5px] leading-[1.5] text-[#4B5563]">{x.d}</span>
+                  {x.href && <span aria-hidden="true" className="text-[14px] text-[#9CA3AF] group-hover:text-[#111827]">↗</span>}
+                </>
+              );
+              const cls = "group grid gap-1 md:grid-cols-[260px_1fr_24px] md:gap-6 py-4 md:py-5";
+              return (
+                <li key={x.t}>
+                  {x.href ? <a href={x.href} {...(x.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className={cls}>{row}</a> : <div className={cls}>{row}</div>}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <section key={i} id={workId ? undefined : ((workId = true), "work")} aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
+            {(r as string[]).map((slug, j) => {
+              const card = [...CARDS, ...DESIGN].find((c) => c.slug === slug)!;
+              return <CardTile key={slug} card={{ ...card, span: SPANS[r.length]?.[j] ?? "md:col-span-6" }} height="h-[340px] sm:h-[400px] md:h-[440px]" />;
+            })}
+          </section>
+        ),
+      )}
+    </>
+  );
+}
+
+export default function Home({ page = "home", track }: { page?: "home" | "archive"; track?: Track }) {
   return (
     <div className="page-bg min-h-screen flex flex-col overflow-x-clip bg-white text-[#111827]">
       {/* w-full keeps the nav full width inside the flex column (its variants render with display: contents) */}
@@ -1839,7 +1902,8 @@ export default function Home({ page = "home" }: { page?: "home" | "archive" }) {
       <Dock specs={page === "archive" ? [...SPECS, ARCHIVE_SPEC] : SPECS} />
 
       <main className="relative isolate flex-1 flex flex-col w-full max-w-[1240px] mx-auto px-5 md:px-8">
-        {page === "home" && (
+        {page === "home" && track && <TrackBody track={track} />}
+        {page === "home" && !track && (
           <>
         <Sw id="half" def="a" v={{ a: null, b: <div aria-hidden="true" className="tx-half hidden xl:block pointer-events-none absolute -z-10 right-6 top-4 w-[30%] h-[150px] md:h-[200px]" /> }} />
         <Sw id="note" def="a" v={{
