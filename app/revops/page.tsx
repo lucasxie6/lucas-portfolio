@@ -9,13 +9,24 @@ const track: Track = {
   "hl": "pipeline numbers trustworthy",
   "post": ", like paid vs non-paid leads.",
   "order": [
-    "yoke",
+    "yokewater",
     "lucas-os",
-    "proof",
-    "engine",
     "useno",
-    "useno-pipeline"
+    "useno-pipeline",
+    "proof"
   ],
+  // Yoke is the big panel here, told as lead data, and it links to the cost-per-lead case study (not /web's SEO one).
+  "yoke": {
+    "sw": "revopstitle",
+    "def": "r1",
+    "desc": "Meta Ads, HubSpot and GA4 data split so the team counts real new demand, plus the SEO and GEO pages built to grow it.",
+    "href": "/work/yoke"
+  },
+  "cards": {
+    "lucas-os": { "num": "5 data sources, 15+ agents" },
+    "useno": { "num": "~300,000 roles a day" },
+    "useno-pipeline": { "num": "funnel numbers" }
+  },
   "proof": [
     {
       "t": "Paid vs non-paid leads at Yoke",

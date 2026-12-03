@@ -1351,14 +1351,18 @@ const YOKE_TITLES: Record<string, string> = {
   y1: "50+ comparison pages for Yoke, every claim sourced",
   y2: "Yoke\u2019s comparison pages, from research to live",
   y3: "Getting Yoke found in Google and AI answers",
+  // /revops: the same panel, told as lead data (Lucas, 3 Dec: "prioritize revops positioning in all the cards").
+  r1: "Yoke\u2019s leads, split into paid and non-paid",
+  r2: "Counting real new demand at Yoke",
+  r3: "Joining Meta Ads, HubSpot and GA4 to count Yoke\u2019s leads",
 };
 const WATER = {
   useno: { id: "engine", name: "useno engine card", href: "/work/useno", sw: "enginetop", def: "t1", titles: ENGINE_TITLES, desc: "Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day." },
   yoke: { id: "yoke-hl", name: "Yoke highlight card", href: "/work/yoke-seo", sw: "yoketitle", def: "y1", titles: YOKE_TITLES, desc: "Competitor research, sourced claims, drafting and review in one flow at Yoke." },
 };
 
-function EngineWater({ mt = "mt-10 md:mt-12", of = "useno" }: { mt?: string; of?: keyof typeof WATER }) {
-  const w = WATER[of];
+function EngineWater({ mt = "mt-10 md:mt-12", of = "useno", over }: { mt?: string; of?: keyof typeof WATER; over?: Track["yoke"] }) {
+  const w = { ...WATER[of], ...over };
   return (
     <section id={w.id} data-dl-name={w.name} aria-labelledby={`${w.id}-title`} className={mt}>
       <Link href={w.href} className="group relative isolate flex min-h-[480px] md:min-h-[620px] flex-col justify-between gap-12 overflow-hidden rounded-[24px] md:rounded-[32px] px-[22px] py-7 md:px-16 md:py-14 text-[#111827]">
@@ -1552,6 +1556,11 @@ const ALL_SPECS: Spec[] = [
     { key: "y1", label: "50+ comparison pages for Yoke, every claim sourced" },
     { key: "y2", label: "Yoke's comparison pages, from research to live" },
     { key: "y3", label: "Getting Yoke found in Google and AI answers" },
+  ] },
+  { id: "revopstitle", label: "Yoke highlight card: title (/revops)", target: "#yoke-hl", round: 31, def: "r1", options: [
+    { key: "r1", label: "Yoke's leads, split into paid and non-paid" },
+    { key: "r2", label: "Counting real new demand at Yoke" },
+    { key: "r3", label: "Joining Meta Ads, HubSpot and GA4 to count Yoke's leads" },
   ] },
   { id: "proofpos", label: "Proof rows: where", target: "main", round: 29, def: "a", options: [
     { key: "a", label: "Now: under the engine card" },
@@ -1750,6 +1759,7 @@ const DOCK_KEEP: Record<string, string[]> = {
   enginevis: ["y4", "w", "y1", "y2", "y3", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "j", "p", "v", "l", "s", "u", "f"],
   proofpos: ["a", "b", "c"],
   yoketitle: ["y1", "y2", "y3"],
+  revopstitle: ["r1", "r2", "r3"],
   enginetop: ["t1", "t2", "t3", "t4", "t5", "i"],
   enginefont: ["f1", "f2", "f3", "f4", "f5", "f6"],
   enginehl: ["h3", "h1", "h4", "h6"],
@@ -2053,7 +2063,11 @@ export function RecordsFooter({ look, compact = false }: { look: "fan" | "saved"
 
 // One version of the homepage per job track (/gtm, /revops, /growth, /engineering): only the headline and the order
 // of the engine and the cards change. "engine" in the order is the engine block; anything else is a card slug.
-export type Track = { note?: string; pre: string; hl: string; post: string; order: string[]; proof?: { t: string; d: string; href?: string }[] };
+export type Track = { note?: string; pre: string; hl: string; post: string; order: string[]; proof?: { t: string; d: string; href?: string }[];
+  /** Per-page copy for the Yoke highlight panel (title switcher default, description, link). */
+  yoke?: { sw?: string; def?: string; desc?: string; href?: string };
+  /** Per-page card text, by slug: the number in the corner and the one line. */
+  cards?: Record<string, { num?: string; line?: string }> };
 // The engine as a simple flow from career pages to a paid placement, for the GTM track pages.
 const GTM_FLOW = [
   { k: "career pages", v: "~300,000 open roles", d: "from nearly 20,000 company career pages" },
@@ -2124,14 +2138,14 @@ function TrackBody({ track }: { track: Track }) {
       {runs.map((r, i) =>
         // Every track page uses the picked watercolour engine card (Lucas, 3 Dec: "fixed in every single one").
         r === "water" || r === "engine" || r === "flow" || r === "yokewater" ? (
-          <EngineWater key={r} of={r === "yokewater" ? "yoke" : "useno"} mt={i ? "mt-3 md:mt-4" : undefined} />
+          <EngineWater key={r} of={r === "yokewater" ? "yoke" : "useno"} over={r === "yokewater" ? track.yoke : undefined} mt={i ? "mt-3 md:mt-4" : undefined} />
         ) : r === "proof" ? (
           <Sw key="proof" id="proofpos" def="a" v={{ a: <ProofRows proof={track.proof ?? []} mt={i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"} />, b: null, c: null }} />
         ) : (
           <section key={i} data-dl-name={workId ? "More work cards" : "Work cards"} id={workId ? undefined : ((workId = true), "work")} aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
             {(r as string[]).map((slug, j) => {
               const card = [...CARDS, ...DESIGN].find((c) => c.slug === slug)!;
-              return <CardTile key={slug} card={{ ...card, span: SPANS[r.length]?.[j] ?? "md:col-span-6" }} height="h-[340px] sm:h-[400px] md:h-[440px]" />;
+              return <CardTile key={slug} card={{ ...card, ...track.cards?.[slug], span: SPANS[r.length]?.[j] ?? "md:col-span-6" }} height="h-[340px] sm:h-[400px] md:h-[440px]" />;
             })}
           </section>
         ),
