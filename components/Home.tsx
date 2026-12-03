@@ -1346,9 +1346,9 @@ const ENGINE_TITLES: Record<string, string> = {
   t5: "Reading ~300,000 open roles a day for new hiring",
 };
 
-function EngineWater() {
+function EngineWater({ mt = "mt-10 md:mt-12" }: { mt?: string }) {
   return (
-    <section id="engine" data-dl-name="useno engine card" aria-labelledby="engine-title" className="mt-10 md:mt-12">
+    <section id="engine" data-dl-name="useno engine card" aria-labelledby="engine-title" className={mt}>
       <Link href="/work/useno" className="group relative isolate flex min-h-[480px] md:min-h-[620px] flex-col justify-between gap-12 overflow-hidden rounded-[24px] md:rounded-[32px] px-[22px] py-7 md:px-16 md:py-14 text-[#111827]">
         {/* Watercolour: two soft noise layers, blue and lime, on warm paper (the sandbox's "water" recipe). */}
         <svg aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice">
@@ -1358,6 +1358,7 @@ function EngineWater() {
           <rect width="800" height="480" filter="url(#engine-wa)" />
           <rect width="800" height="480" filter="url(#engine-wb)" opacity=".85" />
         </svg>
+        <span aria-hidden="true" className="absolute z-20 right-4 top-4 md:right-5 md:top-5 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/45 px-3.5 py-1.5 text-[12.5px] font-medium text-[#111827] backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_20px_-12px_rgba(27,45,88,0.45)] group-hover:bg-white/65">case study ↗</span>
         <Sw id="enginetop" def="t1" v={Object.fromEntries(Object.entries(ENGINE_TITLES).map(([k, t]) => [k,
           <h2 key={k} id="engine-title" style={{ maxWidth: "9em" }} className="m-0 mt-5 text-[36px] md:text-[clamp(40px,5.8vw,88px)] font-light leading-[0.96] tracking-[-0.05em]">{t}</h2>]))} />
         <p className="m-0 max-w-[46ch] text-[15px] md:text-[17px] leading-[1.5] text-[#4B5563]">Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
@@ -1534,6 +1535,11 @@ const ALL_SPECS: Spec[] = [
     { key: "h", label: "Job post → signals → first line" },
     { key: "i", label: "Clay-style table filling in" },
     { key: "e", label: "Before: static agency list" },
+  ] },
+  { id: "proofpos", label: "Proof rows: where", target: "main", round: 29, def: "a", options: [
+    { key: "a", label: "Now: under the engine card" },
+    { key: "b", label: "At the end, after the work cards" },
+    { key: "c", label: "Two quiet lines under the headline" },
   ] },
   { id: "enginetop", label: "useno engine card: title", target: "#engine", round: 27, def: "t1", options: [
     { key: "t1", label: "useno finds companies the week they start hiring" },
@@ -1725,6 +1731,7 @@ const ALL_SPECS: Spec[] = [
 // code. Sections not listed here are left out of the dock.
 const DOCK_KEEP: Record<string, string[]> = {
   enginevis: ["y4", "w", "y1", "y2", "y3", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "j", "p", "v", "l", "s", "u", "f"],
+  proofpos: ["a", "b", "c"],
   enginetop: ["t1", "t2", "t3", "t4", "t5", "i"],
   enginefont: ["f1", "f2", "f3", "f4", "f5", "f6"],
   enginehl: ["h3", "h1", "h4", "h6"],
@@ -2039,6 +2046,46 @@ const GTM_FLOW = [
 ];
 const SPANS: Record<number, string[]> = { 1: ["md:col-span-12"], 2: ["md:col-span-6", "md:col-span-6"], 3: ["md:col-span-6", "md:col-span-3", "md:col-span-3"], 4: ["md:col-span-6", "md:col-span-6", "md:col-span-6", "md:col-span-6"] };
 
+type Proof = NonNullable<Track["proof"]>;
+
+// Proof rows (title, what it shows, link). Where they sit is the "proofpos" switcher (Lucas, 3 Dec: "put this somewhere else").
+function ProofRows({ proof, mt }: { proof: Proof; mt: string }) {
+  return (
+    <ul data-dl-name="Proof rows" className={`m-0 p-0 list-none border-y border-[#E5E7EB] divide-y divide-[#E5E7EB] ${mt}`}>
+      {proof.map((x) => {
+        const row = (
+          <>
+            <span className="text-[15px] font-medium text-[#111827]">{x.t}</span>
+            <span className="text-[14.5px] leading-[1.5] text-[#4B5563]">{x.d}</span>
+            {x.href && <span aria-hidden="true" className="text-[14px] text-[#9CA3AF] group-hover:text-[#111827]">↗</span>}
+          </>
+        );
+        const cls = "group grid gap-1 md:grid-cols-[260px_1fr_24px] md:gap-6 py-4 md:py-5";
+        return (
+          <li key={x.t}>
+            {x.href ? <a href={x.href} {...(x.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className={cls}>{row}</a> : <div className={cls}>{row}</div>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+// The same proof as two quiet lines under the headline.
+function ProofLinks({ proof }: { proof: Proof }) {
+  return (
+    <ul data-dl-name="Proof rows" className="m-0 mt-5 p-0 list-none space-y-1.5 text-[14px] leading-[1.5] text-[#6B7280]">
+      {proof.map((x) => (
+        <li key={x.t}>
+          <a href={x.href} {...(x.href?.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="hover:text-[#111827]">
+            <span className="text-[#111827]">{x.t}</span>: {x.d}{x.href && " \u2197"}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function TrackBody({ track }: { track: Track }) {
   const runs: (string | string[])[] = [];
   for (const k of track.order) {
@@ -2050,34 +2097,18 @@ function TrackBody({ track }: { track: Track }) {
   let workId = false;
   return (
     <>
-      {track.note && <p data-dl-name="Availability note" className="m-0 mt-14 md:mt-20 max-w-[900px] text-[15px] md:text-[16px] leading-[1.5] text-[#374151]">{track.note}</p>}
-      <h1 data-dl-name="Hero" className={`${track.note ? "mt-4" : "mt-14 md:mt-20"} max-w-[900px] text-[30px] md:text-[44px] leading-[1.12] font-medium tracking-[-0.025em]`}>
+      {track.note && <p data-dl-name="Availability note" className="m-0 mt-14 md:mt-20 max-w-[900px] text-[13px] leading-[1.5] text-[#9CA3AF]">{track.note}</p>}
+      <h1 data-dl-name="Hero" className={`${track.note ? "mt-4" : "mt-14 md:mt-20"} max-w-[1100px] text-[30px] md:text-[44px] leading-[1.12] font-medium tracking-[-0.025em]`}>
         {track.pre}<span className="grain-hl rounded-[0.22em] px-[0.14em] -mx-[0.14em] text-[#1E3A8A] [box-decoration-break:clone]">{track.hl}</span>{track.post}{" "}
         <span className="text-[#9CA3AF]">gtm at yoke, founder of useno.</span>
       </h1>
+      {track.proof && <Sw id="proofpos" def="a" v={{ a: null, b: null, c: <ProofLinks proof={track.proof} /> }} />}
       {runs.map((r, i) =>
-        r === "water" ? (
-          <EngineWater key="engine" />
-        ) : r === "engine" || r === "flow" ? (
-          <EngineHero key="engine" mt={i ? "mt-3 md:mt-4" : undefined} vis={r === "flow" ? <EngineFlow dark={false} steps={GTM_FLOW} note="real numbers from the useno engine · agencies not named" /> : undefined} />
+        // Every track page uses the picked watercolour engine card (Lucas, 3 Dec: "fixed in every single one").
+        r === "water" || r === "engine" || r === "flow" ? (
+          <EngineWater key="engine" mt={i ? "mt-3 md:mt-4" : undefined} />
         ) : r === "proof" ? (
-          <ul key="proof" data-dl-name="Proof rows" className={`m-0 p-0 list-none border-y border-[#E5E7EB] divide-y divide-[#E5E7EB] ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
-            {track.proof?.map((x) => {
-              const row = (
-                <>
-                  <span className="text-[15px] font-medium text-[#111827]">{x.t}</span>
-                  <span className="text-[14.5px] leading-[1.5] text-[#4B5563]">{x.d}</span>
-                  {x.href && <span aria-hidden="true" className="text-[14px] text-[#9CA3AF] group-hover:text-[#111827]">↗</span>}
-                </>
-              );
-              const cls = "group grid gap-1 md:grid-cols-[260px_1fr_24px] md:gap-6 py-4 md:py-5";
-              return (
-                <li key={x.t}>
-                  {x.href ? <a href={x.href} {...(x.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className={cls}>{row}</a> : <div className={cls}>{row}</div>}
-                </li>
-              );
-            })}
-          </ul>
+          <Sw key="proof" id="proofpos" def="a" v={{ a: <ProofRows proof={track.proof ?? []} mt={i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"} />, b: null, c: null }} />
         ) : (
           <section key={i} id={workId ? undefined : ((workId = true), "work")} data-dl-name="Work cards" aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
             {(r as string[]).map((slug, j) => {
@@ -2087,6 +2118,7 @@ function TrackBody({ track }: { track: Track }) {
           </section>
         ),
       )}
+      {track.proof && <Sw id="proofpos" def="a" v={{ a: null, b: <ProofRows proof={track.proof} mt="mt-10 md:mt-12" />, c: null }} />}
     </>
   );
 }

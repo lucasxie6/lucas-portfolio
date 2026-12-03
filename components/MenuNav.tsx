@@ -33,9 +33,9 @@ export default function MenuNav() {
 
   return (
     <div data-dl-name="Navigation" className="max-w-[1240px] mx-auto px-5 md:px-8 pt-4 flex items-center justify-between gap-3 whitespace-nowrap">
-      <Link href="/" aria-label="lucas xie, home" className="shrink-0 rounded-full shadow-[0_0_0_1px_rgba(17,24,39,0.08)]">
-        {/* The photo has a lot of wall around the face: crop in to hair-to-chin. */}
-        <Image src="/lucas-face-bright.jpg" alt="" width={256} height={256} priority className="size-10 rounded-full object-cover [object-view-box:inset(8%_9%_10%_9%)]" />
+      <Link href="/" aria-label="lucas xie, home" className="shrink-0 size-10 overflow-hidden rounded-full shadow-[0_0_0_1px_rgba(17,24,39,0.08)]">
+        {/* The photo has a lot of wall around the face: scale it up inside the circle so hair to chin fills it. */}
+        <Image src="/lucas-face-bright.jpg" alt="" width={256} height={256} priority style={{ width: "122%", height: "122%", maxWidth: "none", margin: "-10% 0 0 -11%" }} />
       </Link>
       <div ref={box} className="relative flex items-center gap-3">
         <a href={EMAIL} className={`${btn} px-[18px] border-[1.5px] border-[#111827] bg-[#DEDFE1] hover:bg-[#D2D3D7]`}>Say hi</a>
