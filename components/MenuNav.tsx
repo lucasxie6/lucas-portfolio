@@ -32,7 +32,7 @@ export default function MenuNav() {
   }, [open]);
 
   return (
-    <div className="max-w-[1240px] mx-auto px-5 md:px-8 pt-4 flex items-center justify-between gap-3 whitespace-nowrap">
+    <div data-dl-name="Navigation" className="max-w-[1240px] mx-auto px-5 md:px-8 pt-4 flex items-center justify-between gap-3 whitespace-nowrap">
       <Link href="/" aria-label="lucas xie, home" className="shrink-0 rounded-full shadow-[0_0_0_1px_rgba(17,24,39,0.08)]">
         {/* The photo has a lot of wall around the face: crop in to hair-to-chin. */}
         <Image src="/lucas-face-bright.jpg" alt="" width={256} height={256} priority className="size-10 rounded-full object-cover [object-view-box:inset(8%_9%_10%_9%)]" />

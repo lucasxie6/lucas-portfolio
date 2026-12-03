@@ -2050,8 +2050,8 @@ function TrackBody({ track }: { track: Track }) {
   let workId = false;
   return (
     <>
-      {track.note && <p className="m-0 mt-14 md:mt-20 max-w-[900px] text-[15px] md:text-[16px] leading-[1.5] text-[#374151]">{track.note}</p>}
-      <h1 className={`${track.note ? "mt-4" : "mt-14 md:mt-20"} max-w-[900px] text-[30px] md:text-[44px] leading-[1.12] font-medium tracking-[-0.025em]`}>
+      {track.note && <p data-dl-name="Availability note" className="m-0 mt-14 md:mt-20 max-w-[900px] text-[15px] md:text-[16px] leading-[1.5] text-[#374151]">{track.note}</p>}
+      <h1 data-dl-name="Hero" className={`${track.note ? "mt-4" : "mt-14 md:mt-20"} max-w-[900px] text-[30px] md:text-[44px] leading-[1.12] font-medium tracking-[-0.025em]`}>
         {track.pre}<span className="grain-hl rounded-[0.22em] px-[0.14em] -mx-[0.14em] text-[#1E3A8A] [box-decoration-break:clone]">{track.hl}</span>{track.post}{" "}
         <span className="text-[#9CA3AF]">gtm at yoke, founder of useno.</span>
       </h1>
@@ -2061,7 +2061,7 @@ function TrackBody({ track }: { track: Track }) {
         ) : r === "engine" || r === "flow" ? (
           <EngineHero key="engine" mt={i ? "mt-3 md:mt-4" : undefined} vis={r === "flow" ? <EngineFlow dark={false} steps={GTM_FLOW} note="real numbers from the useno engine · agencies not named" /> : undefined} />
         ) : r === "proof" ? (
-          <ul key="proof" className={`m-0 p-0 list-none border-y border-[#E5E7EB] divide-y divide-[#E5E7EB] ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
+          <ul key="proof" data-dl-name="Proof rows" className={`m-0 p-0 list-none border-y border-[#E5E7EB] divide-y divide-[#E5E7EB] ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
             {track.proof?.map((x) => {
               const row = (
                 <>
@@ -2079,7 +2079,7 @@ function TrackBody({ track }: { track: Track }) {
             })}
           </ul>
         ) : (
-          <section key={i} id={workId ? undefined : ((workId = true), "work")} aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
+          <section key={i} id={workId ? undefined : ((workId = true), "work")} data-dl-name="Work cards" aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
             {(r as string[]).map((slug, j) => {
               const card = [...CARDS, ...DESIGN].find((c) => c.slug === slug)!;
               return <CardTile key={slug} card={{ ...card, span: SPANS[r.length]?.[j] ?? "md:col-span-6" }} height="h-[340px] sm:h-[400px] md:h-[440px]" />;
@@ -2095,7 +2095,7 @@ export default function Home({ page = "home", track }: { page?: "home" | "archiv
   return (
     <div className="page-bg min-h-screen flex flex-col overflow-x-clip bg-white text-[#111827]">
       {/* w-full keeps the nav full width inside the flex column (its variants render with display: contents) */}
-      <div className="w-full"><NavVariants /></div>
+      <div data-dl-name="Navigation" className="w-full"><NavVariants /></div>
       <Dock specs={page === "archive" ? [...SPECS, ARCHIVE_SPEC] : SPECS} all={[...ALL_SPECS, ARCHIVE_SPEC]} />
 
       <main className="relative isolate flex-1 flex flex-col w-full max-w-[1240px] mx-auto px-5 md:px-8">
