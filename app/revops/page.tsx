@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Lucas Xie", robots: { index: false, 
 const track: Track = {
   "pre": "i make ",
   "hl": "pipeline numbers trustworthy",
-  "post": ", like splitting meta ads, hubspot and ga4 into paid and non-paid leads.",
+  "post": ", like paid vs non-paid leads.",
   "order": [
     "yoke",
     "lucas-os",
