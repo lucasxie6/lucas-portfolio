@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import NavVariants, { NAV_SPEC } from "@/components/NavVariants";
+import { RememberHome } from "@/components/HomePath";
 import { NumsCursor, NumsPloy, NumsRobot, NumsCollins, NumsMora, NumsV7, NumsApollo, NumsSpade, NumsAir, NumsSpeakeasy, NumsDuna, NumsKlarna, NumsTwingate, EngineRaw, EngineColumnsPro, EngineNodes, EngineHub, EngineSteps, EngineLog, EngineSearch, EngineSpike, EngineFunnel, EngineWired, EngineBento, EngineTabs, EngineTimeline, EngineColumns } from "@/components/EngineVisuals";
 import { Sw, Dock, type Spec } from "@/components/Switch";
 import { EMAIL, CoverArt, itemBySlug } from "@/components/records";
@@ -2159,6 +2160,7 @@ export default function Home({ page = "home", track }: { page?: "home" | "archiv
   return (
     <div className="page-bg min-h-screen flex flex-col overflow-x-clip bg-white text-[#111827]">
       {/* w-full keeps the nav full width inside the flex column (its variants render with display: contents) */}
+      {page === "home" && <RememberHome />}
       <div data-dl-name="Navigation" className="w-full"><NavVariants /></div>
       <Dock specs={page === "archive" ? [...SPECS, ARCHIVE_SPEC] : SPECS} all={[...ALL_SPECS, ARCHIVE_SPEC]} />
 

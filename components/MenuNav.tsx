@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "@/components/records";
+import { HomeLink } from "@/components/HomePath";
 
 // Picked in the sandbox (3 Dec): round photo on the left; a flat Say hi and a Menu button on the right.
 // Menu opens a small plain dropdown (Lucas: "way less noisy, like a typical menu").
@@ -33,10 +33,10 @@ export default function MenuNav() {
 
   return (
     <div data-dl-name="Navigation" className="max-w-[1240px] mx-auto px-5 md:px-8 pt-4 flex items-center justify-between gap-3 whitespace-nowrap">
-      <Link href="/" aria-label="lucas xie, home" className="shrink-0 size-10 overflow-hidden rounded-full shadow-[0_0_0_1px_rgba(17,24,39,0.08)]">
+      <HomeLink aria-label="lucas xie, home" className="shrink-0 size-10 overflow-hidden rounded-full shadow-[0_0_0_1px_rgba(17,24,39,0.08)]">
         {/* The whole photo, centred: zooming in clipped the hair against the circle (Lucas, 3 Dec: "fix my profile picture"). */}
         <Image src="/lucas-face-bright.jpg" alt="" width={256} height={256} priority className="size-full object-cover" />
-      </Link>
+      </HomeLink>
       <div ref={box} className="relative flex items-center gap-3">
         <a href={EMAIL} className={`${btn} px-[18px] border-[1.5px] border-[#111827] bg-[#DEDFE1] hover:bg-[#D2D3D7]`}>Say hi</a>
         <button type="button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)} className={`${btn} border border-[#E5E7EB] bg-white hover:bg-[#F3F4F6] cursor-pointer`}>
