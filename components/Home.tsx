@@ -1344,6 +1344,37 @@ function EngineHero({ dark = false, mt = "mt-10 md:mt-12", vis }: { dark?: boole
     <section id="engine" data-dl-name="useno engine card" aria-labelledby="engine-title" className={mt}>
       <Link href="/work/useno" className={`group relative block overflow-hidden px-6 py-10 md:px-14 md:py-16 ${ink} ${dark ? "engine-bg-dark" : "engine-bg-light"}`}>
         <Sw id="enginetop" def="i" v={{
+          // Plainer titles (Lucas, 3 Dec: "what the hell is a hiring-signal engine")
+          t1: (
+            <>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">useno finds companies the week they start hiring</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
+          t2: (
+            <>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">Who just started hiring, every morning</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
+          t3: (
+            <>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">Recruiting agencies hear who’s hiring first</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
+          t4: (
+            <>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">useno for agencies: new hiring, found first</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
+          t5: (
+            <>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">Reading ~300,000 open roles a day for new hiring</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
           i: (
             <>
               <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">The useno hiring-signal engine</h2>
@@ -1474,7 +1505,13 @@ const ALL_SPECS: Spec[] = [
     { key: "i", label: "Clay-style table filling in" },
     { key: "e", label: "Before: static agency list" },
   ] },
-  { id: "enginetop", label: "Hero top: headline + line", target: "#engine", round: 3, def: "i", options: [
+  { id: "enginetop", label: "useno engine card: title", target: "#engine", round: 27, def: "i", options: [
+    { key: "t1", label: "useno finds companies the week they start hiring" },
+    { key: "t2", label: "Who just started hiring, every morning" },
+    { key: "t3", label: "Recruiting agencies hear who’s hiring first" },
+    { key: "t4", label: "useno for agencies: new hiring, found first" },
+    { key: "t5", label: "Reading ~300,000 open roles a day for new hiring" },
+
     { key: "i", label: "★ A name, not a slogan: The useno hiring-signal engine" },
     { key: "h", label: "Headline + short line (previous pick)" },
     { key: "a", label: "Big headline + one line" },
@@ -1657,7 +1694,7 @@ const ALL_SPECS: Spec[] = [
 // code. Sections not listed here are left out of the dock.
 const DOCK_KEEP: Record<string, string[]> = {
   enginevis: ["y4", "w", "y1", "y2", "y3", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "j", "p", "v", "l", "s", "u", "f"],
-  enginetop: ["i", "h", "a", "e"],
+  enginetop: ["i", "t1", "t2", "t3", "t4", "t5"],
   enginefont: ["f1", "f2", "f3", "f4", "f5", "f6"],
   enginehl: ["h3", "h1", "h4", "h6"],
   enginebg: ["l5", "l0", "l2", "l3", "l4", "l7", "d1"],
