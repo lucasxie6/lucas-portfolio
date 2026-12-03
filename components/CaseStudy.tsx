@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CaseDock, HeroVisual, HeroStats, GtmPlays, BetVisual, SystemLayers, GtmMotions, UsenoStory } from "@/components/CaseGtm";
 import { SiteNav } from "@/components/NavVariants";
+import { useHomePath } from "@/components/HomePath";
 import SpontyMap from "@/components/SpontyMap";
 import GroveDots from "@/components/GroveDots";
 import AlvarezHero from "@/components/AlvarezHero";
@@ -1316,7 +1317,8 @@ export default function CaseStudy({ study }: { study: Study }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [study.slug]);
 
-  const back = "/#work";
+  const home = useHomePath();
+  const back = home === "/" ? "/#work" : `${home}#work`;
   const showBar = !wide && pastTitle;
 
   // The floating bar scrolls sideways when it can't fit: fade whichever edge has more behind it,

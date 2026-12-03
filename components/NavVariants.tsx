@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HomeLink } from "@/components/HomePath";
 import { EMAIL } from "@/components/records";
 import { Sw } from "@/components/Switch";
 import MenuNav from "@/components/MenuNav";
@@ -15,9 +16,9 @@ const RESUME = { href: "/resume.pdf", label: "Resume", dot: "#5FB25A" };
 
 function Face({ size = "size-9" }: { size?: string }) {
   return (
-    <Link href="/" aria-label="lucas xie, home" className="shrink-0 rounded-full ring-1 ring-[#E5E7EB] hover:ring-[#C9CDD4] transition-shadow">
+    <HomeLink aria-label="lucas xie, home" className="shrink-0 rounded-full ring-1 ring-[#E5E7EB] hover:ring-[#C9CDD4] transition-shadow">
       <Image src="/lucas-face-bright.jpg" alt="" width={256} height={256} className={`${size} rounded-full object-cover`} priority />
-    </Link>
+    </HomeLink>
   );
 }
 

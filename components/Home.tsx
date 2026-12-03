@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import NavVariants, { NAV_SPEC } from "@/components/NavVariants";
+import { RememberHome } from "@/components/HomePath";
 import { NumsCursor, NumsPloy, NumsRobot, NumsCollins, NumsMora, NumsV7, NumsApollo, NumsSpade, NumsAir, NumsSpeakeasy, NumsDuna, NumsKlarna, NumsTwingate, EngineRaw, EngineColumnsPro, EngineNodes, EngineHub, EngineSteps, EngineLog, EngineSearch, EngineSpike, EngineFunnel, EngineWired, EngineBento, EngineTabs, EngineTimeline, EngineColumns } from "@/components/EngineVisuals";
 import { Sw, Dock, type Spec } from "@/components/Switch";
 import { EMAIL, CoverArt, itemBySlug } from "@/components/records";
@@ -1097,7 +1098,7 @@ const WORK_GRID = "grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4";
 const CARDS: Card[] = [
   { slug: "useno", line: "Internships the day they open, for students.", num: "1,100+ users", name: "useno", kind: "startup · 1,100+ users", span: "md:col-span-7", tone: "grey", visual: <Sw id="useno" def="u4" v={{ f: <UsenoTiles look="banner" />, u1: <UsenoCard look="poster" />, u2: <UsenoCard look="center" />, u3: <UsenoCard look="window" />, u4: <UsenoCard look="row" />, u5: <UsenoCard look="quad" />, g: <UsenoTiles look="grid" />, h: <UsenoTiles look="pulse" />, i: <UsenoTiles look="icon" />, j: <UsenoTiles look="photo" />, k: <UsenoTiles look="type" />, l: <UsenoTiles look="wave" />, d: <UsenoCarousel />, a: <UsenoVisual />, b: <UsenoVisual look="b" />, c: <UsenoVisual look="c" /> }} />, site: "https://useno.app" },
   { slug: "yoke", line: "The content and data systems behind a startup's pipeline.", num: "50+ pages", name: "yoke", kind: "gtm engineering", span: "md:col-span-5", tone: "white", visual: <Sw id="yoke" def="y1" v={{ zd: <YokeBalls />, y1: <YokeCard look="center" />, y2: <YokeCard look="poster" />, y3: <YokeCard look="type" />, y4: <YokeCard look="browser" />, y5: <YokeCard look="split" />, y6: <YokeCard look="mark" />, y7: <YokeCard look="row" />, y: <YokeLogo look="canvas" />, z: <YokeLogo look="facts" />, za: <YokeLogo look="icon" />, zb: <YokeLogo look="glass" />, zc: <YokeLogo look="dark" />, w: <YokeGlass look="title" yoke />, x: <YokeGlass look="steps" yoke />, u: <YokeGlass look="title" />, v: <YokeGlass look="steps" />, n: <YokeLi look="connect" />, o: <YokeLi look="link" />, p: <YokeLi look="typing" />, q: <YokeLi look="steps" />, r: <YokeLi look="reply" />, s: <YokeLi look="profile" />, t: <YokeLi look="crowd" />, e: <YokeDots />, f: <YokeSimple look="num" />, g: <YokeSimple look="cpl" />, h: <YokeSimple look="strike" />, i: <YokeSimple look="pages" />, j: <YokeSimple look="search" />, k: <YokeSimple look="chart" />, l: <YokeSimple look="word" />, m: <YokeSimple look="grid" />, a: <YokeVisual />, b: <YokeVisual look="b" />, c: <YokeVisual look="c" />, d: <YokeVisual look="d" /> }} /> },
-  { slug: "useno-pipeline", line: "The numbers behind useno so far.", num: "useno", name: "by the numbers", kind: "proof", span: "md:col-span-6", tone: "white", visual: <Sw id="pipeline" def="u" v={{ u: <StatsCard look="cycle" />, v: <StatsCard look="grid" />, p: <PipelineAlt look="code" />, q: <PipelineAlt look="funnel" />, r: <PipelineAlt look="dots" />, s: <PipelineAlt look="index" />, t: <PipelineAlt look="type" />, i: <PipelineVisual tex="paper" />, j: <PipelineVisual tex="glass" />, k: <PipelineVisual tex="emb" />, l: <PipelineVisual tex="half" />, m: <PipelineVisual tex="weave" />, n: <PipelineVisual tex="grain" />, o: <PipelineVisual tex="pills" />, a: <PipelineVisual />, b: <PipelineGauge />, c: <PipelineSimple look="num" />, d: <PipelineSimple look="flow" />, e: <PipelineSimple look="email" />, h: <PipelineSimple look="glass" /> }} />, href: "/work/useno#outcome" },
+  { slug: "useno-pipeline", line: "The numbers behind useno so far.", num: "useno", name: "by the numbers", kind: "proof", span: "md:col-span-6", tone: "white", visual: <Sw id="pipeline" def="u" v={{ u: <StatsCard look="cycle" />, v: <StatsCard look="grid" />, p: <PipelineAlt look="code" />, q: <PipelineAlt look="funnel" />, r: <PipelineAlt look="dots" />, s: <PipelineAlt look="index" />, t: <PipelineAlt look="type" />, i: <PipelineVisual tex="paper" />, j: <PipelineVisual tex="glass" />, k: <PipelineVisual tex="emb" />, l: <PipelineVisual tex="half" />, m: <PipelineVisual tex="weave" />, n: <PipelineVisual tex="grain" />, o: <PipelineVisual tex="pills" />, a: <PipelineVisual />, b: <PipelineGauge />, c: <PipelineSimple look="num" />, d: <PipelineSimple look="flow" />, e: <PipelineSimple look="email" />, h: <PipelineSimple look="glass" /> }} />, href: "/work/useno#gtm" },
   { slug: "lucas-os", line: "The AI agents that run my week.", num: "15+ agents", name: "lucas os", kind: "ai agents", span: "md:col-span-6", tone: "grey", visual: <Sw id="agents" def="e" v={{ e: <AgentsSimple look="terminal" />, i: <AgentsVisual tex="paper" />, j: <AgentsVisual tex="glass" />, k: <AgentsVisual tex="emb" />, l: <AgentsVisual tex="half" />, m: <AgentsVisual tex="weave" />, n: <AgentsVisual tex="grain" />, o: <AgentsVisual tex="pills" />, a: <AgentsVisual />, b: <AgentsCoin />, c: <AgentsSimple look="num" />, d: <AgentsSimple look="chips" />, g: <AgentsSimple look="one" />, h: <AgentsSimple look="glass" /> }} />, href: "/work/lucas-os" },
 ];
 
@@ -1346,10 +1347,26 @@ const ENGINE_TITLES: Record<string, string> = {
   t5: "Reading ~300,000 open roles a day for new hiring",
 };
 
-function EngineWater({ mt = "mt-10 md:mt-12" }: { mt?: string }) {
+// The Yoke version of the panel, for /web (Lucas, 3 Dec: "make Yoke the highlight"). Titles only restate the proof rows.
+const YOKE_TITLES: Record<string, string> = {
+  y1: "50+ comparison pages for Yoke, every claim sourced",
+  y2: "Yoke\u2019s comparison pages, from research to live",
+  y3: "Getting Yoke found in Google and AI answers",
+  // /revops: the same panel, told as lead data (Lucas, 3 Dec: "prioritize revops positioning in all the cards").
+  r1: "Yoke\u2019s leads, split into paid and non-paid",
+  r2: "Counting real new demand at Yoke",
+  r3: "Joining Meta Ads, HubSpot and GA4 to count Yoke\u2019s leads",
+};
+const WATER = {
+  useno: { id: "engine", name: "useno engine card", href: "/work/useno", sw: "enginetop", def: "t1", titles: ENGINE_TITLES, desc: "Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day." },
+  yoke: { id: "yoke-hl", name: "Yoke highlight card", href: "/work/yoke-seo", sw: "yoketitle", def: "y1", titles: YOKE_TITLES, desc: "Competitor research, sourced claims, drafting and review in one flow at Yoke." },
+};
+
+function EngineWater({ mt = "mt-10 md:mt-12", of = "useno", over }: { mt?: string; of?: keyof typeof WATER; over?: Track["yoke"] }) {
+  const w = { ...WATER[of], ...over };
   return (
-    <section id="engine" data-dl-name="useno engine card" aria-labelledby="engine-title" className={mt}>
-      <Link href="/work/useno" className="group relative isolate flex min-h-[480px] md:min-h-[620px] flex-col justify-between gap-12 overflow-hidden rounded-[24px] md:rounded-[32px] px-[22px] py-7 md:px-16 md:py-14 text-[#111827]">
+    <section id={w.id} data-dl-name={w.name} aria-labelledby={`${w.id}-title`} className={mt}>
+      <Link href={w.href} className="group relative isolate flex min-h-[480px] md:min-h-[620px] flex-col justify-between gap-12 overflow-hidden rounded-[24px] md:rounded-[32px] px-[22px] py-7 md:px-16 md:py-14 text-[#111827]">
         {/* Watercolour: two soft noise layers, blue and lime, on warm paper (the sandbox's "water" recipe). */}
         <svg aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice">
           <filter id="engine-wa"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves={4} seed={9} /><feColorMatrix values="0 0 0 0 .70 0 0 0 0 .84 0 0 0 0 .90 0 0 0 2.2 -.8" /><feGaussianBlur stdDeviation="2" /></filter>
@@ -1359,9 +1376,9 @@ function EngineWater({ mt = "mt-10 md:mt-12" }: { mt?: string }) {
           <rect width="800" height="480" filter="url(#engine-wb)" opacity=".85" />
         </svg>
         <span aria-hidden="true" className="absolute z-20 right-4 top-4 md:right-5 md:top-5 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/45 px-3.5 py-1.5 text-[12.5px] font-medium text-[#111827] backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_20px_-12px_rgba(27,45,88,0.45)] group-hover:bg-white/65">case study ↗</span>
-        <Sw id="enginetop" def="t1" v={Object.fromEntries(Object.entries(ENGINE_TITLES).map(([k, t]) => [k,
-          <h2 key={k} id="engine-title" style={{ maxWidth: "9em" }} className="m-0 mt-5 text-[36px] md:text-[clamp(40px,5.8vw,88px)] font-light leading-[0.96] tracking-[-0.05em]">{t}</h2>]))} />
-        <p className="m-0 max-w-[46ch] text-[15px] md:text-[17px] leading-[1.5] text-[#4B5563]">Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+        <Sw id={w.sw} def={w.def} v={Object.fromEntries(Object.entries(w.titles).map(([k, t]) => [k,
+          <h2 key={k} id={`${w.id}-title`} style={{ maxWidth: "9em" }} className="m-0 mt-5 text-[36px] md:text-[clamp(40px,5.8vw,88px)] font-light leading-[0.96] tracking-[-0.05em]">{t}</h2>]))} />
+        <p className="m-0 max-w-[46ch] text-[15px] md:text-[17px] leading-[1.5] text-[#4B5563]">{w.desc}</p>
       </Link>
     </section>
   );
@@ -1535,6 +1552,16 @@ const ALL_SPECS: Spec[] = [
     { key: "h", label: "Job post → signals → first line" },
     { key: "i", label: "Clay-style table filling in" },
     { key: "e", label: "Before: static agency list" },
+  ] },
+  { id: "yoketitle", label: "Yoke highlight card: title", target: "#yoke-hl", round: 30, def: "y1", options: [
+    { key: "y1", label: "50+ comparison pages for Yoke, every claim sourced" },
+    { key: "y2", label: "Yoke's comparison pages, from research to live" },
+    { key: "y3", label: "Getting Yoke found in Google and AI answers" },
+  ] },
+  { id: "revopstitle", label: "Yoke highlight card: title (/revops)", target: "#yoke-hl", round: 31, def: "r1", options: [
+    { key: "r1", label: "Yoke's leads, split into paid and non-paid" },
+    { key: "r2", label: "Counting real new demand at Yoke" },
+    { key: "r3", label: "Joining Meta Ads, HubSpot and GA4 to count Yoke's leads" },
   ] },
   { id: "proofpos", label: "Proof rows: where", target: "main", round: 29, def: "a", options: [
     { key: "a", label: "Now: under the engine card" },
@@ -1732,6 +1759,8 @@ const ALL_SPECS: Spec[] = [
 const DOCK_KEEP: Record<string, string[]> = {
   enginevis: ["y4", "w", "y1", "y2", "y3", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "j", "p", "v", "l", "s", "u", "f"],
   proofpos: ["a", "b", "c"],
+  yoketitle: ["y1", "y2", "y3"],
+  revopstitle: ["r1", "r2", "r3"],
   enginetop: ["t1", "t2", "t3", "t4", "t5", "i"],
   enginefont: ["f1", "f2", "f3", "f4", "f5", "f6"],
   enginehl: ["h3", "h1", "h4", "h6"],
@@ -2035,7 +2064,11 @@ export function RecordsFooter({ look, compact = false }: { look: "fan" | "saved"
 
 // One version of the homepage per job track (/gtm, /revops, /growth, /engineering): only the headline and the order
 // of the engine and the cards change. "engine" in the order is the engine block; anything else is a card slug.
-export type Track = { note?: string; pre: string; hl: string; post: string; order: string[]; proof?: { t: string; d: string; href?: string }[] };
+export type Track = { note?: string; pre: string; hl: string; post: string; order: string[]; proof?: { t: string; d: string; href?: string }[];
+  /** Per-page copy for the Yoke highlight panel (title switcher default, description, link). */
+  yoke?: { sw?: string; def?: string; desc?: string; href?: string };
+  /** Per-page card text, by slug: the number in the corner and the one line. */
+  cards?: Record<string, { num?: string; line?: string }> };
 // The engine as a simple flow from career pages to a paid placement, for the GTM track pages.
 const GTM_FLOW = [
   { k: "career pages", v: "~300,000 open roles", d: "from nearly 20,000 company career pages" },
@@ -2044,7 +2077,7 @@ const GTM_FLOW = [
   { k: "heyreach outbound", v: "~300 agencies reached out to", d: "each note opens with a hiring company" },
   { k: "first paid placement", v: "3 candidates sent, 1 hired", d: "a startup hiring a software engineer" },
 ];
-const SPANS: Record<number, string[]> = { 1: ["md:col-span-12"], 2: ["md:col-span-6", "md:col-span-6"], 3: ["md:col-span-6", "md:col-span-3", "md:col-span-3"], 4: ["md:col-span-6", "md:col-span-6", "md:col-span-6", "md:col-span-6"] };
+const SPANS: Record<number, string[]> = { 1: ["md:col-span-12"], 2: ["md:col-span-6", "md:col-span-6"], 3: ["md:col-span-12", "md:col-span-6", "md:col-span-6"], 4: ["md:col-span-6", "md:col-span-6", "md:col-span-6", "md:col-span-6"] };
 
 type Proof = NonNullable<Track["proof"]>;
 
@@ -2090,7 +2123,7 @@ function TrackBody({ track }: { track: Track }) {
   const runs: (string | string[])[] = [];
   for (const k of track.order) {
     const last = runs.at(-1);
-    if (k === "engine" || k === "flow" || k === "water" || k === "proof") runs.push(k);
+    if (k === "engine" || k === "flow" || k === "water" || k === "yokewater" || k === "proof") runs.push(k);
     else if (Array.isArray(last)) last.push(k);
     else runs.push([k]);
   }
@@ -2105,15 +2138,15 @@ function TrackBody({ track }: { track: Track }) {
       {track.proof && <Sw id="proofpos" def="a" v={{ a: null, b: null, c: <ProofLinks proof={track.proof} /> }} />}
       {runs.map((r, i) =>
         // Every track page uses the picked watercolour engine card (Lucas, 3 Dec: "fixed in every single one").
-        r === "water" || r === "engine" || r === "flow" ? (
-          <EngineWater key="engine" mt={i ? "mt-3 md:mt-4" : undefined} />
+        r === "water" || r === "engine" || r === "flow" || r === "yokewater" ? (
+          <EngineWater key={r} of={r === "yokewater" ? "yoke" : "useno"} over={r === "yokewater" ? track.yoke : undefined} mt={i ? "mt-3 md:mt-4" : undefined} />
         ) : r === "proof" ? (
           <Sw key="proof" id="proofpos" def="a" v={{ a: <ProofRows proof={track.proof ?? []} mt={i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"} />, b: null, c: null }} />
         ) : (
-          <section key={i} id={workId ? undefined : ((workId = true), "work")} data-dl-name="Work cards" aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
+          <section key={i} data-dl-name={workId ? "More work cards" : "Work cards"} id={workId ? undefined : ((workId = true), "work")} aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
             {(r as string[]).map((slug, j) => {
               const card = [...CARDS, ...DESIGN].find((c) => c.slug === slug)!;
-              return <CardTile key={slug} card={{ ...card, span: SPANS[r.length]?.[j] ?? "md:col-span-6" }} height="h-[340px] sm:h-[400px] md:h-[440px]" />;
+              return <CardTile key={slug} card={{ ...card, ...track.cards?.[slug], span: SPANS[r.length]?.[j] ?? "md:col-span-6" }} height="h-[340px] sm:h-[400px] md:h-[440px]" />;
             })}
           </section>
         ),
@@ -2127,6 +2160,7 @@ export default function Home({ page = "home", track }: { page?: "home" | "archiv
   return (
     <div className="page-bg min-h-screen flex flex-col overflow-x-clip bg-white text-[#111827]">
       {/* w-full keeps the nav full width inside the flex column (its variants render with display: contents) */}
+      {page === "home" && <RememberHome />}
       <div data-dl-name="Navigation" className="w-full"><NavVariants /></div>
       <Dock specs={page === "archive" ? [...SPECS, ARCHIVE_SPEC] : SPECS} all={[...ALL_SPECS, ARCHIVE_SPEC]} />
 

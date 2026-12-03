@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HomeLink } from "@/components/HomePath";
 import { EMAIL } from "@/components/records";
 
 const PAGES = [
@@ -12,9 +13,9 @@ const PAGES = [
 export default function TopBar({ className = "" }: { className?: string }) {
   return (
     <header className={`flex items-center justify-between text-[14px] text-[#111827] ${className}`}>
-      <Link href="/" className="-my-2 py-2 font-medium hover:!text-[#8B919C] transition-colors">
+      <HomeLink className="-my-2 py-2 font-medium hover:!text-[#8B919C] transition-colors">
         lucas xie
-      </Link>
+      </HomeLink>
       <nav aria-label="Primary" className="flex items-center gap-5">
         {PAGES.map(({ label, href }) => (
           <Link key={href} href={href} className="-my-2 py-2 hover:!text-[#8B919C] transition-colors">
