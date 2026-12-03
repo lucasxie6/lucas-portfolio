@@ -2043,7 +2043,7 @@ function TrackBody({ track }: { track: Track }) {
   const runs: (string | string[])[] = [];
   for (const k of track.order) {
     const last = runs.at(-1);
-    if (k === "engine" || k === "flow" || k === "proof") runs.push(k);
+    if (k === "engine" || k === "flow" || k === "water" || k === "proof") runs.push(k);
     else if (Array.isArray(last)) last.push(k);
     else runs.push([k]);
   }
@@ -2056,7 +2056,9 @@ function TrackBody({ track }: { track: Track }) {
         <span className="text-[#9CA3AF]">gtm at yoke, founder of useno.</span>
       </h1>
       {runs.map((r, i) =>
-        r === "engine" || r === "flow" ? (
+        r === "water" ? (
+          <EngineWater key="engine" />
+        ) : r === "engine" || r === "flow" ? (
           <EngineHero key="engine" mt={i ? "mt-3 md:mt-4" : undefined} vis={r === "flow" ? <EngineFlow dark={false} steps={GTM_FLOW} note="real numbers from the useno engine · agencies not named" /> : undefined} />
         ) : r === "proof" ? (
           <ul key="proof" className={`m-0 p-0 list-none border-y border-[#E5E7EB] divide-y divide-[#E5E7EB] ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
