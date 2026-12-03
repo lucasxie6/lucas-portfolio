@@ -9,12 +9,10 @@ const track: Track = {
   "hl": "pages that get found",
   "post": ", in google and in ai answers.",
   "order": [
-    "yoke",
+    "yokewater",
     "lucas-os",
-    "proof",
     "useno",
-    "sponty",
-    "grove"
+    "proof"
   ],
   "proof": [
     {

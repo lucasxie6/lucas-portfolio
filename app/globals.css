@@ -516,8 +516,8 @@ html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf::before,
 html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .tx-neutral::before { opacity: 0 !important; }
 html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf > div,
 html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf > .swv > div,
-html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf .tx-neutral { background: transparent !important; }
-html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf [style*="--grain"] { display: none; }
+html[data-sw-cardbg]:not([data-sw-cardbg="now"]) :is(#work, [aria-label="Work"]) .surf .tx-neutral { background: transparent !important; }
+html[data-sw-cardbg]:not([data-sw-cardbg="now"]) :is(#work, [aria-label="Work"]) .surf [style*="--grain"] { display: none; }
 [data-sw-cardbg="warm"] { --cbg: #F4F4F2; }
 [data-sw-cardbg="white"] { --cbg: #FFFFFF; --cbd: #E5E5E2; }
 [data-sw-cardbg="paper"] { --cbg: #FAF9F6; }
@@ -530,9 +530,9 @@ html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf [style*="--grain"] 
 [data-sw-cardbg="none"] { --cbg: transparent; --cbd: #E3E3E0; }
 
 /* Work cards: flat colours, no grain, no gradient wash, no border ring (Lucas, 3 Dec: "just make these flat colours"). */
-#work .surf::after, #work .surf::before, #work .surf .tx-neutral::before { opacity: 0 !important; }
-#work .surf .tx-neutral { background: transparent !important; }
-#work .surf [style*="--grain"] { display: none; }
+:is(#work, [aria-label="Work"]) .surf::after, :is(#work, [aria-label="Work"]) .surf::before, :is(#work, [aria-label="Work"]) .surf .tx-neutral::before { opacity: 0 !important; }
+:is(#work, [aria-label="Work"]) .surf .tx-neutral { background: transparent !important; }
+:is(#work, [aria-label="Work"]) .surf [style*="--grain"] { display: none; }
 .surf.card-bg-useno { background: #EEF3FB !important; }
 .surf.card-bg-yoke { background: #E8F1EA !important; }
 .surf.card-bg-useno-pipeline { background: #F6F4EE !important; }

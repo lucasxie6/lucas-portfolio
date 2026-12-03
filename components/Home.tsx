@@ -1346,10 +1346,22 @@ const ENGINE_TITLES: Record<string, string> = {
   t5: "Reading ~300,000 open roles a day for new hiring",
 };
 
-function EngineWater({ mt = "mt-10 md:mt-12" }: { mt?: string }) {
+// The Yoke version of the panel, for /web (Lucas, 3 Dec: "make Yoke the highlight"). Titles only restate the proof rows.
+const YOKE_TITLES: Record<string, string> = {
+  y1: "50+ comparison pages for Yoke, every claim sourced",
+  y2: "Yoke\u2019s comparison pages, from research to live",
+  y3: "Getting Yoke found in Google and AI answers",
+};
+const WATER = {
+  useno: { id: "engine", name: "useno engine card", href: "/work/useno", sw: "enginetop", def: "t1", titles: ENGINE_TITLES, desc: "Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day." },
+  yoke: { id: "yoke-hl", name: "Yoke highlight card", href: "/work/yoke", sw: "yoketitle", def: "y1", titles: YOKE_TITLES, desc: "Competitor research, sourced claims, drafting and review in one flow at Yoke." },
+};
+
+function EngineWater({ mt = "mt-10 md:mt-12", of = "useno" }: { mt?: string; of?: keyof typeof WATER }) {
+  const w = WATER[of];
   return (
-    <section id="engine" data-dl-name="useno engine card" aria-labelledby="engine-title" className={mt}>
-      <Link href="/work/useno" className="group relative isolate flex min-h-[480px] md:min-h-[620px] flex-col justify-between gap-12 overflow-hidden rounded-[24px] md:rounded-[32px] px-[22px] py-7 md:px-16 md:py-14 text-[#111827]">
+    <section id={w.id} data-dl-name={w.name} aria-labelledby={`${w.id}-title`} className={mt}>
+      <Link href={w.href} className="group relative isolate flex min-h-[480px] md:min-h-[620px] flex-col justify-between gap-12 overflow-hidden rounded-[24px] md:rounded-[32px] px-[22px] py-7 md:px-16 md:py-14 text-[#111827]">
         {/* Watercolour: two soft noise layers, blue and lime, on warm paper (the sandbox's "water" recipe). */}
         <svg aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice">
           <filter id="engine-wa"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves={4} seed={9} /><feColorMatrix values="0 0 0 0 .70 0 0 0 0 .84 0 0 0 0 .90 0 0 0 2.2 -.8" /><feGaussianBlur stdDeviation="2" /></filter>
@@ -1359,9 +1371,9 @@ function EngineWater({ mt = "mt-10 md:mt-12" }: { mt?: string }) {
           <rect width="800" height="480" filter="url(#engine-wb)" opacity=".85" />
         </svg>
         <span aria-hidden="true" className="absolute z-20 right-4 top-4 md:right-5 md:top-5 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/45 px-3.5 py-1.5 text-[12.5px] font-medium text-[#111827] backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_20px_-12px_rgba(27,45,88,0.45)] group-hover:bg-white/65">case study ↗</span>
-        <Sw id="enginetop" def="t1" v={Object.fromEntries(Object.entries(ENGINE_TITLES).map(([k, t]) => [k,
-          <h2 key={k} id="engine-title" style={{ maxWidth: "9em" }} className="m-0 mt-5 text-[36px] md:text-[clamp(40px,5.8vw,88px)] font-light leading-[0.96] tracking-[-0.05em]">{t}</h2>]))} />
-        <p className="m-0 max-w-[46ch] text-[15px] md:text-[17px] leading-[1.5] text-[#4B5563]">Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+        <Sw id={w.sw} def={w.def} v={Object.fromEntries(Object.entries(w.titles).map(([k, t]) => [k,
+          <h2 key={k} id={`${w.id}-title`} style={{ maxWidth: "9em" }} className="m-0 mt-5 text-[36px] md:text-[clamp(40px,5.8vw,88px)] font-light leading-[0.96] tracking-[-0.05em]">{t}</h2>]))} />
+        <p className="m-0 max-w-[46ch] text-[15px] md:text-[17px] leading-[1.5] text-[#4B5563]">{w.desc}</p>
       </Link>
     </section>
   );
@@ -1535,6 +1547,11 @@ const ALL_SPECS: Spec[] = [
     { key: "h", label: "Job post → signals → first line" },
     { key: "i", label: "Clay-style table filling in" },
     { key: "e", label: "Before: static agency list" },
+  ] },
+  { id: "yoketitle", label: "Yoke highlight card: title", target: "#yoke-hl", round: 30, def: "y1", options: [
+    { key: "y1", label: "50+ comparison pages for Yoke, every claim sourced" },
+    { key: "y2", label: "Yoke's comparison pages, from research to live" },
+    { key: "y3", label: "Getting Yoke found in Google and AI answers" },
   ] },
   { id: "proofpos", label: "Proof rows: where", target: "main", round: 29, def: "a", options: [
     { key: "a", label: "Now: under the engine card" },
@@ -1732,6 +1749,7 @@ const ALL_SPECS: Spec[] = [
 const DOCK_KEEP: Record<string, string[]> = {
   enginevis: ["y4", "w", "y1", "y2", "y3", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "j", "p", "v", "l", "s", "u", "f"],
   proofpos: ["a", "b", "c"],
+  yoketitle: ["y1", "y2", "y3"],
   enginetop: ["t1", "t2", "t3", "t4", "t5", "i"],
   enginefont: ["f1", "f2", "f3", "f4", "f5", "f6"],
   enginehl: ["h3", "h1", "h4", "h6"],
@@ -2090,7 +2108,7 @@ function TrackBody({ track }: { track: Track }) {
   const runs: (string | string[])[] = [];
   for (const k of track.order) {
     const last = runs.at(-1);
-    if (k === "engine" || k === "flow" || k === "water" || k === "proof") runs.push(k);
+    if (k === "engine" || k === "flow" || k === "water" || k === "yokewater" || k === "proof") runs.push(k);
     else if (Array.isArray(last)) last.push(k);
     else runs.push([k]);
   }
@@ -2105,8 +2123,8 @@ function TrackBody({ track }: { track: Track }) {
       {track.proof && <Sw id="proofpos" def="a" v={{ a: null, b: null, c: <ProofLinks proof={track.proof} /> }} />}
       {runs.map((r, i) =>
         // Every track page uses the picked watercolour engine card (Lucas, 3 Dec: "fixed in every single one").
-        r === "water" || r === "engine" || r === "flow" ? (
-          <EngineWater key="engine" mt={i ? "mt-3 md:mt-4" : undefined} />
+        r === "water" || r === "engine" || r === "flow" || r === "yokewater" ? (
+          <EngineWater key={r} of={r === "yokewater" ? "yoke" : "useno"} mt={i ? "mt-3 md:mt-4" : undefined} />
         ) : r === "proof" ? (
           <Sw key="proof" id="proofpos" def="a" v={{ a: <ProofRows proof={track.proof ?? []} mt={i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"} />, b: null, c: null }} />
         ) : (
