@@ -20,11 +20,12 @@ export function Sw({ id, def, v }: { id: string; def: string; v: Record<string, 
   );
 }
 
-export function Dock({ specs }: { specs: Spec[] }) {
+// `all` (optional) builds the show/hide CSS from every switcher, so ones left out of the dock still render their default.
+export function Dock({ specs, all }: { specs: Spec[]; all?: Spec[] }) {
   if (!DEV) return null;
   const css =
     ".swv{display:none}" +
-    specs
+    (all ?? specs)
       .map((s) => `html:not([data-sw-${s.id}]) .swv-${s.id}-${s.def},${s.options.map((o) => `[data-sw-${s.id}="${o.key}"] .swv-${s.id}-${o.key}`).join(",")}{display:contents}`)
       .join("");
   return (

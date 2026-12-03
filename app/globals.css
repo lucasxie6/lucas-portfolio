@@ -507,3 +507,29 @@ html[data-sw-enginefont="f3"] .engine-title { font-family: var(--font-instrument
 html[data-sw-enginefont="f4"] .engine-title { font-family: var(--font-archivo); font-weight: 500; }
 html[data-sw-enginefont="f5"] .engine-title { font-weight: 300; }
 html[data-sw-enginefont="f6"] .engine-title { font-family: var(--font-dm-mono); font-weight: 400; font-size: 22px; letter-spacing: -0.01em; }
+
+/* Work cards: background switcher (data-sw-cardbg; "now" = no attribute = today's look, so production is unchanged).
+   Every other option is one flat background on all four cards: no grain, no gradient wash, no rainbow ring. */
+html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf { background: var(--cbg) !important; border-color: var(--cbd, #E9E9E6) !important; }
+html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf::after,
+html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf::before,
+html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .tx-neutral::before { opacity: 0 !important; }
+html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf > div,
+html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf > .swv > div,
+html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf .tx-neutral { background: transparent !important; }
+html[data-sw-cardbg]:not([data-sw-cardbg="now"]) #work .surf [style*="--grain"] { display: none; }
+[data-sw-cardbg="warm"] { --cbg: #F4F4F2; }
+[data-sw-cardbg="white"] { --cbg: #FFFFFF; --cbd: #E5E5E2; }
+[data-sw-cardbg="paper"] { --cbg: #FAF9F6; }
+[data-sw-cardbg="cool"] { --cbg: #F2F4F7; --cbd: #E6E9EE; }
+[data-sw-cardbg="stone"] { --cbg: #ECEBE7; --cbd: #E2E1DC; }
+[data-sw-cardbg="blue"] { --cbg: #EEF3FB; --cbd: #E2E9F5; }
+[data-sw-cardbg="cream"] { --cbg: #F7F4EC; --cbd: #ECE8DD; }
+[data-sw-cardbg="fade"] { --cbg: linear-gradient(180deg, #FFFFFF, #F1F1EF); }
+[data-sw-cardbg="dots"] { --cbg: radial-gradient(circle, #D6D6D2 1px, transparent 1.4px) 0 0 / 16px 16px, #FBFBFA; }
+[data-sw-cardbg="none"] { --cbg: transparent; --cbd: #E3E3E0; }
+
+/* Work cards: each card's own background, picked in the sandbox (3 Dec). The useno card keeps the sky-blue surface. */
+.surf.card-bg-yoke { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), radial-gradient(55% 60% at 15% 30%, #C9DCEB, transparent 70%), radial-gradient(50% 55% at 85% 70%, #BFE0DA, transparent 70%), radial-gradient(40% 45% at 55% 12%, #E8F0C8, transparent 70%), #EEF2F4 !important; }
+.surf.card-bg-useno-pipeline { background: linear-gradient(#E3E0D6 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, #E3E0D6 1px, transparent 1px) 0 0 / 32px 32px, #F6F4EE !important; }
+.surf.card-bg-lucas-os { background: #F7F4EC !important; }
