@@ -2110,7 +2110,7 @@ function TrackBody({ track }: { track: Track }) {
         ) : r === "proof" ? (
           <Sw key="proof" id="proofpos" def="a" v={{ a: <ProofRows proof={track.proof ?? []} mt={i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"} />, b: null, c: null }} />
         ) : (
-          <section key={i} id={workId ? undefined : ((workId = true), "work")} data-dl-name="Work cards" aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
+          <section key={i} data-dl-name={workId ? "More work cards" : "Work cards"} id={workId ? undefined : ((workId = true), "work")} aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
             {(r as string[]).map((slug, j) => {
               const card = [...CARDS, ...DESIGN].find((c) => c.slug === slug)!;
               return <CardTile key={slug} card={{ ...card, span: SPANS[r.length]?.[j] ?? "md:col-span-6" }} height="h-[340px] sm:h-[400px] md:h-[440px]" />;
