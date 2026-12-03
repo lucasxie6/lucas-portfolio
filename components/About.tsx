@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { HomeLink } from "@/components/HomePath";
 import PhotoGallery, { type Photo } from "@/components/PhotoGallery";
 import CoverStrip from "@/components/CoverStrip";
 import { PlayableCover, TrackRow, type Track } from "@/components/NowPlaying";
@@ -165,9 +165,9 @@ export default function About() {
             <h2 id="albums-heading" className="text-[17px] font-bold text-[#111827]">
               recent favourites
             </h2>
-            <Link href="/" className="text-[13px] text-[#5F6672] hover:text-[#111827] transition-colors">
+            <HomeLink className="text-[13px] text-[#5F6672] hover:text-[#111827] transition-colors">
               see the whole shelf →
-            </Link>
+            </HomeLink>
           </div>
 
           <div className="rounded-[22px] p-5 md:p-6 flex flex-col md:flex-row md:items-end gap-6 md:gap-8 text-white" style={{ background: "var(--grain-soft), radial-gradient(80% 120% at 100% 0%, #3A4878 0%, transparent 60%), linear-gradient(135deg, #2A3558, #1F2945)", backgroundSize: "120px, auto, auto" }}>
