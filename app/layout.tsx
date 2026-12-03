@@ -1,24 +1,11 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import SayHi from "@/components/SayHi";
-import {
-  Inter,
-  Cormorant_Garamond,
-  Nunito,
-  Fraunces,
-  Archivo_Black,
-  Bungee,
-  DM_Mono,
-  DM_Sans,
-  Instrument_Serif,
-  Instrument_Sans,
-  Courier_Prime,
-  Archivo,
-  Fredoka,
-  Dancing_Script,
-  Baloo_2,
-} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+
+// Self-hosted copies of the Google fonts (latin subset), so the build never fetches Google Fonts:
+// Vercel builds started failing on next/font/google downloads on 3 Dec.
 
 const themeInitScript = `(function () {
   try {
@@ -32,109 +19,130 @@ const themeInitScript = `(function () {
   } catch (e) {}
 })();`;
 
-const inter = Inter({
+const inter = localFont({
   variable: "--font-inter",
-  subsets: ["latin"],
   display: "swap",
+  src: [
+    { path: "./fonts/inter-0.woff2", weight: "100 900", style: "normal" }
+  ],
 });
 
-const cormorant = Cormorant_Garamond({
+const cormorant = localFont({
   variable: "--font-playfair",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  src: [
+    { path: "./fonts/cormorant_garamond-0.woff2", weight: "300 700", style: "normal" }
+  ],
 });
 
-const fraunces = Fraunces({
+const fraunces = localFont({
   variable: "--font-fraunces",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["100", "200", "300", "400"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/fraunces-1.woff2", weight: "100 400", style: "normal" },
+    { path: "./fonts/fraunces-0.woff2", weight: "100 400", style: "italic" }
+  ],
 });
 
-const nunito = Nunito({
+const nunito = localFont({
   variable: "--font-nunito",
-  subsets: ["latin"],
   display: "swap",
+  src: [
+    { path: "./fonts/nunito-0.woff2", weight: "200 1000", style: "normal" }
+  ],
 });
 
-const archivoBlack = Archivo_Black({
+const archivoBlack = localFont({
   variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: "400",
   display: "swap",
+  src: [
+    { path: "./fonts/archivo_black-0.woff2", weight: "400", style: "normal" }
+  ],
 });
 
-const bungee = Bungee({
+const bungee = localFont({
   variable: "--font-bungee",
-  subsets: ["latin"],
-  weight: "400",
   display: "swap",
+  src: [
+    { path: "./fonts/bungee-0.woff2", weight: "400", style: "normal" }
+  ],
 });
 
-const dmMono = DM_Mono({
+const dmMono = localFont({
   variable: "--font-dm-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
+  src: [
+    { path: "./fonts/dm_mono-0.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm_mono-1.woff2", weight: "500", style: "normal" }
+  ],
 });
 
-const dmSans = DM_Sans({
+const dmSans = localFont({
   variable: "--font-dm-sans",
-  subsets: ["latin"],
   display: "swap",
+  src: [
+    { path: "./fonts/dm_sans-0.woff2", weight: "100 1000", style: "normal" }
+  ],
 });
 
-const archivoVar = Archivo({
+const archivoVar = localFont({
   variable: "--font-archivo-var",
-  subsets: ["latin"],
-  axes: ["wdth"],
   display: "swap",
+  src: [
+    { path: "./fonts/archivo-0.woff2", weight: "100 900", style: "normal" }
+  ],
 });
 
-const fredoka = Fredoka({
+const fredoka = localFont({
   variable: "--font-fredoka",
-  subsets: ["latin"],
-  axes: ["wdth"],
   display: "swap",
+  src: [
+    { path: "./fonts/fredoka-0.woff2", weight: "300 700", style: "normal" }
+  ],
 });
 
-const courierPrime = Courier_Prime({
+const courierPrime = localFont({
   variable: "--font-courier",
-  subsets: ["latin"],
-  weight: ["400", "700"],
   display: "swap",
+  src: [
+    { path: "./fonts/courier_prime-0.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/courier_prime-1.woff2", weight: "700", style: "normal" }
+  ],
 });
 
 // Yoke's brand font, for the Yoke card on the homepage.
-const instrumentSans = Instrument_Sans({
+const instrumentSans = localFont({
   variable: "--font-instrument-sans",
-  subsets: ["latin"],
   display: "swap",
+  src: [
+    { path: "./fonts/instrument_sans-0.woff2", weight: "400 700", style: "normal" }
+  ],
 });
 
-const instrumentSerif = Instrument_Serif({
+const instrumentSerif = localFont({
   variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
+  src: [
+    { path: "./fonts/instrument_serif-1.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument_serif-0.woff2", weight: "400", style: "italic" }
+  ],
 });
 
 // Handwriting, for the chat bubble on the sponty map.
-const dancingScript = Dancing_Script({
+const dancingScript = localFont({
   variable: "--font-script",
-  subsets: ["latin"],
-  weight: "600",
   display: "swap",
+  src: [
+    { path: "./fonts/dancing_script-0.woff2", weight: "600", style: "normal" }
+  ],
 });
 
-const baloo = Baloo_2({
+const baloo = localFont({
   variable: "--font-baloo",
-  subsets: ["latin"],
-  weight: ["600", "700"],
   display: "swap",
+  src: [
+    { path: "./fonts/baloo_2-0.woff2", weight: "600 700", style: "normal" }
+  ],
 });
 
 export const metadata: Metadata = {
