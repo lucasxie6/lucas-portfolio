@@ -1336,6 +1336,36 @@ function EngineList({ dark }: { dark: boolean }) {
   );
 }
 
+// The engine card as picked in the sandbox (3 Dec): one big watercolour panel at the full column width, a big light
+// title and the one-line description at the bottom. The title is a switcher (Lucas: "put them in a switcher").
+const ENGINE_TITLES: Record<string, string> = {
+  t1: "useno finds companies the week they start hiring",
+  t2: "Who just started hiring, every morning",
+  t3: "Recruiting agencies hear who’s hiring first",
+  t4: "useno for agencies: new hiring, found first",
+  t5: "Reading ~300,000 open roles a day for new hiring",
+};
+
+function EngineWater() {
+  return (
+    <section id="engine" data-dl-name="useno engine card" aria-labelledby="engine-title" className="mt-10 md:mt-12">
+      <Link href="/work/useno" className="group relative isolate flex min-h-[480px] md:min-h-[620px] flex-col justify-between gap-12 overflow-hidden rounded-[24px] md:rounded-[32px] px-[22px] py-7 md:px-16 md:py-14 text-[#111827]">
+        {/* Watercolour: two soft noise layers, blue and lime, on warm paper (the sandbox's "water" recipe). */}
+        <svg aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice">
+          <filter id="engine-wa"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves={4} seed={9} /><feColorMatrix values="0 0 0 0 .70 0 0 0 0 .84 0 0 0 0 .90 0 0 0 2.2 -.8" /><feGaussianBlur stdDeviation="2" /></filter>
+          <filter id="engine-wb"><feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves={4} seed={3} /><feColorMatrix values="0 0 0 0 .86 0 0 0 0 .93 0 0 0 0 .66 0 0 0 2.4 -1.05" /></filter>
+          <rect width="800" height="480" fill="#F6F4EE" />
+          <rect width="800" height="480" filter="url(#engine-wa)" />
+          <rect width="800" height="480" filter="url(#engine-wb)" opacity=".85" />
+        </svg>
+        <Sw id="enginetop" def="t1" v={Object.fromEntries(Object.entries(ENGINE_TITLES).map(([k, t]) => [k,
+          <h2 key={k} id="engine-title" style={{ maxWidth: "9em" }} className="m-0 mt-5 text-[36px] md:text-[clamp(40px,5.8vw,88px)] font-light leading-[0.96] tracking-[-0.05em]">{t}</h2>]))} />
+        <p className="m-0 max-w-[46ch] text-[15px] md:text-[17px] leading-[1.5] text-[#4B5563]">Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+      </Link>
+    </section>
+  );
+}
+
 function EngineHero({ dark = false, mt = "mt-10 md:mt-12", vis }: { dark?: boolean; mt?: string; vis?: React.ReactNode }) {
   const ink = dark ? "text-white" : "text-[#111827]";
   const soft = dark ? "text-white/65" : "text-[#4B5563]";
@@ -1505,7 +1535,7 @@ const ALL_SPECS: Spec[] = [
     { key: "i", label: "Clay-style table filling in" },
     { key: "e", label: "Before: static agency list" },
   ] },
-  { id: "enginetop", label: "useno engine card: title", target: "#engine", round: 27, def: "i", options: [
+  { id: "enginetop", label: "useno engine card: title", target: "#engine", round: 27, def: "t1", options: [
     { key: "t1", label: "useno finds companies the week they start hiring" },
     { key: "t2", label: "Who just started hiring, every morning" },
     { key: "t3", label: "Recruiting agencies hear who’s hiring first" },
@@ -1553,7 +1583,8 @@ const ALL_SPECS: Spec[] = [
     { key: "l6", label: "Light hero: mint" },
     { key: "l7", label: "Light hero: sky to lilac gradient" },
   ] },
-  { id: "engine", label: "Hero tone", target: "#engine", round: 2, def: "c", options: [
+  { id: "engine", label: "Hero tone", target: "#engine", round: 28, def: "w", options: [
+    { key: "w", label: "Picked: big watercolour panel" },
     { key: "b", label: "Dark navy" },
     { key: "c", label: "Light" },
     { key: "a", label: "Before: no hero" },
@@ -1694,12 +1725,12 @@ const ALL_SPECS: Spec[] = [
 // code. Sections not listed here are left out of the dock.
 const DOCK_KEEP: Record<string, string[]> = {
   enginevis: ["y4", "w", "y1", "y2", "y3", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "j", "p", "v", "l", "s", "u", "f"],
-  enginetop: ["i", "t1", "t2", "t3", "t4", "t5"],
+  enginetop: ["t1", "t2", "t3", "t4", "t5", "i"],
   enginefont: ["f1", "f2", "f3", "f4", "f5", "f6"],
   enginehl: ["h3", "h1", "h4", "h6"],
   enginebg: ["l5", "l0", "l2", "l3", "l4", "l7", "d1"],
-  engine: ["c", "b"],
-  nav: ["t", "m", "q", "v"],
+  engine: ["w", "c", "b"],
+  nav: ["z", "t", "m", "q", "v"],
   head: ["d", "a", "i"],
   stats: ["e", "c"],
   footer: ["k", "e", "j", "l"],
@@ -2192,7 +2223,7 @@ export default function Home({ page = "home", track }: { page?: "home" | "archiv
           ),
         }} />
 
-        <Sw id="engine" def="c" v={{ a: null, b: <EngineHero dark />, c: <EngineHero /> }} />
+        <Sw id="engine" def="w" v={{ a: null, b: <EngineHero dark />, c: <EngineHero />, w: <EngineWater /> }} />
 
         <section id="work" data-dl-name="Work cards" aria-label="GTM work" className="scroll-mt-6 mt-3 md:mt-4">
           <Sw id="work" def="a" v={{
