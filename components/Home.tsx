@@ -2076,7 +2076,7 @@ const GTM_FLOW = [
   { k: "heyreach outbound", v: "~300 agencies reached out to", d: "each note opens with a hiring company" },
   { k: "first paid placement", v: "3 candidates sent, 1 hired", d: "a startup hiring a software engineer" },
 ];
-const SPANS: Record<number, string[]> = { 1: ["md:col-span-12"], 2: ["md:col-span-6", "md:col-span-6"], 3: ["md:col-span-6", "md:col-span-3", "md:col-span-3"], 4: ["md:col-span-6", "md:col-span-6", "md:col-span-6", "md:col-span-6"] };
+const SPANS: Record<number, string[]> = { 1: ["md:col-span-12"], 2: ["md:col-span-6", "md:col-span-6"], 3: ["md:col-span-12", "md:col-span-6", "md:col-span-6"], 4: ["md:col-span-6", "md:col-span-6", "md:col-span-6", "md:col-span-6"] };
 
 type Proof = NonNullable<Track["proof"]>;
 

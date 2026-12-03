@@ -5,9 +5,9 @@ import Home, { type Track } from "@/components/Home";
 export const metadata: Metadata = { title: "Lucas Xie", robots: { index: false, follow: true } };
 
 const track: Track = {
-  "pre": "i make ",
-  "hl": "pipeline numbers trustworthy",
-  "post": ", like paid vs non-paid leads.",
+  "pre": "i fix ",
+  "hl": "attribution and funnel reporting",
+  "post": ", like paid vs non-paid leads at yoke.",
   "order": [
     "yokewater",
     "lucas-os",
