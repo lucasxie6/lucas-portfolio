@@ -10,6 +10,8 @@ const KEY = "home-path";
 export function RememberHome() {
   useEffect(() => {
     sessionStorage.setItem(KEY, location.pathname);
+    // Session cookie too, so proxy.ts can serve the matching resume at /resume.pdf.
+    document.cookie = `${KEY}=${location.pathname}; path=/; SameSite=Lax`;
     window.dispatchEvent(new Event(KEY));
   }, []);
   return null;
