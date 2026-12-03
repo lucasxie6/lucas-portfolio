@@ -18,17 +18,17 @@ const track: Track = {
     {
       "t": "50+ comparison and alternatives pages",
       "d": "Competitor research, sourced claims, drafting and review in one flow at Yoke.",
-      "href": "/work/yoke"
+      "href": "/work/yoke-seo"
     },
     {
       "t": "AI fact-checking agent",
       "d": "Researches each competitor into a sourced fact ledger and checks every claim on a page before it goes live.",
-      "href": "/work/yoke"
+      "href": "/work/yoke-seo"
     },
     {
       "t": "AI-search baseline",
       "d": "10 buyer questions tracked in ChatGPT and Perplexity, re-run to see how often Yoke gets named.",
-      "href": "/work/yoke"
+      "href": "/work/yoke-seo"
     }
   ]
 };

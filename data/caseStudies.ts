@@ -580,4 +580,24 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+// /web links here: the same Yoke work, told SEO and GEO first instead of cost per lead (Lucas, 3 Dec).
+const yoke = caseStudies.find((c) => c.slug === "yoke")!;
+const play = (phase: string) => yoke.gtm!.plays.find((p) => p.phase === phase)!;
+caseStudies.push({
+  ...yoke,
+  slug: "yoke-seo",
+  line: "The SEO and GEO pipeline behind Yoke's comparison pages.",
+  headline: "Getting Yoke found **in Google and AI answers.**",
+  heroStats: [
+    { value: "50+", label: "comparison and alternatives pages shipped" },
+    { value: "10", label: "buyer questions tracked in ChatGPT and Perplexity" },
+    { value: "13%", label: "of leads non-paid at the start, the number to grow" },
+  ],
+  overviewLead: "87% of leads **came from paid ads.**",
+  overview: "Yoke, an AI LinkedIn outreach platform, got 87% of its leads from paid ads. The bet: an organic SEO and GEO pipeline. Research each competitor, have an agent check every claim, ship comparison and alternatives pages that rank in Google and get named in ChatGPT and Perplexity answers, then count those leads as non-paid in HubSpot and GA4.",
+  problem: "How might a small team **get found in Google and AI answers** without spending more on ads?",
+  gtm: { lead: "The SEO and GEO work, **step by step.**", plays: ["Content", "Trust", "AI search", "Measure", "New channels"].map(play) },
+  roleDetail: { ...yoke.roleDetail!, closing: "Next: more pages through the pipeline, and non-paid leads to 35% of pipeline." },
+});
+
 export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug);

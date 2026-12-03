@@ -85,21 +85,24 @@ const ORGANIC: { title: string; line: string; tools?: string[] }[] = [
 
 export function BetVisual({ slug, before }: { slug: string; before: ReactNode }) {
   if (slug === "lucas-os") return <Sw id="csbet" def="b" v={{ a: before, b: <OsBet /> }} />;
-  if (slug === "yoke")
+  if (slug === "yoke" || slug === "yoke-seo")
     return (
       <Sw id="csbet" def="b" v={{
         a: before,
         b: (
           <div className="cs-bet relative mt-10 overflow-hidden rounded-[20px] p-6 md:p-8" style={GRAIN_BG}>
             <Grain />
+            {/* yoke-seo (linked from /web) leads with search, so it skips the cost-per-lead number. */}
             <div className="relative flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="m-0 text-[48px] md:text-[64px] leading-none font-semibold tracking-[-0.05em] text-[#111827]">~$150</p>
-                <p className="m-0 mt-2 text-[14px] text-[#4B5563]">per lead, the long-term average</p>
-              </div>
+              {slug === "yoke" && (
+                <div>
+                  <p className="m-0 text-[48px] md:text-[64px] leading-none font-semibold tracking-[-0.05em] text-[#111827]">~$150</p>
+                  <p className="m-0 mt-2 text-[14px] text-[#4B5563]">per lead, the long-term average</p>
+                </div>
+              )}
               <p className="m-0 text-[13px] text-[#6B7280]">lead mix at baseline</p>
             </div>
-            <div className="relative mt-8 flex h-12 overflow-hidden rounded-[10px]">
+            <div className={`relative ${slug === "yoke" ? "mt-8" : "mt-3"} flex h-12 overflow-hidden rounded-[10px]`}>
               <div className="flex items-center px-4 text-[13px] font-medium text-white" style={{ width: "87%", background: "#111827" }}>paid · 87%</div>
               <div className="flex items-center justify-center text-[13px] font-medium text-[#111827]" style={{ width: "13%", background: "#CDF05B" }}>13%</div>
             </div>

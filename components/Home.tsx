@@ -1354,7 +1354,7 @@ const YOKE_TITLES: Record<string, string> = {
 };
 const WATER = {
   useno: { id: "engine", name: "useno engine card", href: "/work/useno", sw: "enginetop", def: "t1", titles: ENGINE_TITLES, desc: "Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day." },
-  yoke: { id: "yoke-hl", name: "Yoke highlight card", href: "/work/yoke", sw: "yoketitle", def: "y1", titles: YOKE_TITLES, desc: "Competitor research, sourced claims, drafting and review in one flow at Yoke." },
+  yoke: { id: "yoke-hl", name: "Yoke highlight card", href: "/work/yoke-seo", sw: "yoketitle", def: "y1", titles: YOKE_TITLES, desc: "Competitor research, sourced claims, drafting and review in one flow at Yoke." },
 };
 
 function EngineWater({ mt = "mt-10 md:mt-12", of = "useno" }: { mt?: string; of?: keyof typeof WATER }) {
