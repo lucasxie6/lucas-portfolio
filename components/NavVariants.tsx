@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { EMAIL } from "@/components/records";
 import { Sw } from "@/components/Switch";
+import MenuNav from "@/components/MenuNav";
 
 // Homepage nav, with the design-loop switcher options (see Switch.tsx).
 
@@ -454,6 +455,7 @@ function EmbossNav() {
 }
 
 const VARIANTS = [
+  { key: "z", label: "Picked: photo, Say hi, Menu dropdown", C: MenuNav },
   { key: "a", label: "Before", C: Before },
   { key: "b", label: "mymind: floating pill, coloured dots", C: Mymind },
   { key: "c", label: "T1 Energy: one grey pill, chip at the end", C: T1 },
@@ -482,12 +484,12 @@ const VARIANTS = [
 ];
 
 export const NAV_SPEC = {
-  id: "nav", label: "Nav", target: "header", round: 11, def: "t",
+  id: "nav", label: "Nav", target: "header", round: 28, def: "z",
   options: VARIANTS.map(({ key, label }) => ({ key, label })),
 };
 
 export default function NavVariants() {
-  return <header className="contents"><Sw id="nav" def="t" v={Object.fromEntries(VARIANTS.map(({ key, C }) => [key, <C key={key} />]))} /></header>;
+  return <header className="contents"><Sw id="nav" def="z" v={Object.fromEntries(VARIANTS.map(({ key, C }) => [key, <C key={key} />]))} /></header>;
 }
 
 // The chosen homepage nav (Maggie Appleton style), for the other pages: case studies and About.

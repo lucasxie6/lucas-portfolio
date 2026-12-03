@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Lucas Xie", robots: { index: false, 
 const track: Track = {
   "pre": "i'm a product engineer who ",
   "hl": "ships growth",
-  "post": ". i built useno end to end, from figma to typescript and supabase on vercel.",
+  "post": ". i built useno end to end.",
   "order": [
     "useno",
     "useno-pipeline",

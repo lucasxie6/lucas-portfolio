@@ -121,6 +121,111 @@ export function UsenoTiles({ look }: { look: "banner" | "grid" | "pulse" | "icon
   );
 }
 
+// Work cards round 26: plain layouts for the useno card, all keeping its one line.
+export function UsenoCard({ look }: { look: "poster" | "center" | "window" | "row" | "quad" }) {
+  const line = (cls: string) => <p className={`m-0 font-semibold tracking-[-0.035em] ${cls}`} style={{ color: USENO_NAVY }}>Never miss an<br />internship again.</p>;
+  if (look === "poster")
+    return (
+      <div className="relative h-full w-full flex flex-col justify-between p-6 md:p-10 pb-14 md:pb-16">
+        <Tile k="u" className="w-10 md:w-11 rounded-[12px]" />
+        {line("text-[34px] md:text-[52px] leading-[0.98]")}
+      </div>
+    );
+  if (look === "center")
+    return (
+      <div className="relative h-full w-full flex flex-col items-center justify-center gap-5 pb-8 text-center">
+        <Tile k="u" className={`w-14 md:w-16 rounded-[16px] group-hover:-translate-y-1 ${lift}`} />
+        {line("text-[26px] md:text-[34px] leading-[1.05]")}
+      </div>
+    );
+  if (look === "window")
+    return (
+      <div className="relative h-full w-full overflow-hidden">
+        <div className="absolute left-6 top-8 md:left-10 md:top-10">{line("text-[22px] md:text-[28px] leading-[1.08]")}</div>
+        <div className="absolute right-[-6%] top-[17%] w-[58%]"><UsenoWindow className="group-hover:-translate-y-1.5" /></div>
+      </div>
+    );
+  if (look === "row")
+    return (
+      <div className="relative h-full w-full flex flex-col justify-center gap-7 px-6 md:px-10 pb-8">
+        {line("text-[24px] md:text-[32px] leading-[1.05]")}
+        <div className={`flex gap-2 md:gap-2.5 group-hover:-translate-y-1 ${lift}`}>
+          {(["blue", "peach", "lilac", "u", "yellow", "green", "blue", "peach"] as const).map((k, i) => <Tile key={i} k={k} className="w-[9%] max-w-[52px]" />)}
+        </div>
+      </div>
+    );
+  return (
+    <div className="relative h-full w-full flex items-center justify-between gap-6 px-6 md:px-10 pb-8">
+      {line("text-[22px] md:text-[30px] leading-[1.08]")}
+      <div className={`grid grid-cols-2 gap-2 w-[min(30%,140px)] shrink-0 group-hover:-translate-y-1 ${lift}`}>
+        {(["blue", "peach", "u", "green"] as const).map((k) => <Tile key={k} k={k} />)}
+      </div>
+    </div>
+  );
+}
+
+// Work cards round 26: plain layouts for the yoke card, no spheres, all keeping "LinkedIn outreach, on autopilot."
+export function YokeCard({ look }: { look: "center" | "poster" | "type" | "browser" | "split" | "mark" | "row" }) {
+  const line = (cls: string) => <p className={`m-0 font-[family-name:var(--font-instrument-sans)] text-[#111317] ${cls}`}>LinkedIn outreach, <span className="tx-yoke-mark">on autopilot.</span></p>;
+  const lockup = (w: string) => <Image src="/yoke-logo/yoke-lockup.svg" alt="Yoke" width={402} height={102} className={`${w} h-auto`} unoptimized />;
+  if (look === "center")
+    return (
+      <div className="relative h-full w-full flex flex-col items-center justify-center pb-8">
+        {lockup("w-[170px] md:w-[210px]")}
+        {line("mt-4 text-[15px] md:text-[16px]")}
+      </div>
+    );
+  if (look === "poster")
+    return (
+      <div className="relative h-full w-full flex flex-col justify-between p-6 md:p-9 pb-14 md:pb-16">
+        <Image src="/yoke-logo/yoke-symbol.svg" alt="Yoke" width={120} height={80} className="w-11 h-auto" unoptimized />
+        {line("text-[28px] md:text-[38px] leading-[1.05] tracking-[-0.03em]")}
+      </div>
+    );
+  if (look === "type")
+    return (
+      <div className="relative h-full w-full flex items-center px-6 md:px-9 pb-8">
+        {line("text-[34px] md:text-[46px] leading-[1.02] tracking-[-0.035em]")}
+      </div>
+    );
+  if (look === "browser")
+    return (
+      <div className="relative h-full w-full flex items-center justify-center pb-8">
+        <div className={`w-[82%] rounded-[12px] bg-white border border-[#E5E7EB] overflow-hidden shadow-[0_24px_44px_-28px_rgba(17,19,23,0.45)] group-hover:-translate-y-1 ${lift}`}>
+          <div className="flex items-center gap-1.5 px-3 h-7 border-b border-[#F0F1F3] bg-[#FAFAFA]">
+            {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <span key={c} className="size-2 rounded-full" style={{ background: c }} />)}
+            <span className="ml-3 text-[10px] text-[#9CA3AF]">yokegtm.com</span>
+          </div>
+          <div className="flex flex-col items-center px-6 py-10 md:py-12">
+            {lockup("w-[130px] md:w-[150px]")}
+            {line("mt-3 text-[13px] md:text-[14px]")}
+          </div>
+        </div>
+      </div>
+    );
+  if (look === "split")
+    return (
+      <div className="relative h-full w-full flex items-center justify-between gap-5 px-6 md:px-9 pb-8">
+        {line("text-[22px] md:text-[28px] leading-[1.08] tracking-[-0.02em]")}
+        <Image src="/yoke-logo/yoke-app-icon.svg" alt="Yoke" width={512} height={512} unoptimized className={`size-[84px] md:size-[100px] shrink-0 rounded-[22px] shadow-[0_18px_30px_-18px_rgba(17,19,23,0.45)] group-hover:-translate-y-1 ${lift}`} />
+      </div>
+    );
+  if (look === "mark")
+    return (
+      <div className="relative h-full w-full overflow-hidden">
+        <Image src="/yoke-logo/yoke-symbol.svg" alt="" width={120} height={80} unoptimized className={`absolute right-[-14%] top-[8%] w-[78%] h-auto opacity-90 group-hover:-translate-x-2 ${lift}`} />
+        <div className="absolute left-6 md:left-9 bottom-14 md:bottom-16">{line("text-[24px] md:text-[30px] leading-[1.06] tracking-[-0.025em]")}</div>
+      </div>
+    );
+  return (
+    <div className="relative h-full w-full flex items-center justify-center gap-5 px-6 pb-8">
+      {lockup("w-[120px] md:w-[140px] shrink-0")}
+      <span aria-hidden="true" className="h-10 w-px bg-[#111317]/15" />
+      {line("text-[15px] md:text-[17px] leading-[1.3] max-w-[13ch]")}
+    </div>
+  );
+}
+
 // useno: the live landing page (useno.app/landing) in a browser window.
 function UsenoWindow({ className = "" }: { className?: string }) {
   return (
@@ -291,14 +396,15 @@ function StatsCard({ look }: { look: "cycle" | "grid" }) {
   if (look === "grid") {
     const short = ["students", "first revenue", "weekly active users", "open roles tracked"];
     return (
-      <div className="tx-neutral relative h-full w-full grid grid-cols-[auto_auto] place-content-center gap-x-12 md:gap-x-24 gap-y-8 md:gap-y-10 px-6 pb-8">
+      // Sized to the card's width so it also fits a third-width card (work layouts b and d).
+      <div className="@container h-full w-full"><div className="tx-neutral relative h-full w-full grid grid-cols-[auto_auto] place-content-center gap-x-[clamp(20px,16cqw,96px)] gap-y-8 md:gap-y-10 px-6 pb-8">
         {PROOF.slice(0, 4).map((p, i) => (
           <div key={p.l}>
-            <p className="stat-num m-0 text-[36px] md:text-[52px] leading-none text-[#111317]">{p.n}</p>
+            <p className="stat-num m-0 text-[min(52px,8.5cqw)] leading-none text-[#111317]">{p.n}</p>
             <p className="m-0 mt-2 text-[13px] text-[#8A857B]">{short[i]}</p>
           </div>
         ))}
-      </div>
+      </div></div>
     );
   }
   const total = PROOF.length * 3;
@@ -985,11 +1091,13 @@ function AgentsSimple({ look }: { look: "num" | "chips" | "terminal" | "orbit" |
   );
 }
 
+const WORK_GRID = "grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4";
+
 // Spans are out of 12 columns; each row adds to 12. Phones stack them.
 const CARDS: Card[] = [
-  { slug: "useno", line: "Internships the day they open, for students.", num: "1,100+ users", name: "useno", kind: "startup · 1,100+ users", span: "md:col-span-7", tone: "grey", visual: <Sw id="useno" def="f" v={{ f: <UsenoTiles look="banner" />, g: <UsenoTiles look="grid" />, h: <UsenoTiles look="pulse" />, i: <UsenoTiles look="icon" />, j: <UsenoTiles look="photo" />, k: <UsenoTiles look="type" />, l: <UsenoTiles look="wave" />, d: <UsenoCarousel />, a: <UsenoVisual />, b: <UsenoVisual look="b" />, c: <UsenoVisual look="c" /> }} />, site: "https://useno.app" },
-  { slug: "yoke", line: "The content and data systems behind a startup's pipeline.", num: "50+ pages", name: "yoke", kind: "gtm engineering", span: "md:col-span-5", tone: "white", visual: <Sw id="yoke" def="zd" v={{ zd: <YokeBalls />, y: <YokeLogo look="canvas" />, z: <YokeLogo look="facts" />, za: <YokeLogo look="icon" />, zb: <YokeLogo look="glass" />, zc: <YokeLogo look="dark" />, w: <YokeGlass look="title" yoke />, x: <YokeGlass look="steps" yoke />, u: <YokeGlass look="title" />, v: <YokeGlass look="steps" />, n: <YokeLi look="connect" />, o: <YokeLi look="link" />, p: <YokeLi look="typing" />, q: <YokeLi look="steps" />, r: <YokeLi look="reply" />, s: <YokeLi look="profile" />, t: <YokeLi look="crowd" />, e: <YokeDots />, f: <YokeSimple look="num" />, g: <YokeSimple look="cpl" />, h: <YokeSimple look="strike" />, i: <YokeSimple look="pages" />, j: <YokeSimple look="search" />, k: <YokeSimple look="chart" />, l: <YokeSimple look="word" />, m: <YokeSimple look="grid" />, a: <YokeVisual />, b: <YokeVisual look="b" />, c: <YokeVisual look="c" />, d: <YokeVisual look="d" /> }} /> },
-  { slug: "useno-pipeline", line: "The numbers behind useno so far.", num: "useno", name: "by the numbers", kind: "proof", span: "md:col-span-6", tone: "white", visual: <Sw id="pipeline" def="v" v={{ u: <StatsCard look="cycle" />, v: <StatsCard look="grid" />, p: <PipelineAlt look="code" />, q: <PipelineAlt look="funnel" />, r: <PipelineAlt look="dots" />, s: <PipelineAlt look="index" />, t: <PipelineAlt look="type" />, i: <PipelineVisual tex="paper" />, j: <PipelineVisual tex="glass" />, k: <PipelineVisual tex="emb" />, l: <PipelineVisual tex="half" />, m: <PipelineVisual tex="weave" />, n: <PipelineVisual tex="grain" />, o: <PipelineVisual tex="pills" />, a: <PipelineVisual />, b: <PipelineGauge />, c: <PipelineSimple look="num" />, d: <PipelineSimple look="flow" />, e: <PipelineSimple look="email" />, h: <PipelineSimple look="glass" /> }} />, href: "/work/useno#outcome" },
+  { slug: "useno", line: "Internships the day they open, for students.", num: "1,100+ users", name: "useno", kind: "startup · 1,100+ users", span: "md:col-span-7", tone: "grey", visual: <Sw id="useno" def="u4" v={{ f: <UsenoTiles look="banner" />, u1: <UsenoCard look="poster" />, u2: <UsenoCard look="center" />, u3: <UsenoCard look="window" />, u4: <UsenoCard look="row" />, u5: <UsenoCard look="quad" />, g: <UsenoTiles look="grid" />, h: <UsenoTiles look="pulse" />, i: <UsenoTiles look="icon" />, j: <UsenoTiles look="photo" />, k: <UsenoTiles look="type" />, l: <UsenoTiles look="wave" />, d: <UsenoCarousel />, a: <UsenoVisual />, b: <UsenoVisual look="b" />, c: <UsenoVisual look="c" /> }} />, site: "https://useno.app" },
+  { slug: "yoke", line: "The content and data systems behind a startup's pipeline.", num: "50+ pages", name: "yoke", kind: "gtm engineering", span: "md:col-span-5", tone: "white", visual: <Sw id="yoke" def="y1" v={{ zd: <YokeBalls />, y1: <YokeCard look="center" />, y2: <YokeCard look="poster" />, y3: <YokeCard look="type" />, y4: <YokeCard look="browser" />, y5: <YokeCard look="split" />, y6: <YokeCard look="mark" />, y7: <YokeCard look="row" />, y: <YokeLogo look="canvas" />, z: <YokeLogo look="facts" />, za: <YokeLogo look="icon" />, zb: <YokeLogo look="glass" />, zc: <YokeLogo look="dark" />, w: <YokeGlass look="title" yoke />, x: <YokeGlass look="steps" yoke />, u: <YokeGlass look="title" />, v: <YokeGlass look="steps" />, n: <YokeLi look="connect" />, o: <YokeLi look="link" />, p: <YokeLi look="typing" />, q: <YokeLi look="steps" />, r: <YokeLi look="reply" />, s: <YokeLi look="profile" />, t: <YokeLi look="crowd" />, e: <YokeDots />, f: <YokeSimple look="num" />, g: <YokeSimple look="cpl" />, h: <YokeSimple look="strike" />, i: <YokeSimple look="pages" />, j: <YokeSimple look="search" />, k: <YokeSimple look="chart" />, l: <YokeSimple look="word" />, m: <YokeSimple look="grid" />, a: <YokeVisual />, b: <YokeVisual look="b" />, c: <YokeVisual look="c" />, d: <YokeVisual look="d" /> }} /> },
+  { slug: "useno-pipeline", line: "The numbers behind useno so far.", num: "useno", name: "by the numbers", kind: "proof", span: "md:col-span-6", tone: "white", visual: <Sw id="pipeline" def="u" v={{ u: <StatsCard look="cycle" />, v: <StatsCard look="grid" />, p: <PipelineAlt look="code" />, q: <PipelineAlt look="funnel" />, r: <PipelineAlt look="dots" />, s: <PipelineAlt look="index" />, t: <PipelineAlt look="type" />, i: <PipelineVisual tex="paper" />, j: <PipelineVisual tex="glass" />, k: <PipelineVisual tex="emb" />, l: <PipelineVisual tex="half" />, m: <PipelineVisual tex="weave" />, n: <PipelineVisual tex="grain" />, o: <PipelineVisual tex="pills" />, a: <PipelineVisual />, b: <PipelineGauge />, c: <PipelineSimple look="num" />, d: <PipelineSimple look="flow" />, e: <PipelineSimple look="email" />, h: <PipelineSimple look="glass" /> }} />, href: "/work/useno#outcome" },
   { slug: "lucas-os", line: "The AI agents that run my week.", num: "15+ agents", name: "lucas os", kind: "ai agents", span: "md:col-span-6", tone: "grey", visual: <Sw id="agents" def="e" v={{ e: <AgentsSimple look="terminal" />, i: <AgentsVisual tex="paper" />, j: <AgentsVisual tex="glass" />, k: <AgentsVisual tex="emb" />, l: <AgentsVisual tex="half" />, m: <AgentsVisual tex="weave" />, n: <AgentsVisual tex="grain" />, o: <AgentsVisual tex="pills" />, a: <AgentsVisual />, b: <AgentsCoin />, c: <AgentsSimple look="num" />, d: <AgentsSimple look="chips" />, g: <AgentsSimple look="one" />, h: <AgentsSimple look="glass" /> }} />, href: "/work/lucas-os" },
 ];
 
@@ -1228,14 +1336,76 @@ function EngineList({ dark }: { dark: boolean }) {
   );
 }
 
+// The engine card as picked in the sandbox (3 Dec): one big watercolour panel at the full column width, a big light
+// title and the one-line description at the bottom. The title is a switcher (Lucas: "put them in a switcher").
+const ENGINE_TITLES: Record<string, string> = {
+  t1: "useno finds companies the week they start hiring",
+  t2: "Who just started hiring, every morning",
+  t3: "Recruiting agencies hear who’s hiring first",
+  t4: "useno for agencies: new hiring, found first",
+  t5: "Reading ~300,000 open roles a day for new hiring",
+};
+
+function EngineWater({ mt = "mt-10 md:mt-12" }: { mt?: string }) {
+  return (
+    <section id="engine" data-dl-name="useno engine card" aria-labelledby="engine-title" className={mt}>
+      <Link href="/work/useno" className="group relative isolate flex min-h-[480px] md:min-h-[620px] flex-col justify-between gap-12 overflow-hidden rounded-[24px] md:rounded-[32px] px-[22px] py-7 md:px-16 md:py-14 text-[#111827]">
+        {/* Watercolour: two soft noise layers, blue and lime, on warm paper (the sandbox's "water" recipe). */}
+        <svg aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice">
+          <filter id="engine-wa"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves={4} seed={9} /><feColorMatrix values="0 0 0 0 .70 0 0 0 0 .84 0 0 0 0 .90 0 0 0 2.2 -.8" /><feGaussianBlur stdDeviation="2" /></filter>
+          <filter id="engine-wb"><feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves={4} seed={3} /><feColorMatrix values="0 0 0 0 .86 0 0 0 0 .93 0 0 0 0 .66 0 0 0 2.4 -1.05" /></filter>
+          <rect width="800" height="480" fill="#F6F4EE" />
+          <rect width="800" height="480" filter="url(#engine-wa)" />
+          <rect width="800" height="480" filter="url(#engine-wb)" opacity=".85" />
+        </svg>
+        <span aria-hidden="true" className="absolute z-20 right-4 top-4 md:right-5 md:top-5 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/45 px-3.5 py-1.5 text-[12.5px] font-medium text-[#111827] backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_20px_-12px_rgba(27,45,88,0.45)] group-hover:bg-white/65">case study ↗</span>
+        <Sw id="enginetop" def="t1" v={Object.fromEntries(Object.entries(ENGINE_TITLES).map(([k, t]) => [k,
+          <h2 key={k} id="engine-title" style={{ maxWidth: "9em" }} className="m-0 mt-5 text-[36px] md:text-[clamp(40px,5.8vw,88px)] font-light leading-[0.96] tracking-[-0.05em]">{t}</h2>]))} />
+        <p className="m-0 max-w-[46ch] text-[15px] md:text-[17px] leading-[1.5] text-[#4B5563]">Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+      </Link>
+    </section>
+  );
+}
+
 function EngineHero({ dark = false, mt = "mt-10 md:mt-12", vis }: { dark?: boolean; mt?: string; vis?: React.ReactNode }) {
   const ink = dark ? "text-white" : "text-[#111827]";
   const soft = dark ? "text-white/65" : "text-[#4B5563]";
   const faint = dark ? "text-white/45" : "text-[#9CA3AF]";
   return (
-    <section id="engine" aria-labelledby="engine-title" className={mt}>
+    <section id="engine" data-dl-name="useno engine card" aria-labelledby="engine-title" className={mt}>
       <Link href="/work/useno" className={`group relative block overflow-hidden px-6 py-10 md:px-14 md:py-16 ${ink} ${dark ? "engine-bg-dark" : "engine-bg-light"}`}>
         <Sw id="enginetop" def="i" v={{
+          // Plainer titles (Lucas, 3 Dec: "what the hell is a hiring-signal engine")
+          t1: (
+            <>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">useno finds companies the week they start hiring</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
+          t2: (
+            <>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">Who just started hiring, every morning</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
+          t3: (
+            <>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">Recruiting agencies hear who’s hiring first</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
+          t4: (
+            <>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">useno for agencies: new hiring, found first</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
+          t5: (
+            <>
+              <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">Reading ~300,000 open roles a day for new hiring</h2>
+              <p className={`m-0 mt-3 max-w-[60ch] text-[15px] md:text-[17px] leading-[1.5] ${soft}`}>Tells recruiting agencies which companies just started hiring, from ~300,000 open roles a day.</p>
+            </>
+          ),
           i: (
             <>
               <h2 id="engine-title" className="engine-title m-0 text-[28px] md:text-[40px] leading-[1.05] tracking-[-0.035em]">The useno hiring-signal engine</h2>
@@ -1366,7 +1536,18 @@ const ALL_SPECS: Spec[] = [
     { key: "i", label: "Clay-style table filling in" },
     { key: "e", label: "Before: static agency list" },
   ] },
-  { id: "enginetop", label: "Hero top: headline + line", target: "#engine", round: 3, def: "i", options: [
+  { id: "proofpos", label: "Proof rows: where", target: "main", round: 29, def: "a", options: [
+    { key: "a", label: "Now: under the engine card" },
+    { key: "b", label: "At the end, after the work cards" },
+    { key: "c", label: "Two quiet lines under the headline" },
+  ] },
+  { id: "enginetop", label: "useno engine card: title", target: "#engine", round: 27, def: "t1", options: [
+    { key: "t1", label: "useno finds companies the week they start hiring" },
+    { key: "t2", label: "Who just started hiring, every morning" },
+    { key: "t3", label: "Recruiting agencies hear who’s hiring first" },
+    { key: "t4", label: "useno for agencies: new hiring, found first" },
+    { key: "t5", label: "Reading ~300,000 open roles a day for new hiring" },
+
     { key: "i", label: "★ A name, not a slogan: The useno hiring-signal engine" },
     { key: "h", label: "Headline + short line (previous pick)" },
     { key: "a", label: "Big headline + one line" },
@@ -1408,7 +1589,8 @@ const ALL_SPECS: Spec[] = [
     { key: "l6", label: "Light hero: mint" },
     { key: "l7", label: "Light hero: sky to lilac gradient" },
   ] },
-  { id: "engine", label: "Hero tone", target: "#engine", round: 2, def: "c", options: [
+  { id: "engine", label: "Hero tone", target: "#engine", round: 28, def: "w", options: [
+    { key: "w", label: "Picked: big watercolour panel" },
     { key: "b", label: "Dark navy" },
     { key: "c", label: "Light" },
     { key: "a", label: "Before: no hero" },
@@ -1436,7 +1618,10 @@ const ALL_SPECS: Spec[] = [
     { key: "c", label: "Grainy sky blue" }, { key: "d", label: "Grainy ice, lightest" }, { key: "e", label: "Grainy, each card its own blue" },
     { key: "f", label: "Grain wash: peach, lavender, mint" },
   ] },
-  { id: "useno", label: "useno card", target: ".surf", round: 6, def: "f", options: [
+  { id: "useno", label: "useno card", target: ".surf", round: 26, def: "u4", options: [
+    { key: "u1", label: "Small U tile top left, big line bottom left" }, { key: "u2", label: "U tile centred, line under it" },
+    { key: "u3", label: "Line top left, useno.app in a browser bottom right" }, { key: "u4", label: "Line, then one row of tiles under it" },
+    { key: "u5", label: "Line left, small 2x2 tiles right" },
     { key: "f", label: "Your banner: line + pastel tiles" }, { key: "g", label: "Tile grid, floating" },
     { key: "h", label: "Tiles light up one by one" }, { key: "i", label: "One glossy U app icon" },
     { key: "j", label: "Cal.com: photo + small useno card" }, { key: "k", label: "Big line, four tiles" },
@@ -1445,7 +1630,11 @@ const ALL_SPECS: Spec[] = [
     { key: "a", label: "Before: tilted window" }, { key: "b", label: "Ramp: straight, bleeds off the bottom" },
     { key: "c", label: "Window + real-number chips" },
   ] },
-  { id: "yoke", label: "yoke card", target: ".surf", round: 16, def: "zd", options: [
+  { id: "yoke", label: "yoke card", target: ".surf", round: 26, def: "y1", options: [
+    { key: "y1", label: "Logo centred, line under it" }, { key: "y2", label: "Small Yoke mark top left, big line bottom left" },
+    { key: "y3", label: "Just the line, big, no logo" }, { key: "y4", label: "Browser window: yokegtm.com with logo + line" },
+    { key: "y5", label: "Line left, Yoke app icon right" }, { key: "y6", label: "Big Yoke mark cropped off the right, line bottom left" },
+    { key: "y7", label: "Logo | line, side by side in one row" },
     { key: "zd", label: "★ Bouncing balls in Yoke colours + logo" },
     { key: "zb", label: "★ Yoke logo in frosted glass, Yoke colours" }, { key: "y", label: "Yoke logo on Yoke canvas" },
     { key: "z", label: "Yoke logo + 50+ pages, $75 CPL target" }, { key: "za", label: "Yoke app icon, floating" },
@@ -1477,6 +1666,19 @@ const ALL_SPECS: Spec[] = [
   { id: "chips", label: "Card label chips", target: ".chip", round: 11, def: "a", options: [
     { key: "a", label: "Before: white chip" }, { key: "b", label: "Gradient pills: coral, iris, moss" },
   ] },
+  { id: "cardbg", label: "Work cards: background", target: "#work", round: 25, def: "now", options: [
+    { key: "now", label: "Now: each card its own (grain, blue wash, beige)" },
+    { key: "warm", label: "Flat light grey #F4F4F2" }, { key: "white", label: "Flat white + thin grey line" },
+    { key: "paper", label: "Flat off-white #FAF9F6" }, { key: "cool", label: "Flat cool grey #F2F4F7" },
+    { key: "stone", label: "Flat darker stone #ECEBE7" }, { key: "blue", label: "Flat pale blue #EEF3FB (today's blue, no grain)" },
+    { key: "cream", label: "Flat cream #F7F4EC (yoke card's beige, no grain)" },
+    { key: "fade", label: "White fading to light grey" }, { key: "dots", label: "Off-white with a faint dot grid" },
+    { key: "none", label: "No fill: page shows through, thin line only" },
+  ] },
+  { id: "work", label: "Work cards: layout", target: "#work", round: 24, def: "a", options: [
+    { key: "a", label: "Now: 7/5 then 6/6" }, { key: "b", label: "Cursor: useno full width, three underneath" },
+    { key: "c", label: "Samara: four equal cards, 2x2" }, { key: "d", label: "Cursor + Feature Bento: useno big, number tiles beside" },
+  ] },
   { id: "footer", label: "Footer", target: "footer", round: 23, def: "k", options: [
     { key: "k", label: "★ Wall to wall: pile across the window" },
     { key: "e", label: "Tidy fan of covers on a wall-to-wall name" },
@@ -1494,7 +1696,7 @@ const ALL_SPECS: Spec[] = [
     { key: "e", label: "DM Mono" }, { key: "f", label: "Archivo Black" },
     { key: "g", label: "Cormorant Garamond, light" },
   ] },
-  { id: "pipeline", label: "Stats card", target: ".surf", round: 20, def: "v", options: [
+  { id: "pipeline", label: "by the numbers card", target: ".surf", round: 26, def: "u", options: [
     { key: "v", label: "★ Stats: all four, in a clean grid" }, { key: "u", label: "Stats: one huge number at a time" },
     { key: "p", label: "★ Code: the pipeline as 4 lines" }, { key: "q", label: "Funnel: 20,000 → ~300,000 → 750+" },
     { key: "r", label: "20,000 career pages as dots" }, { key: "s", label: "Mono index table" },
@@ -1511,7 +1713,7 @@ const ALL_SPECS: Spec[] = [
     { key: "e", label: "The 7am email" },
     { key: "h", label: "Frosted glass, blue" },
   ] },
-  { id: "agents", label: "lucas os card", target: ".surf", round: 13, def: "e", options: [
+  { id: "agents", label: "lucas os card", target: ".surf", round: 26, def: "e", options: [
     { key: "e", label: "Terminal: 15+ running" },
     { key: "i", label: "★ Texture: Paper" },
     { key: "j", label: "Texture: Frosted glass" },
@@ -1529,24 +1731,22 @@ const ALL_SPECS: Spec[] = [
 // code. Sections not listed here are left out of the dock.
 const DOCK_KEEP: Record<string, string[]> = {
   enginevis: ["y4", "w", "y1", "y2", "y3", "y5", "y6", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "j", "p", "v", "l", "s", "u", "f"],
-  enginetop: ["i", "h", "a", "e"],
+  proofpos: ["a", "b", "c"],
+  enginetop: ["t1", "t2", "t3", "t4", "t5", "i"],
   enginefont: ["f1", "f2", "f3", "f4", "f5", "f6"],
   enginehl: ["h3", "h1", "h4", "h6"],
   enginebg: ["l5", "l0", "l2", "l3", "l4", "l7", "d1"],
-  engine: ["c", "b"],
-  nav: ["t", "m", "q", "v"],
+  engine: ["w", "c", "b"],
+  nav: ["z", "t", "m", "q", "v"],
   head: ["d", "a", "i"],
   stats: ["e", "c"],
-  cardring: ["c", "d", "a"],
-  surface: ["c", "d", "f"],
-  card: ["d", "c", "b"],
-  chips: ["a", "b"],
-  useno: ["f", "g", "i", "k"],
-  yoke: ["zd", "zb", "y", "za"],
-  pipeline: ["v", "u", "p", "j"],
-  agents: ["e", "d", "g", "c"],
-  statfont: ["h", "i", "c"],
   footer: ["k", "e", "j", "l"],
+  work: ["a", "b", "c", "d"],
+  pipeline: ["v", "u", "q", "t", "b", "e"],
+  agents: ["e", "d", "g", "c"],
+  useno: ["f", "u1", "u2", "u3", "u4", "u5"],
+  yoke: ["zd", "y1", "y2", "y3", "y4", "y5", "y6", "y7"],
+  cardbg: ["now", "warm", "white", "paper", "cool", "stone", "blue", "cream", "fade", "dots", "none"],
 };
 const SPECS: Spec[] = ALL_SPECS.filter((sp) => DOCK_KEEP[sp.id]).map((sp) => ({
   ...sp,
@@ -1568,12 +1768,14 @@ function CardTile({ card, height }: { card: Card; height: string }) {
       {card.site.replace("https://", "")} ↗
     </a>
   );
-  const box = `surf group relative overflow-hidden rounded-[24px] border border-[#EFEFED] ${card.slug === "useno-pipeline" ? "card-static" : "card-link"} ${card.tone === "grey" ? "bg-[linear-gradient(180deg,#F1F1F0,#F8F8F7)]" : "bg-[#FBFAF8]"}`;
+  // Each card is its own entry in the design sandbox (data-dl-part); the sandbox ignores these attributes otherwise.
+  const part = { "data-dl-part": card.slug, "data-dl-name": `${card.name} card` };
+  const box = `surf card-bg-${card.slug} group relative overflow-hidden rounded-[24px] md:rounded-[32px] border border-[#EFEFED] ${card.slug === "useno-pipeline" ? "card-static" : "card-link"} ${card.tone === "grey" ? "bg-[linear-gradient(180deg,#F1F1F0,#F8F8F7)]" : "bg-[#FBFAF8]"}`;
   return (
     <Sw id="card" def="d" v={{
       // Before: a label chip inside, top left.
       a: (
-        <div className={`${box} ${height} ${card.span}`}>
+        <div {...part} className={`${box} ${height} ${card.span}`}>
           {card.visual}
           {link}
           <span data-tone={TONES[card.slug]} className="chip pointer-events-none absolute z-20 left-4 top-4 md:left-5 md:top-5 flex items-center gap-1.5 rounded-full bg-white/85 border border-[#EEEEEC] px-2.5 py-1 text-[12px] text-[#111827] backdrop-blur">
@@ -1586,7 +1788,7 @@ function CardTile({ card, height }: { card: Card; height: string }) {
       // Arc: the card is only the picture; name in serif and one line sit underneath, outside it.
       b: (
         <div className={`group relative ${card.span}`}>
-          <div className={`${box} ${height}`}>
+          <div {...part} className={`${box} ${height}`}>
             {card.visual}
             {site}
           </div>
@@ -1599,7 +1801,7 @@ function CardTile({ card, height }: { card: Card; height: string }) {
       ),
       // Swap: small tag top left, name and line bottom left, a round arrow bottom right.
       c: (
-        <div className={`${box} ${height} ${card.span}`}>
+        <div {...part} className={`${box} ${height} ${card.span}`}>
           {card.visual}
           {link}
           <span className="pointer-events-none absolute z-20 left-4 top-4 md:left-5 md:top-5 rounded-full bg-white/70 backdrop-blur px-2 py-0.5 text-[11px] text-[#4B5563]">{card.kind}</span>
@@ -1615,7 +1817,7 @@ function CardTile({ card, height }: { card: Card; height: string }) {
       ),
       // Palmer: a thin-bordered tile, the object in the middle, name bottom left and one number bottom right.
       d: (
-        <div className={`${box} ${height} ${card.span} !rounded-[6px]`}>
+        <div {...part} className={`${box} ${height} ${card.span} !rounded-[6px]`}>
           {card.visual}
           {link}
           <div className="pointer-events-none absolute z-20 inset-x-0 bottom-0 px-4 py-3.5 md:px-5 flex items-baseline justify-between text-[14px]">
@@ -1844,45 +2046,71 @@ const GTM_FLOW = [
 ];
 const SPANS: Record<number, string[]> = { 1: ["md:col-span-12"], 2: ["md:col-span-6", "md:col-span-6"], 3: ["md:col-span-6", "md:col-span-3", "md:col-span-3"], 4: ["md:col-span-6", "md:col-span-6", "md:col-span-6", "md:col-span-6"] };
 
+type Proof = NonNullable<Track["proof"]>;
+
+// Proof rows (title, what it shows, link). Where they sit is the "proofpos" switcher (Lucas, 3 Dec: "put this somewhere else").
+function ProofRows({ proof, mt }: { proof: Proof; mt: string }) {
+  return (
+    <ul data-dl-name="Proof rows" className={`m-0 p-0 list-none border-y border-[#E5E7EB] divide-y divide-[#E5E7EB] ${mt}`}>
+      {proof.map((x) => {
+        const row = (
+          <>
+            <span className="text-[15px] font-medium text-[#111827]">{x.t}</span>
+            <span className="text-[14.5px] leading-[1.5] text-[#4B5563]">{x.d}</span>
+            {x.href && <span aria-hidden="true" className="text-[14px] text-[#9CA3AF] group-hover:text-[#111827]">↗</span>}
+          </>
+        );
+        const cls = "group grid gap-1 md:grid-cols-[260px_1fr_24px] md:gap-6 py-4 md:py-5";
+        return (
+          <li key={x.t}>
+            {x.href ? <a href={x.href} {...(x.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className={cls}>{row}</a> : <div className={cls}>{row}</div>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+// The same proof as two quiet lines under the headline.
+function ProofLinks({ proof }: { proof: Proof }) {
+  return (
+    <ul data-dl-name="Proof rows" className="m-0 mt-5 p-0 list-none space-y-1.5 text-[14px] leading-[1.5] text-[#6B7280]">
+      {proof.map((x) => (
+        <li key={x.t}>
+          <a href={x.href} {...(x.href?.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="hover:text-[#111827]">
+            <span className="text-[#111827]">{x.t}</span>: {x.d}{x.href && " \u2197"}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function TrackBody({ track }: { track: Track }) {
   const runs: (string | string[])[] = [];
   for (const k of track.order) {
     const last = runs.at(-1);
-    if (k === "engine" || k === "flow" || k === "proof") runs.push(k);
+    if (k === "engine" || k === "flow" || k === "water" || k === "proof") runs.push(k);
     else if (Array.isArray(last)) last.push(k);
     else runs.push([k]);
   }
   let workId = false;
   return (
     <>
-      {track.note && <p className="m-0 mt-14 md:mt-20 max-w-[900px] text-[15px] md:text-[16px] leading-[1.5] text-[#374151]">{track.note}</p>}
-      <h1 className={`${track.note ? "mt-4" : "mt-14 md:mt-20"} max-w-[900px] text-[30px] md:text-[44px] leading-[1.12] font-medium tracking-[-0.025em]`}>
+      {track.note && <p data-dl-name="Availability note" className="m-0 mt-14 md:mt-20 max-w-[900px] text-[13px] leading-[1.5] text-[#9CA3AF]">{track.note}</p>}
+      <h1 data-dl-name="Hero" className={`${track.note ? "mt-4" : "mt-14 md:mt-20"} max-w-[1100px] text-[30px] md:text-[44px] leading-[1.12] font-medium tracking-[-0.025em]`}>
         {track.pre}<span className="grain-hl rounded-[0.22em] px-[0.14em] -mx-[0.14em] text-[#1E3A8A] [box-decoration-break:clone]">{track.hl}</span>{track.post}{" "}
         <span className="text-[#9CA3AF]">gtm at yoke, founder of useno.</span>
       </h1>
+      {track.proof && <Sw id="proofpos" def="a" v={{ a: null, b: null, c: <ProofLinks proof={track.proof} /> }} />}
       {runs.map((r, i) =>
-        r === "engine" || r === "flow" ? (
-          <EngineHero key="engine" mt={i ? "mt-3 md:mt-4" : undefined} vis={r === "flow" ? <EngineFlow dark={false} steps={GTM_FLOW} note="real numbers from the useno engine · agencies not named" /> : undefined} />
+        // Every track page uses the picked watercolour engine card (Lucas, 3 Dec: "fixed in every single one").
+        r === "water" || r === "engine" || r === "flow" ? (
+          <EngineWater key="engine" mt={i ? "mt-3 md:mt-4" : undefined} />
         ) : r === "proof" ? (
-          <ul key="proof" className={`m-0 p-0 list-none border-y border-[#E5E7EB] divide-y divide-[#E5E7EB] ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
-            {track.proof?.map((x) => {
-              const row = (
-                <>
-                  <span className="text-[15px] font-medium text-[#111827]">{x.t}</span>
-                  <span className="text-[14.5px] leading-[1.5] text-[#4B5563]">{x.d}</span>
-                  {x.href && <span aria-hidden="true" className="text-[14px] text-[#9CA3AF] group-hover:text-[#111827]">↗</span>}
-                </>
-              );
-              const cls = "group grid gap-1 md:grid-cols-[260px_1fr_24px] md:gap-6 py-4 md:py-5";
-              return (
-                <li key={x.t}>
-                  {x.href ? <a href={x.href} {...(x.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className={cls}>{row}</a> : <div className={cls}>{row}</div>}
-                </li>
-              );
-            })}
-          </ul>
+          <Sw key="proof" id="proofpos" def="a" v={{ a: <ProofRows proof={track.proof ?? []} mt={i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"} />, b: null, c: null }} />
         ) : (
-          <section key={i} id={workId ? undefined : ((workId = true), "work")} aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
+          <section key={i} id={workId ? undefined : ((workId = true), "work")} data-dl-name="Work cards" aria-label="Work" className={`scroll-mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 ${i ? "mt-3 md:mt-4" : "mt-10 md:mt-12"}`}>
             {(r as string[]).map((slug, j) => {
               const card = [...CARDS, ...DESIGN].find((c) => c.slug === slug)!;
               return <CardTile key={slug} card={{ ...card, span: SPANS[r.length]?.[j] ?? "md:col-span-6" }} height="h-[340px] sm:h-[400px] md:h-[440px]" />;
@@ -1890,6 +2118,7 @@ function TrackBody({ track }: { track: Track }) {
           </section>
         ),
       )}
+      {track.proof && <Sw id="proofpos" def="a" v={{ a: null, b: <ProofRows proof={track.proof} mt="mt-10 md:mt-12" />, c: null }} />}
     </>
   );
 }
@@ -1898,8 +2127,8 @@ export default function Home({ page = "home", track }: { page?: "home" | "archiv
   return (
     <div className="page-bg min-h-screen flex flex-col overflow-x-clip bg-white text-[#111827]">
       {/* w-full keeps the nav full width inside the flex column (its variants render with display: contents) */}
-      <div className="w-full"><NavVariants /></div>
-      <Dock specs={page === "archive" ? [...SPECS, ARCHIVE_SPEC] : SPECS} />
+      <div data-dl-name="Navigation" className="w-full"><NavVariants /></div>
+      <Dock specs={page === "archive" ? [...SPECS, ARCHIVE_SPEC] : SPECS} all={[...ALL_SPECS, ARCHIVE_SPEC]} />
 
       <main className="relative isolate flex-1 flex flex-col w-full max-w-[1240px] mx-auto px-5 md:px-8">
         {page === "home" && track && <TrackBody track={track} />}
@@ -2028,12 +2257,44 @@ export default function Home({ page = "home", track }: { page?: "home" | "archiv
           ),
         }} />
 
-        <Sw id="engine" def="c" v={{ a: null, b: <EngineHero dark />, c: <EngineHero /> }} />
+        <Sw id="engine" def="w" v={{ a: null, b: <EngineHero dark />, c: <EngineHero />, w: <EngineWater /> }} />
 
-        <section id="work" aria-label="GTM work" className="scroll-mt-6 mt-3 md:mt-4 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
-          {CARDS.map((card) => (
-            <CardTile key={card.slug} card={card} height="h-[340px] sm:h-[400px] md:h-[440px]" />
-          ))}
+        <section id="work" data-dl-name="Work cards" aria-label="GTM work" className="scroll-mt-6 mt-3 md:mt-4">
+          <Sw id="work" def="a" v={{
+            // Now: 7/5 then 6/6.
+            a: (
+              <div className={WORK_GRID}>
+                {CARDS.map((card) => <CardTile key={card.slug} card={card} height="h-[340px] sm:h-[400px] md:h-[440px]" />)}
+              </div>
+            ),
+            // Cursor: useno full width, the other three in a row underneath.
+            b: (
+              <div className={WORK_GRID}>
+                {CARDS.map((card, i) => <CardTile key={card.slug} card={{ ...card, span: i === 0 ? "md:col-span-12" : "md:col-span-4" }} height={i === 0 ? "h-[380px] md:h-[520px]" : "h-[340px] md:h-[380px]"} />)}
+              </div>
+            ),
+            // Samara: four equal cards, two by two, tall.
+            c: (
+              <div className={WORK_GRID}>
+                {CARDS.map((card) => <CardTile key={card.slug} card={{ ...card, span: "md:col-span-6" }} height="h-[380px] md:h-[560px]" />)}
+              </div>
+            ),
+            // Cursor + Feature Bento: useno big, its proof numbers as tiles beside it, the rest underneath.
+            d: (
+              <div className={WORK_GRID}>
+                <CardTile card={{ ...CARDS[0], span: "md:col-span-8" }} height="h-[380px] md:h-[520px]" />
+                <div className="md:col-span-4 grid grid-rows-3 gap-3 md:gap-4">
+                  {CARDS.filter((c) => c.num && /\d/.test(c.num)).map((c) => (
+                    <Link key={c.slug} href={`/work/${c.slug}`} className="surf card-link rounded-[24px] border border-[#EFEFED] bg-[#FBFAF8] px-6 py-5 flex flex-col justify-between">
+                      <span className="stat-num text-[40px] md:text-[44px] leading-none tracking-[-0.02em] text-[#111827]">{c.num!.split(" ")[0]}</span>
+                      <span className="text-[13px] text-[#6B7280]">{c.num!.split(" ").slice(1).join(" ")} · {c.name}</span>
+                    </Link>
+                  ))}
+                </div>
+                {CARDS.slice(1).map((card) => <CardTile key={card.slug} card={{ ...card, span: "md:col-span-4" }} height="h-[340px] md:h-[380px]" />)}
+              </div>
+            ),
+          }} />
         </section>
 
           </>
