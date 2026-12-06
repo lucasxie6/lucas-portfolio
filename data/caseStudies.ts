@@ -44,13 +44,13 @@ export interface CaseStudy {
   /** Hide the row of GTM motion pills under the hero stats. */
   hideMotions?: boolean;
   /** A big clickable screen-by-screen tour, shown right under the hero. */
-  walkthrough?: { lead?: string; note?: string; locked?: boolean; slides: { src: string; title: string; caption: string; where: string }[] };
+  walkthrough?: { lead?: string; note?: string; locked?: boolean; slides: { src: string; title: string; caption: string; where: string; tab?: string }[] };
   /** An optional headline shown above the overview paragraph; **double asterisks** pick words out in the tint. */
   overviewLead?: string;
   /** Optional "GTM motion" section shown first: each channel, what I did, and what it produced (real numbers only). */
   gtm?: { lead: string; plays: { phase?: string; channel: string; did: string; result: string; unit: string; href?: string; output?: string[] }[] };
   /** Optional "The system" section: the engine behind the GTM, as a few numbered steps and the tools used. */
-  system?: { lead: string; steps: { n: string; label: string; layer?: string; tools?: string[] }[]; tools: string[] };
+  system?: { lead: string; steps: { n: string; label: string; layer?: string; tools?: string[]; points?: [string, string][] }[]; tools: string[] };
   /** Optional big numbers under the hero headline. */
   heroStats?: { value: string; label: string }[];
   /** Skip the Outcome section (when the hero numbers and GTM section already carry the results). */
@@ -242,11 +242,11 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     system: {
-      lead: "Clean data, then research, **then action.**",
+      lead: "Clean data, then sourced research, **then pages at scale.**",
       steps: [
-        { layer: "Clean data", n: "13%", label: "non-paid share of leads, found by splitting Meta Ads, HubSpot and GA4 data into paid and non-paid", tools: ["Meta Ads", "HubSpot", "GA4"] },
-        { layer: "Research and scoring", n: "10", label: "buyer questions tracked in AI search, plus a sourced fact ledger per competitor, checked by an agent", tools: ["ChatGPT", "Perplexity"] },
-        { layer: "Action", n: "84", label: "comparison and alternatives pages drafted, the first 5 live with the redesign, plus founder LinkedIn and an affiliate program", tools: ["SEO pages", "LinkedIn", "UTMs"] },
+        { layer: "Clean data", n: "13%", label: "of leads were non-paid. I split Meta Ads, HubSpot and GA4 into paid and non-paid, so organic growth shows up as its own number.", tools: ["Meta Ads", "HubSpot", "GA4"], points: [["35%", "non-paid target, up from 13%"], ["100%", "of LinkedIn, affiliate and Reddit links carry UTMs"], ["1", "shared rule for what counts as a non-paid MQL"]] },
+        { layer: "Sourced research", n: "36", label: "competitor records. Every claim is stored with its source link, the exact quote and the date, so pages are built from facts, not opinions.", tools: ["Claude", "ChatGPT", "Perplexity"], points: [["31", "battlecards built from those records"], ["56", "stale facts caught by the Fact Gate agent before review"], ["10", "buyer questions re-run in ChatGPT and Perplexity to see if Yoke gets named"]] },
+        { layer: "Pages at scale", n: "84", label: "pages generated in Blog Creator, the internal tool I built: one template plus the competitor records, so one fact fix updates every page.", tools: ["SEO pages", "UTMs"], points: [["55", "alternatives pages"], ["23", "X vs Yoke pages and the hub"], ["5", "launch pages built into the new site"], ["1", "blog article"]] },
       ],
       tools: [],
     },
@@ -610,17 +610,15 @@ caseStudies.push({
   // are unreleased. Names, internal labels and unreleased pricing are also blurred in the screens themselves.
   walkthrough: {
     locked: true,
-    lead: "The pages and the pipeline, **screen by screen.**",
-    note: "Locked preview: the pages go live with Yoke's site redesign. Teammates' names, internal labels and Yoke's unreleased pricing and features are blurred.",
+    lead: "The real pages, **scroll them yourself.**",
+    note: "Locked preview: the pages go live with Yoke's site redesign. Yoke's product, its column in each table and its unreleased pricing are blurred.",
     slides: [
-      { src: "/yoke-seo/vs-apollo.jpg", where: "yokegtm.com/compare/yoke-vs-apollo · preview", title: "Answer first", caption: "The short answer, who each tool fits and a contents list sit above the fold, so a reader, or an AI answer, gets the verdict in ten seconds. Every page shows who checked it, when, and how many sources back it." },
-      { src: "/yoke-seo/vs-apollo-table.jpg", where: "yokegtm.com/compare/yoke-vs-apollo · preview", title: "One honest table", caption: "Yoke's column is highlighted, and every competitor fact carries a numbered footnote back to its source." },
-      { src: "/yoke-seo/vs-apollo-sources.jpg", where: "yokegtm.com/compare/yoke-vs-apollo · preview", title: "Credit the competitor", caption: "Every page says when to choose the other tool, with a source on each line. A page that only knocks competitors loses the reader, and AI answers skip it." },
-      { src: "/yoke-seo/vs-clay.jpg", where: "yokegtm.com/compare/yoke-vs-clay · preview", title: "Same template: Clay", caption: "Clay, HeyReach, Expandi and the rest are built from the same competitor records and template, so one fact fix updates every page." },
-      { src: "/yoke-seo/vs-heyreach.jpg", where: "yokegtm.com/compare/yoke-vs-heyreach · preview", title: "Its own story: HeyReach", caption: "Each page keeps the layout but tells its own matchup. HeyReach is about many sender accounts and one inbox." },
-      { src: "/yoke-seo/vs-expandi.jpg", where: "yokegtm.com/compare/yoke-vs-expandi · preview", title: "Its own story: Expandi", caption: "Expandi is about running many LinkedIn campaigns in one place, so that's what the page answers." },
-      { src: "/yoke-seo/creator-pages.jpg", where: "Blog Creator · internal tool I built", title: "The pipeline: every page", caption: "Blog Creator, the internal tool behind the pages: 84 drafted pages grouped by family (55 alternatives pages, 23 X vs Yoke pages), each with a Fact Gate status and an approval step." },
-      { src: "/yoke-seo/creator-factgate.jpg", where: "Blog Creator · Fact Gate agent", title: "The pipeline: Fact Gate", caption: "An agent re-checks every competitor fact at the competitor's own page and proposes fixes with the quote and the date: 56 so far. Nothing reaches review on a stale claim." },
+      { src: "/yoke-seo/site-apollo.jpg", tab: "vs Apollo", where: "yokegtm.com/compare/yoke-vs-apollo · preview", title: "Apollo vs Yoke", caption: "Answer first: the verdict, who each tool fits and a contents list sit above the fold. Then one honest table, Apollo's real prices with sources, and when to choose Apollo instead." },
+      { src: "/yoke-seo/site-clay.jpg", tab: "vs Clay", where: "yokegtm.com/compare/yoke-vs-clay · preview", title: "Clay vs Yoke", caption: "Same template, its own matchup: Clay's credit math and a sourced cost breakdown ($204 a month before extra credits), with 6 sources checked." },
+      { src: "/yoke-seo/site-heyreach.jpg", tab: "vs HeyReach", where: "yokegtm.com/compare/yoke-vs-heyreach · preview", title: "HeyReach vs Yoke", caption: "HeyReach is about many sender accounts and one inbox, so that's what this page answers." },
+      { src: "/yoke-seo/site-expandi.jpg", tab: "vs Expandi", where: "yokegtm.com/compare/yoke-vs-expandi · preview", title: "Expandi vs Yoke", caption: "Expandi is about running many LinkedIn campaigns in one place, so that's what this page answers." },
+      { src: "/yoke-seo/creator-pages.jpg", tab: "Blog Creator", where: "Blog Creator · internal tool I built", title: "The pipeline: every page", caption: "Blog Creator, the internal tool behind the pages: 84 drafted pages grouped by family (55 alternatives pages, 23 X vs Yoke pages), each with a Fact Gate status and an approval step." },
+      { src: "/yoke-seo/creator-factgate.jpg", tab: "Fact Gate", where: "Blog Creator · Fact Gate agent", title: "The pipeline: Fact Gate", caption: "An agent re-checks every competitor fact at the competitor's own page and proposes fixes with the quote and the date: 56 so far. Nothing reaches review on a stale claim." },
     ],
   },
   decisions: undefined,
@@ -640,11 +638,11 @@ caseStudies.push({
     ],
   },
   system: {
-    lead: "Clean data, then research, **then action.**",
+    lead: "Clean data, then sourced research, **then pages at scale.**",
     steps: [
-      { layer: "Clean data", n: "13%", label: "non-paid share of leads, found by splitting Meta Ads, HubSpot and GA4 data into paid and non-paid", tools: ["Meta Ads", "HubSpot", "GA4"] },
-      { layer: "Research and checking", n: "36", label: "competitor records and 31 battlecards, every fact re-checked by the Fact Gate agent, plus 10 buyer questions tracked in AI search", tools: ["ChatGPT", "Perplexity", "Claude"] },
-      { layer: "Action", n: "84", label: "comparison and alternatives pages drafted, the first 5 built into the new site, plus founder LinkedIn, affiliates and Reddit", tools: ["SEO pages", "LinkedIn", "Reddit", "UTMs"] },
+      { layer: "Clean data", n: "13%", label: "of leads were non-paid. I split Meta Ads, HubSpot and GA4 into paid and non-paid, so organic growth shows up as its own number.", tools: ["Meta Ads", "HubSpot", "GA4"], points: [["35%", "non-paid target, up from 13%"], ["100%", "of LinkedIn, affiliate and Reddit links carry UTMs"], ["1", "shared rule for what counts as a non-paid MQL"]] },
+      { layer: "Sourced research", n: "36", label: "competitor records. Every claim is stored with its source link, the exact quote and the date, so pages are built from facts, not opinions.", tools: ["Claude", "ChatGPT", "Perplexity"], points: [["31", "battlecards built from those records"], ["56", "stale facts caught by the Fact Gate agent before review"], ["10", "buyer questions re-run in ChatGPT and Perplexity to see if Yoke gets named"]] },
+      { layer: "Pages at scale", n: "84", label: "pages generated in Blog Creator, the internal tool I built: one template plus the competitor records, so one fact fix updates every page.", tools: ["SEO pages", "UTMs"], points: [["55", "alternatives pages"], ["23", "X vs Yoke pages and the hub"], ["5", "launch pages built into the new site"], ["1", "blog article"]] },
     ],
     tools: [],
   },

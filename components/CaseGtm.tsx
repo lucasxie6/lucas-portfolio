@@ -511,7 +511,7 @@ function Carousel({ plays, tint }: { plays: Play[]; tint: string }) {
   );
 }
 
-type Step = { n: string; label: string; layer?: string; tools?: string[] };
+type Step = { n: string; label: string; layer?: string; tools?: string[]; points?: [string, string][] };
 
 export function SystemLayers({ steps, tint, before }: { steps: Step[]; tint: string; before: ReactNode }) {
   const last = steps.length - 1;
@@ -534,6 +534,16 @@ export function SystemLayers({ steps, tint, before }: { steps: Step[]; tint: str
                 <div className="flex-1 flex flex-col p-5 md:p-6">
                   <p className="m-0 text-[36px] md:text-[40px] leading-none font-semibold tracking-[-0.05em] text-[#111827] tabular-nums whitespace-nowrap">{st.n}</p>
                   <p className="m-0 mt-2 text-[14px] leading-[1.55] text-[#6B7280]">{st.label}</p>
+                  {st.points && (
+                    <ul className="m-0 mt-5 p-0 list-none border-t border-[#F1F2F4]">
+                      {st.points.map(([n, t]) => (
+                        <li key={t} className="flex gap-3 border-b border-[#F1F2F4] py-2.5 text-[13px] leading-[1.45]">
+                          <span className="w-11 shrink-0 font-semibold tabular-nums text-[#111827]">{n}</span>
+                          <span className="text-[#6B7280]">{t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <p className="m-0 mt-auto pt-5 font-[family-name:var(--font-dm-mono)] text-[11px] leading-[1.7] text-[#9CA3AF]">{st.tools?.join(" · ")}</p>
                 </div>
               </div>
