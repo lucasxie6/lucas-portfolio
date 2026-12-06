@@ -17,6 +17,8 @@ import { SparkContext, SparkSolution } from "@/components/SparkSections";
 import { SparkGallery } from "@/components/SparkScreens";
 import AlvarezSolution from "@/components/AlvarezSolution";
 import type { CaseStudy as Study } from "@/data/caseStudies";
+import Walkthrough from "@/components/Walkthrough";
+import LockedWalkthrough from "@/components/LockedWalkthrough";
 
 const WIDE_QUERY = "(min-width: 1024px)";
 const subscribeWide = (onChange: () => void) => {
@@ -47,6 +49,7 @@ const LABELS: Record<string, string> = {
   role: "Role",
   outcome: "Outcome",
   gallery: "Gallery",
+  walkthrough: "Walkthrough",
 };
 // Shorter names for the floating bar on smaller screens, so more of it fits.
 const SHORT: Record<string, string> = { exploration: "Exploration", decisions: "Decisions" };
@@ -1273,6 +1276,7 @@ export default function CaseStudy({ study }: { study: Study }) {
   const showGallery = study.gallery.length > 0 || !!study.galleryArt || (!study.heroScreens && !study.heroImage && !study.heroEmbed && !study.heroArt && !study.gtm);
   const sections = [
     "intro",
+    ...(study.walkthrough ? ["walkthrough"] : []),
     ...(study.engineStory ? ["engine"] : []),
     "overview",
     ...(study.gtm ? ["gtm"] : []),
@@ -1513,7 +1517,7 @@ export default function CaseStudy({ study }: { study: Study }) {
               />
             )}
 
-            {study.gtm && !study.engineStory && <GtmMotions plays={study.gtm.plays} tint={tint} />}
+            {study.gtm && !study.engineStory && !study.hideMotions && <GtmMotions plays={study.gtm.plays} tint={tint} />}
 
             {/* Role, timeline and platform, each with its label */}
             <dl className="m-0 mt-6 flex flex-wrap gap-x-9 md:gap-x-12 gap-y-4">
@@ -1537,6 +1541,15 @@ export default function CaseStudy({ study }: { study: Study }) {
           </section>
 
           <article className="mt-16 md:mt-[84px]">
+            {study.walkthrough && (
+              <section id="walkthrough" aria-labelledby="walkthrough-title" className="scroll-mt-24 mb-20 md:mb-24">
+                <Label id="walkthrough" text={labelOf("walkthrough")} tint={tint} n={sections.indexOf("walkthrough")} />
+                {study.walkthrough.lead && <Lead tint={tint}>{study.walkthrough.lead}</Lead>}
+                {study.walkthrough.locked
+            ? <LockedWalkthrough slides={study.walkthrough.slides} tint={tint} note={study.walkthrough.note} />
+            : <Walkthrough slides={study.walkthrough.slides} tint={tint} note={study.walkthrough.note} />}
+              </section>
+            )}
             {study.engineStory && (
               <section id="engine" aria-labelledby="engine-title" className="scroll-mt-24 mb-20 md:mb-24">
                 <Label id="engine" text={labelOf("engine")} tint={tint} n={sections.indexOf("engine")} />

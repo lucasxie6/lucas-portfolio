@@ -275,7 +275,7 @@ function YokeVisual({ look = "a" }: { look?: "a" | "b" | "c" | "d" }) {
   const steps = [
     { t: "Research", s: "competitors, sourced" },
     { t: "Fact check", s: "agent checks every claim" },
-    { t: "50+ pages live", s: "search and AI answers", out: true },
+    { t: "84 pages drafted", s: "search and AI answers", out: true },
   ];
   return (
     <div className="relative h-full w-full flex items-center justify-center">
@@ -389,7 +389,7 @@ const PROOF = [
   { n: "~100", l: "weekly active users on useno" },
   { n: "~300,000", l: "open roles tracked by the useno engine" },
   { n: "750+", l: "students on daily alerts" },
-  { n: "50+", l: "pages shipped at yoke" },
+  { n: "84", l: "pages drafted at yoke" },
   { n: "$75", l: "cost-per-lead target at yoke, from ~$150" },
 ];
 
@@ -644,7 +644,7 @@ export function YokeLogo({ look }: { look: "canvas" | "facts" | "icon" | "glass"
     return (
       <div className="relative h-full w-full flex flex-col items-center justify-center bg-[#111317]">
         {lockup("/yoke-logo/yoke-lockup-reversed.svg")}
-        <p className="m-0 mt-5 text-[14px] text-[#CDF05B]">50+ pages shipped</p>
+        <p className="m-0 mt-5 text-[14px] text-[#CDF05B]">84 pages drafted</p>
       </div>
     );
   if (look === "icon")
@@ -671,7 +671,7 @@ export function YokeLogo({ look }: { look: "canvas" | "facts" | "icon" | "glass"
       <div className="relative h-full w-full flex flex-col items-center justify-center gap-6 bg-[#F7F4EC]">
         {lockup()}
         <div className="flex gap-6 md:gap-10 text-center">
-          {[["50+", "pages shipped"], ["$150 → $75", "cost per lead, the goal"]].map(([n, l]) => (
+          {[["84", "pages drafted"], ["$150 → $75", "cost per lead, the goal"]].map(([n, l]) => (
             <div key={l}><p className="m-0 text-[26px] md:text-[32px] font-semibold tracking-[-0.04em] text-[#111317] leading-none">{n}</p><p className="m-0 mt-1.5 text-[12px] text-[#686A63]">{l}</p></div>
           ))}
         </div>
@@ -680,7 +680,7 @@ export function YokeLogo({ look }: { look: "canvas" | "facts" | "icon" | "glass"
   return (
     <div className="relative h-full w-full flex flex-col items-center justify-center bg-[#F7F4EC]">
       {lockup()}
-      <p className="m-0 mt-5 text-[14px] text-[#686A63]">gtm engineering · 50+ pages shipped</p>
+      <p className="m-0 mt-5 text-[14px] text-[#686A63]">gtm engineering · 84 pages drafted</p>
     </div>
   );
 }
@@ -807,8 +807,8 @@ function YokeSimple({ look }: { look: "num" | "cpl" | "pages" | "search" | "char
   if (look === "num")
     return (
       <div className={wrap}>
-        <p className="m-0 text-[88px] md:text-[120px] leading-none font-semibold tracking-[-0.06em]" style={{ color: NAVY }}>50+</p>
-        <p className="m-0 mt-2 text-[14px] text-[#6B7280]">pages shipped</p>
+        <p className="m-0 text-[88px] md:text-[120px] leading-none font-semibold tracking-[-0.06em]" style={{ color: NAVY }}>84</p>
+        <p className="m-0 mt-2 text-[14px] text-[#6B7280]">pages drafted</p>
       </div>
     );
   if (look === "cpl")
@@ -839,7 +839,7 @@ function YokeSimple({ look }: { look: "num" | "cpl" | "pages" | "search" | "char
               {[90, 75, 85, 60, 80].map((w, j) => <span key={j} className="block h-1.5 rounded-full bg-[#EEF2F8]" style={{ width: `${w}%` }} />)}
             </div>
           ))}
-          <span className="absolute -right-4 -top-3 rounded-full px-2.5 py-1 text-[12px] font-semibold text-white" style={{ background: BLUE }}>50+</span>
+          <span className="absolute -right-4 -top-3 rounded-full px-2.5 py-1 text-[12px] font-semibold text-white" style={{ background: BLUE }}>84</span>
         </div>
       </div>
     );
@@ -850,7 +850,7 @@ function YokeSimple({ look }: { look: "num" | "cpl" | "pages" | "search" | "char
           <svg viewBox="0 0 20 20" className="size-4 text-[#9CA3AF]" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m14 14 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
           yoke vs<span className="ml-0.5 inline-block w-[2px] h-[18px] animate-pulse" style={{ background: BLUE }} />
         </div>
-        <p className="m-0 mt-3 text-[13px] text-[#6B7280]">50+ pages that answer it</p>
+        <p className="m-0 mt-3 text-[13px] text-[#6B7280]">84 pages drafted to answer it</p>
       </div>
     );
   if (look === "chart")
@@ -876,12 +876,12 @@ function YokeSimple({ look }: { look: "num" | "cpl" | "pages" | "search" | "char
     );
   return (
     <div className={wrap}>
-      <div className="grid grid-cols-10 gap-1.5">
-        {Array.from({ length: 50 }, (_, i) => (
+      <div className="grid grid-cols-12 gap-1.5">
+        {Array.from({ length: 84 }, (_, i) => (
           <span key={i} className="block size-3.5 md:size-4 rounded-[4px] animate-[fillin_0.4s_ease-out_both]" style={{ background: BLUE, animationDelay: `${i * 0.04}s` }} />
         ))}
       </div>
-      <p className="m-0 mt-4 text-[13px] text-[#6B7280]">50 pages, one square each</p>
+      <p className="m-0 mt-4 text-[13px] text-[#6B7280]">84 pages drafted, one square each</p>
     </div>
   );
 }
@@ -1097,7 +1097,7 @@ const WORK_GRID = "grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4";
 // Spans are out of 12 columns; each row adds to 12. Phones stack them.
 const CARDS: Card[] = [
   { slug: "useno", line: "Internships the day they open, for students.", num: "1,100+ users", name: "useno", kind: "startup · 1,100+ users", span: "md:col-span-7", tone: "grey", visual: <Sw id="useno" def="u4" v={{ f: <UsenoTiles look="banner" />, u1: <UsenoCard look="poster" />, u2: <UsenoCard look="center" />, u3: <UsenoCard look="window" />, u4: <UsenoCard look="row" />, u5: <UsenoCard look="quad" />, g: <UsenoTiles look="grid" />, h: <UsenoTiles look="pulse" />, i: <UsenoTiles look="icon" />, j: <UsenoTiles look="photo" />, k: <UsenoTiles look="type" />, l: <UsenoTiles look="wave" />, d: <UsenoCarousel />, a: <UsenoVisual />, b: <UsenoVisual look="b" />, c: <UsenoVisual look="c" /> }} />, site: "https://useno.app" },
-  { slug: "yoke", line: "The content and data systems behind a startup's pipeline.", num: "50+ pages", name: "yoke", kind: "gtm engineering", span: "md:col-span-5", tone: "white", visual: <Sw id="yoke" def="y1" v={{ zd: <YokeBalls />, y1: <YokeCard look="center" />, y2: <YokeCard look="poster" />, y3: <YokeCard look="type" />, y4: <YokeCard look="browser" />, y5: <YokeCard look="split" />, y6: <YokeCard look="mark" />, y7: <YokeCard look="row" />, y: <YokeLogo look="canvas" />, z: <YokeLogo look="facts" />, za: <YokeLogo look="icon" />, zb: <YokeLogo look="glass" />, zc: <YokeLogo look="dark" />, w: <YokeGlass look="title" yoke />, x: <YokeGlass look="steps" yoke />, u: <YokeGlass look="title" />, v: <YokeGlass look="steps" />, n: <YokeLi look="connect" />, o: <YokeLi look="link" />, p: <YokeLi look="typing" />, q: <YokeLi look="steps" />, r: <YokeLi look="reply" />, s: <YokeLi look="profile" />, t: <YokeLi look="crowd" />, e: <YokeDots />, f: <YokeSimple look="num" />, g: <YokeSimple look="cpl" />, h: <YokeSimple look="strike" />, i: <YokeSimple look="pages" />, j: <YokeSimple look="search" />, k: <YokeSimple look="chart" />, l: <YokeSimple look="word" />, m: <YokeSimple look="grid" />, a: <YokeVisual />, b: <YokeVisual look="b" />, c: <YokeVisual look="c" />, d: <YokeVisual look="d" /> }} /> },
+  { slug: "yoke", line: "The content and data systems behind a startup's pipeline.", num: "84 pages", name: "yoke", kind: "gtm engineering", span: "md:col-span-5", tone: "white", visual: <Sw id="yoke" def="y1" v={{ zd: <YokeBalls />, y1: <YokeCard look="center" />, y2: <YokeCard look="poster" />, y3: <YokeCard look="type" />, y4: <YokeCard look="browser" />, y5: <YokeCard look="split" />, y6: <YokeCard look="mark" />, y7: <YokeCard look="row" />, y: <YokeLogo look="canvas" />, z: <YokeLogo look="facts" />, za: <YokeLogo look="icon" />, zb: <YokeLogo look="glass" />, zc: <YokeLogo look="dark" />, w: <YokeGlass look="title" yoke />, x: <YokeGlass look="steps" yoke />, u: <YokeGlass look="title" />, v: <YokeGlass look="steps" />, n: <YokeLi look="connect" />, o: <YokeLi look="link" />, p: <YokeLi look="typing" />, q: <YokeLi look="steps" />, r: <YokeLi look="reply" />, s: <YokeLi look="profile" />, t: <YokeLi look="crowd" />, e: <YokeDots />, f: <YokeSimple look="num" />, g: <YokeSimple look="cpl" />, h: <YokeSimple look="strike" />, i: <YokeSimple look="pages" />, j: <YokeSimple look="search" />, k: <YokeSimple look="chart" />, l: <YokeSimple look="word" />, m: <YokeSimple look="grid" />, a: <YokeVisual />, b: <YokeVisual look="b" />, c: <YokeVisual look="c" />, d: <YokeVisual look="d" /> }} /> },
   { slug: "useno-pipeline", line: "The numbers behind useno so far.", num: "useno", name: "by the numbers", kind: "proof", span: "md:col-span-6", tone: "white", visual: <Sw id="pipeline" def="u" v={{ u: <StatsCard look="cycle" />, v: <StatsCard look="grid" />, p: <PipelineAlt look="code" />, q: <PipelineAlt look="funnel" />, r: <PipelineAlt look="dots" />, s: <PipelineAlt look="index" />, t: <PipelineAlt look="type" />, i: <PipelineVisual tex="paper" />, j: <PipelineVisual tex="glass" />, k: <PipelineVisual tex="emb" />, l: <PipelineVisual tex="half" />, m: <PipelineVisual tex="weave" />, n: <PipelineVisual tex="grain" />, o: <PipelineVisual tex="pills" />, a: <PipelineVisual />, b: <PipelineGauge />, c: <PipelineSimple look="num" />, d: <PipelineSimple look="flow" />, e: <PipelineSimple look="email" />, h: <PipelineSimple look="glass" /> }} />, href: "/work/useno#gtm" },
   { slug: "lucas-os", line: "The AI agents that run my week.", num: "15+ agents", name: "lucas os", kind: "ai agents", span: "md:col-span-6", tone: "grey", visual: <Sw id="agents" def="e" v={{ e: <AgentsSimple look="terminal" />, i: <AgentsVisual tex="paper" />, j: <AgentsVisual tex="glass" />, k: <AgentsVisual tex="emb" />, l: <AgentsVisual tex="half" />, m: <AgentsVisual tex="weave" />, n: <AgentsVisual tex="grain" />, o: <AgentsVisual tex="pills" />, a: <AgentsVisual />, b: <AgentsCoin />, c: <AgentsSimple look="num" />, d: <AgentsSimple look="chips" />, g: <AgentsSimple look="one" />, h: <AgentsSimple look="glass" /> }} />, href: "/work/lucas-os" },
 ];
@@ -1121,7 +1121,7 @@ const DESIGN: Card[] = [
 
 const STATS = [
   { n: "1,100+", l: "useno users" },
-  { n: "50+", l: "pages shipped at yoke" },
+  { n: "84", l: "pages drafted at yoke" },
   { n: "$75", l: "cost-per-lead target at yoke" },
   { n: "~300,000", l: "open roles tracked" },
 ];
@@ -1349,7 +1349,7 @@ const ENGINE_TITLES: Record<string, string> = {
 
 // The Yoke version of the panel, for /web (Lucas, 3 Dec: "make Yoke the highlight"). Titles only restate the proof rows.
 const YOKE_TITLES: Record<string, string> = {
-  y1: "50+ comparison pages for Yoke, every claim sourced",
+  y1: "84 comparison pages drafted for Yoke, every claim sourced",
   y2: "Yoke\u2019s comparison pages, from research to live",
   y3: "Getting Yoke found in Google and AI answers",
   // /revops: the same panel, told as lead data (Lucas, 3 Dec: "prioritize revops positioning in all the cards").
@@ -1554,7 +1554,7 @@ const ALL_SPECS: Spec[] = [
     { key: "e", label: "Before: static agency list" },
   ] },
   { id: "yoketitle", label: "Yoke highlight card: title", target: "#yoke-hl", round: 30, def: "y1", options: [
-    { key: "y1", label: "50+ comparison pages for Yoke, every claim sourced" },
+    { key: "y1", label: "84 comparison pages drafted for Yoke, every claim sourced" },
     { key: "y2", label: "Yoke's comparison pages, from research to live" },
     { key: "y3", label: "Getting Yoke found in Google and AI answers" },
   ] },
@@ -1664,7 +1664,7 @@ const ALL_SPECS: Spec[] = [
     { key: "y7", label: "Logo | line, side by side in one row" },
     { key: "zd", label: "★ Bouncing balls in Yoke colours + logo" },
     { key: "zb", label: "★ Yoke logo in frosted glass, Yoke colours" }, { key: "y", label: "Yoke logo on Yoke canvas" },
-    { key: "z", label: "Yoke logo + 50+ pages, $75 CPL target" }, { key: "za", label: "Yoke app icon, floating" },
+    { key: "z", label: "Yoke logo + 84 pages, $75 CPL target" }, { key: "za", label: "Yoke app icon, floating" },
     { key: "zc", label: "Dark: reversed logo, lime line" },
     { key: "w", label: "Frosted glass, Yoke coral/lime/blue + grain" }, { key: "x", label: "Frosted glass, Yoke colours: steps" },
     { key: "u", label: "Frosted glass: yoke + one line" }, { key: "v", label: "Frosted glass: Connect → Message → Reply" },
@@ -1673,8 +1673,8 @@ const ALL_SPECS: Spec[] = [
     { key: "r", label: "LinkedIn: a reply notification" }, { key: "s", label: "LinkedIn: profile card, Pending ✓" },
     { key: "t", label: "LinkedIn: six people, one replied" },
     { key: "e", label: "Ramp: hopping dots" },
-    { key: "f", label: "Just 50+, huge" }, { key: "g", label: "$150 → $75 cost-per-lead target" },
-    { key: "h", label: "Two pills: old price struck out" }, { key: "i", label: "A small stack of pages, 50+ badge" },
+    { key: "f", label: "Just 84, huge" }, { key: "g", label: "$150 → $75 cost-per-lead target" },
+    { key: "h", label: "Two pills: old price struck out" }, { key: "i", label: "A small stack of pages, 84 badge" },
     { key: "j", label: "Search bar: yoke vs ▍" }, { key: "k", label: "One line going down, $150 to the $75 target" },
     { key: "l", label: "Just the word yoke, mono" }, { key: "m", label: "50 squares, one per page" },
     { key: "a", label: "Before: green and black" }, { key: "b", label: "Blue nodes" },

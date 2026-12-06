@@ -78,7 +78,7 @@ const BOARDS = [
 const ORGANIC: { title: string; line: string; tools?: string[] }[] = [
   { title: "Research", line: "Each competitor, into a sourced fact ledger" },
   { title: "Fact-check", line: "An agent checks every claim before it ships" },
-  { title: "Publish", line: "50+ comparison and alternatives pages" },
+  { title: "Publish", line: "84 comparison and alternatives pages drafted, the first 5 live with the redesign" },
   { title: "Get found", line: "Google, plus 10 buyer questions tracked in AI answers", tools: ["ChatGPT", "Perplexity"] },
   { title: "Measure", line: "Leads counted as paid or non-paid", tools: ["HubSpot", "GA4"] },
 ];
@@ -219,6 +219,28 @@ export function CaseDock({ slug }: { slug: string }) {
   return <Dock specs={CASE_SPECS(slug)} />;
 }
 
+// yoke-seo hero: the real comparison pages as a neat stack, Apollo in front (one template, every competitor).
+const SEO_PAGES = [
+  { src: "/yoke-seo/blur/vs-expandi.jpg", name: "expandi", style: "top-[6%] scale-[0.86] opacity-70" },
+  { src: "/yoke-seo/blur/vs-clay.jpg", name: "clay", style: "top-[10%] scale-[0.93] opacity-90" },
+  { src: "/yoke-seo/blur/vs-apollo.jpg", name: "apollo", style: "top-[14%]" },
+];
+function SeoPages() {
+  return (
+    <div className="absolute inset-0" style={{ background: "#ECEFE6" }}>
+      {SEO_PAGES.map((p) => (
+        <div key={p.name} className={`absolute left-[11%] w-[78%] origin-top overflow-hidden rounded-[10px] border border-black/5 bg-white shadow-[0_22px_44px_-24px_rgba(30,40,20,0.5)] ${p.style}`}>
+          <div className="flex items-center gap-1 border-b border-black/5 bg-[#F7F7F5] px-2.5 py-1.5">
+            {[0, 1, 2].map((k) => <span key={k} className="size-1.5 rounded-full bg-[#DADDD5]" />)}
+            <span className="ml-2 truncate font-[family-name:var(--font-dm-mono)] text-[9px] md:text-[10.5px] text-[#6B7280]">yokegtm.com/compare/yoke-vs-{p.name}</span>
+          </div>
+          <Image src={p.src} alt={`${p.name} vs Yoke comparison page`} width={1314} height={865} unoptimized priority className="block h-auto w-full" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function HeroVisual({ slug, before }: { slug: string; before: ReactNode }) {
   const frame = (node: ReactNode, bg: React.CSSProperties | undefined = GRAIN_BG, grain = true) => (
     <div className="cs-hero group relative aspect-video overflow-hidden rounded-[8px]" style={bg}>
@@ -226,6 +248,7 @@ export function HeroVisual({ slug, before }: { slug: string; before: ReactNode }
       {grain && <Grain />}
     </div>
   );
+  if (slug === "yoke-seo" || slug === "yoke") return frame(<SeoPages />, undefined, false);
   if (slug === "lucas-os") return <Sw id="cshero" def="b" v={{ a: before, b: frame(<OsTerminal />) }} />;
   const v: Record<string, ReactNode> = slug === "useno"
     ? { k: <TwoSides />, j: frame(<ScrollingBoard />), f: frame(<RealSite look="board" />), g: frame(<RealSite look="fan" />), h: frame(<RealSite look="landing" />), i: frame(<RealSite look="pair" />), a: before, b: frame(<UsenoTiles look="banner" />), c: frame(<UsenoTiles look="grid" />), d: frame(<UsenoTiles look="icon" />), e: frame(<UsenoTiles look="photo" />, undefined, false) }

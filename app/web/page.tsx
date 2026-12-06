@@ -16,8 +16,8 @@ const track: Track = {
   ],
   "proof": [
     {
-      "t": "50+ comparison and alternatives pages",
-      "d": "Competitor research, sourced claims, drafting and review in one flow at Yoke.",
+      "t": "84 comparison and alternatives pages drafted",
+      "d": "Competitor research, sourced claims, drafting and review in one flow at Yoke; the first 5 go live with the redesign.",
       "href": "/work/yoke-seo"
     },
     {

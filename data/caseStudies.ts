@@ -41,6 +41,10 @@ export interface CaseStudy {
   heroArt?: "sponty-map" | "grove-dots" | "alvarez-hoodie" | "spark-phone";
   /** A self-contained animated page (in /public) shown in the hero panel, framed at 16:9. */
   heroEmbed?: { src: string; title: string };
+  /** Hide the row of GTM motion pills under the hero stats. */
+  hideMotions?: boolean;
+  /** A big clickable screen-by-screen tour, shown right under the hero. */
+  walkthrough?: { lead?: string; note?: string; locked?: boolean; slides: { src: string; title: string; caption: string; where: string }[] };
   /** An optional headline shown above the overview paragraph; **double asterisks** pick words out in the tint. */
   overviewLead?: string;
   /** Optional "GTM motion" section shown first: each channel, what I did, and what it produced (real numbers only). */
@@ -218,11 +222,11 @@ export const caseStudies: CaseStudy[] = [
     kind: "gtm engineering",
     year: "2026",
     line: "The content and data systems behind a startup's pipeline.",
-    headline: "Cutting cost per lead **from $150 toward $75.**",
+    headline: "SEO and GEO: getting Yoke **found in Google and cited by ChatGPT.**",
     meta: { role: "GTM engineering intern", timeline: "October 2026 – present", platform: "SEO and GEO pipeline, AI search, HubSpot, LinkedIn" },
     heroStats: [
       { value: "~$100", label: "per lead on the best days, from ~$150" },
-      { value: "50+", label: "pages shipped" },
+      { value: "84", label: "pages drafted" },
       { value: "10", label: "buyer questions tracked in AI search" },
     ],
     labels: { overview: "The bet", role: "Role and what's next" },
@@ -231,7 +235,7 @@ export const caseStudies: CaseStudy[] = [
       lead: "The go-to-market, **in the order it happened.**",
       plays: [
         { phase: "Measure", channel: "Paid vs non-paid demand", did: "Split Meta Ads, HubSpot and GA4 data into paid and non-paid leads, so the team counts real new demand.", result: "13%", unit: "non-paid at baseline" },
-        { phase: "Content", channel: "SEO and GEO page pipeline", did: "Competitor research, sourced claims, drafting and review in one flow, shipping comparison and alternatives pages.", result: "50+", unit: "pages shipped" },
+        { phase: "Content", channel: "SEO and GEO page pipeline", did: "Competitor research, sourced claims, drafting and review in one flow, turning out comparison and alternatives pages.", result: "84", unit: "pages drafted" },
         { phase: "Trust", channel: "Fact-checking agent", did: "Researches each competitor into a sourced fact ledger and checks every claim on a page before it goes live.", result: "", unit: "" },
         { phase: "AI search", channel: "ChatGPT and Perplexity tracking", did: "A baseline of buyer questions, re-run to see how often Yoke gets named in AI answers.", result: "10", unit: "buyer questions tracked" },
         { phase: "New channels", channel: "Founder LinkedIn and affiliates", did: "Founder-led LinkedIn posts and an affiliate program, tracked end to end with UTMs.", result: "", unit: "" },
@@ -242,7 +246,7 @@ export const caseStudies: CaseStudy[] = [
       steps: [
         { layer: "Clean data", n: "13%", label: "non-paid share of leads, found by splitting Meta Ads, HubSpot and GA4 data into paid and non-paid", tools: ["Meta Ads", "HubSpot", "GA4"] },
         { layer: "Research and scoring", n: "10", label: "buyer questions tracked in AI search, plus a sourced fact ledger per competitor, checked by an agent", tools: ["ChatGPT", "Perplexity"] },
-        { layer: "Action", n: "50+", label: "comparison and alternatives pages shipped, plus founder LinkedIn and an affiliate program", tools: ["SEO pages", "LinkedIn", "UTMs"] },
+        { layer: "Action", n: "84", label: "comparison and alternatives pages drafted, the first 5 live with the redesign, plus founder LinkedIn and an affiliate program", tools: ["SEO pages", "LinkedIn", "UTMs"] },
       ],
       tools: [],
     },
@@ -266,7 +270,7 @@ export const caseStudies: CaseStudy[] = [
       intro: "Blended cost per lead is still around $150, dipping as low as",
       stats: [
         { value: "~$100", label: "Per lead, best days" },
-        { value: "50+", label: "Pages shipped" },
+        { value: "84", label: "Pages drafted" },
         { value: "$75", label: "Target per lead" },
       ],
       paragraphs: [],
@@ -583,21 +587,68 @@ export const caseStudies: CaseStudy[] = [
 // /web links here: the same Yoke work, told SEO and GEO first instead of cost per lead (Lucas, 3 Dec).
 const yoke = caseStudies.find((c) => c.slug === "yoke")!;
 const play = (phase: string) => yoke.gtm!.plays.find((p) => p.phase === phase)!;
+// Dec 5: rebuilt for developer-marketing applications (TraceRoot): the real pages, the pipeline's own screens and honest
+// counts from Blog Creator (84 drafted, 5 built into the new site, 0 live yet), not "50+ shipped".
 caseStudies.push({
   ...yoke,
   slug: "yoke-seo",
   line: "The SEO and GEO pipeline behind Yoke's comparison pages.",
-  headline: "Getting Yoke found **in Google and AI answers.**",
+  // Hero maps to the developer-marketing job: SEO and GEO first, then attribution and shipping my own product.
+  headline: "SEO and GEO: getting Yoke **found in Google and cited by ChatGPT.**",
   heroStats: [
-    { value: "50+", label: "comparison and alternatives pages shipped" },
-    { value: "10", label: "buyer questions tracked in ChatGPT and Perplexity" },
-    { value: "13%", label: "of leads non-paid at the start, the number to grow" },
+    { value: "84", label: "comparison pages drafted" },
+    { value: "10", label: "buyer questions tracked in AI answers" },
+    { value: "1,100+", label: "users on useno, which I built" },
   ],
+  hideMotions: true,
+  meta: { role: "GTM engineering intern", timeline: "October 2026 – present", platform: "SEO, GEO, PostHog, HubSpot, Meta Ads, Reddit, LinkedIn" },
+  labels: { ...yoke.labels, walkthrough: "See the pages" },
   overviewLead: "87% of leads **came from paid ads.**",
-  overview: "Yoke, an AI LinkedIn outreach platform, got 87% of its leads from paid ads. The bet: an organic SEO and GEO pipeline. Research each competitor, have an agent check every claim, ship comparison and alternatives pages that rank in Google and get named in ChatGPT and Perplexity answers, then count those leads as non-paid in HubSpot and GA4.",
+  overview: "Yoke, an AI LinkedIn outreach platform, got 87% of its leads from paid ads. The bet: organic pages that rank in Google and get named in ChatGPT and Perplexity answers. I built the pipeline that researches each competitor, checks every claim against a source, drafts the page and sends it for approval, and I designed the comparison page template the pages ship in. 84 pages are drafted, and the first 5 go live with Yoke's site redesign.",
   problem: "How might a small team **get found in Google and AI answers** without spending more on ads?",
-  gtm: { lead: "The SEO and GEO work, **step by step.**", plays: ["Content", "Trust", "AI search", "Measure", "New channels"].map(play) },
-  roleDetail: { ...yoke.roleDetail!, closing: "Next: more pages through the pipeline, and non-paid leads to 35% of pipeline." },
+  // Dec 5: one big clickable tour instead of small decision squares, behind a password (LockedWalkthrough): the pages
+  // are unreleased. Names, internal labels and unreleased pricing are also blurred in the screens themselves.
+  walkthrough: {
+    locked: true,
+    lead: "The pages and the pipeline, **screen by screen.**",
+    note: "Locked preview: the pages go live with Yoke's site redesign. Teammates' names, internal labels and Yoke's unreleased pricing and features are blurred.",
+    slides: [
+      { src: "/yoke-seo/vs-apollo.jpg", where: "yokegtm.com/compare/yoke-vs-apollo · preview", title: "Answer first", caption: "The short answer, who each tool fits and a contents list sit above the fold, so a reader, or an AI answer, gets the verdict in ten seconds. Every page shows who checked it, when, and how many sources back it." },
+      { src: "/yoke-seo/vs-apollo-table.jpg", where: "yokegtm.com/compare/yoke-vs-apollo · preview", title: "One honest table", caption: "Yoke's column is highlighted, and every competitor fact carries a numbered footnote back to its source." },
+      { src: "/yoke-seo/vs-apollo-sources.jpg", where: "yokegtm.com/compare/yoke-vs-apollo · preview", title: "Credit the competitor", caption: "Every page says when to choose the other tool, with a source on each line. A page that only knocks competitors loses the reader, and AI answers skip it." },
+      { src: "/yoke-seo/vs-clay.jpg", where: "yokegtm.com/compare/yoke-vs-clay · preview", title: "Same template: Clay", caption: "Clay, HeyReach, Expandi and the rest are built from the same competitor records and template, so one fact fix updates every page." },
+      { src: "/yoke-seo/vs-heyreach.jpg", where: "yokegtm.com/compare/yoke-vs-heyreach · preview", title: "Its own story: HeyReach", caption: "Each page keeps the layout but tells its own matchup. HeyReach is about many sender accounts and one inbox." },
+      { src: "/yoke-seo/vs-expandi.jpg", where: "yokegtm.com/compare/yoke-vs-expandi · preview", title: "Its own story: Expandi", caption: "Expandi is about running many LinkedIn campaigns in one place, so that's what the page answers." },
+      { src: "/yoke-seo/creator-pages.jpg", where: "Blog Creator · internal tool I built", title: "The pipeline: every page", caption: "Blog Creator, the internal tool behind the pages: 84 drafted pages grouped by family (55 alternatives pages, 23 X vs Yoke pages), each with a Fact Gate status and an approval step." },
+      { src: "/yoke-seo/creator-factgate.jpg", where: "Blog Creator · Fact Gate agent", title: "The pipeline: Fact Gate", caption: "An agent re-checks every competitor fact at the competitor's own page and proposes fixes with the quote and the date: 56 so far. Nothing reaches review on a stale claim." },
+    ],
+  },
+  decisions: undefined,
+  decisionsLead: undefined,
+  gallery: [],
+  gtm: {
+    lead: "The SEO and GEO work, **step by step.**",
+    plays: [
+      { phase: "Content", channel: "SEO and GEO page pipeline", did: "Research, sourced claims, drafting and review in one internal tool, Blog Creator, turning 36 competitor records into pages.", result: "84", unit: "pages drafted" },
+      { phase: "Design", channel: "Comparison page template", did: "Designed the vs and alternatives pages in Yoke's new site: answer first, one sourced table, an honest when-to-choose-them.", result: "5", unit: "launch pages built" },
+      { phase: "Trust", channel: "Fact Gate agent", did: "Re-checks every competitor fact at the source before a page reaches review, and proposes the fix with the quote and date.", result: "56", unit: "fact fixes proposed" },
+      play("AI search"),
+      { phase: "Measure", channel: "Attribution: Meta Ads, HubSpot, GA4", did: "Split paid from non-paid leads, defined how the team counts non-paid MQLs, and put UTMs on every LinkedIn, affiliate and Reddit link.", result: "13%", unit: "non-paid at baseline, target 35%" },
+      { phase: "New channels", channel: "Founder LinkedIn, affiliates and Reddit", did: "Founder-led LinkedIn posts, an affiliate program and Reddit, each tracked end to end.", result: "", unit: "" },
+      { phase: "Sales", channel: "Discovery calls", did: "Ran discovery calls with Yoke sign-ups to hear what they need before they buy, and fed it back into the pages.", result: "", unit: "" },
+      { phase: "Builder", channel: "useno, built end to end", did: "Designed and coded useno myself (Supabase, Vercel, an AI search on Claude and OpenAI), with PostHog tracking which Reddit posts drove sign-ups.", result: "1,100+", unit: "users" },
+    ],
+  },
+  system: {
+    lead: "Clean data, then research, **then action.**",
+    steps: [
+      { layer: "Clean data", n: "13%", label: "non-paid share of leads, found by splitting Meta Ads, HubSpot and GA4 data into paid and non-paid", tools: ["Meta Ads", "HubSpot", "GA4"] },
+      { layer: "Research and checking", n: "36", label: "competitor records and 31 battlecards, every fact re-checked by the Fact Gate agent, plus 10 buyer questions tracked in AI search", tools: ["ChatGPT", "Perplexity", "Claude"] },
+      { layer: "Action", n: "84", label: "comparison and alternatives pages drafted, the first 5 built into the new site, plus founder LinkedIn, affiliates and Reddit", tools: ["SEO pages", "LinkedIn", "Reddit", "UTMs"] },
+    ],
+    tools: [],
+  },
+  roleDetail: { ...yoke.roleDetail!, closing: "Next: the first 5 pages go live with the redesign, the rest follow through review, and non-paid leads grow to 35% of pipeline." },
 });
 
 export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug);
