@@ -245,8 +245,8 @@ export const caseStudies: CaseStudy[] = [
       lead: "Clean data, then sourced research, **then pages at scale.**",
       steps: [
         { layer: "Clean data", n: "13%", label: "of leads were non-paid. I split Meta Ads, HubSpot and GA4 into paid and non-paid, so organic growth shows up as its own number.", tools: ["Meta Ads", "HubSpot", "GA4"], points: [["35%", "non-paid target, up from 13%"], ["100%", "of LinkedIn, affiliate and Reddit links carry UTMs"], ["1", "shared rule for what counts as a non-paid MQL"]] },
-        { layer: "Sourced research", n: "36", label: "competitor records. Every claim is stored with its source link, the exact quote and the date, so pages are built from facts, not opinions.", tools: ["Claude", "ChatGPT", "Perplexity"], points: [["31", "battlecards built from those records"], ["56", "stale facts caught by the Fact Gate agent before review"], ["10", "buyer questions re-run in ChatGPT and Perplexity to see if Yoke gets named"]] },
-        { layer: "Pages at scale", n: "84", label: "pages generated in Blog Creator, the internal tool I built: one template plus the competitor records, so one fact fix updates every page.", tools: ["SEO pages", "UTMs"], points: [["55", "alternatives pages"], ["23", "X vs Yoke pages and the hub"], ["5", "launch pages built into the new site"], ["1", "blog article"]] },
+        { layer: "Sourced research", n: "36", label: "competitor records, every claim sourced and dated, so pages are built from facts, not opinions.", tools: ["Claude", "ChatGPT", "Perplexity"], points: [["31", "battlecards built from those records"], ["56", "stale facts caught by the Fact Gate agent before review"], ["10", "buyer questions re-run in ChatGPT and Perplexity to see if Yoke gets named"]] },
+        { layer: "Pages at scale", n: "84", label: "pages generated in Blog Creator, the internal tool I built.", tools: ["SEO pages", "UTMs"], points: [["55", "alternatives pages"], ["23", "X vs Yoke pages and the hub"], ["5", "launch pages built into the new site"], ["1", "blog article"]] },
       ],
       tools: [],
     },
@@ -641,8 +641,8 @@ caseStudies.push({
     lead: "Clean data, then sourced research, **then pages at scale.**",
     steps: [
       { layer: "Clean data", n: "13%", label: "of leads were non-paid. I split Meta Ads, HubSpot and GA4 into paid and non-paid, so organic growth shows up as its own number.", tools: ["Meta Ads", "HubSpot", "GA4"], points: [["35%", "non-paid target, up from 13%"], ["100%", "of LinkedIn, affiliate and Reddit links carry UTMs"], ["1", "shared rule for what counts as a non-paid MQL"]] },
-      { layer: "Sourced research", n: "36", label: "competitor records. Every claim is stored with its source link, the exact quote and the date, so pages are built from facts, not opinions.", tools: ["Claude", "ChatGPT", "Perplexity"], points: [["31", "battlecards built from those records"], ["56", "stale facts caught by the Fact Gate agent before review"], ["10", "buyer questions re-run in ChatGPT and Perplexity to see if Yoke gets named"]] },
-      { layer: "Pages at scale", n: "84", label: "pages generated in Blog Creator, the internal tool I built: one template plus the competitor records, so one fact fix updates every page.", tools: ["SEO pages", "UTMs"], points: [["55", "alternatives pages"], ["23", "X vs Yoke pages and the hub"], ["5", "launch pages built into the new site"], ["1", "blog article"]] },
+      { layer: "Sourced research", n: "36", label: "competitor records, every claim sourced and dated, so pages are built from facts, not opinions.", tools: ["Claude", "ChatGPT", "Perplexity"], points: [["31", "battlecards built from those records"], ["56", "stale facts caught by the Fact Gate agent before review"], ["10", "buyer questions re-run in ChatGPT and Perplexity to see if Yoke gets named"]] },
+      { layer: "Pages at scale", n: "84", label: "pages generated in Blog Creator, the internal tool I built.", tools: ["SEO pages", "UTMs"], points: [["55", "alternatives pages"], ["23", "X vs Yoke pages and the hub"], ["5", "launch pages built into the new site"], ["1", "blog article"]] },
     ],
     tools: [],
   },
