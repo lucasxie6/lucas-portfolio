@@ -10,7 +10,7 @@ const binOf = (src: string) => `/yoke-seo/locked/${src.split("/").pop()!.replace
 
 // The tour of Yoke's unreleased pages, behind a password. The screens ship only as AES-GCM files (scripts/lock-tour.mjs);
 // the password derives the key here in the browser, so nothing readable is on the site or in the public repo.
-export default function LockedWalkthrough({ slides, tint, note }: { slides: WalkSlide[]; tint: string; note?: string }) {
+export default function LockedWalkthrough({ slides, tint, note, full }: { slides: WalkSlide[]; tint: string; note?: string; full?: boolean }) {
   const [open, setOpen] = useState<WalkSlide[] | null>(null);
   const [pw, setPw] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "wrong">("idle");
@@ -33,17 +33,17 @@ export default function LockedWalkthrough({ slides, tint, note }: { slides: Walk
     }
   }
 
-  if (open) return <Walkthrough slides={open} tint={tint} note={note} />;
+  if (open) return <Walkthrough slides={open} tint={tint} note={note} full={full} />;
 
   return (
     <div className="mt-8">
-      <div className="relative overflow-hidden rounded-[16px] border bg-white xl:left-1/2 xl:w-[min(1000px,calc(100vw-500px))] xl:-translate-x-1/2" style={{ borderColor: "#E5E7EB" }}>
+      <div className={`relative overflow-hidden rounded-[16px] border bg-white ${full ? "" : "xl:left-1/2 xl:w-[min(1000px,calc(100vw-500px))] xl:-translate-x-1/2"}`} style={{ borderColor: "#E5E7EB" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/yoke-seo/blur/vs-apollo.jpg" alt="" aria-hidden="true" className="block aspect-[1314/865] w-full object-cover opacity-60" />
         <form onSubmit={unlock} className="absolute inset-0 grid place-items-center p-5">
           <div className="w-full max-w-[400px] rounded-[14px] border bg-white p-6 shadow-[0_24px_50px_-28px_rgba(17,24,39,0.5)]" style={{ borderColor: "#E5E7EB" }}>
             <p className="m-0 font-[family-name:var(--font-dm-mono)] text-[11.5px]" style={{ color: tint }}>Private preview</p>
-            <p className="m-0 mt-2 text-[19px] font-semibold tracking-[-0.02em]" style={{ color: INK }}>{slides.length} screens, locked until launch</p>
+            <p className="m-0 mt-2 text-[19px] font-semibold tracking-[-0.02em]" style={{ color: INK }}>Locked until Yoke launches</p>
             <p className="m-0 mt-2 text-[14px] leading-[1.55]" style={{ color: MUTED }}>
               These pages go live with Yoke&apos;s site redesign, so they&apos;re not public yet. Enter the password I sent you.
             </p>

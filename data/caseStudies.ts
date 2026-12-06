@@ -610,7 +610,7 @@ caseStudies.push({
   // are unreleased. Names, internal labels and unreleased pricing are also blurred in the screens themselves.
   walkthrough: {
     locked: true,
-    lead: "The real pages, **scroll them yourself.**",
+    lead: "The real pages, **and the tool behind them.**",
     note: "Locked preview: the pages go live with Yoke's site redesign. Yoke's product, its column in each table and its unreleased pricing are blurred.",
     slides: [
       { src: "/yoke-seo/site-apollo.jpg", tab: "vs Apollo", where: "yokegtm.com/compare/yoke-vs-apollo · preview", title: "Apollo vs Yoke", caption: "Answer first: the verdict, who each tool fits and a contents list sit above the fold. Then one honest table, Apollo's real prices with sources, and when to choose Apollo instead." },

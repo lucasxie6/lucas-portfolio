@@ -18,7 +18,7 @@ import { SparkGallery } from "@/components/SparkScreens";
 import AlvarezSolution from "@/components/AlvarezSolution";
 import type { CaseStudy as Study } from "@/data/caseStudies";
 import Walkthrough from "@/components/Walkthrough";
-import LockedWalkthrough from "@/components/LockedWalkthrough";
+import PagesLink from "@/components/PagesLink";
 
 const WIDE_QUERY = "(min-width: 1024px)";
 const subscribeWide = (onChange: () => void) => {
@@ -1546,7 +1546,7 @@ export default function CaseStudy({ study }: { study: Study }) {
                 <Label id="walkthrough" text={labelOf("walkthrough")} tint={tint} n={sections.indexOf("walkthrough")} />
                 {study.walkthrough.lead && <Lead tint={tint}>{study.walkthrough.lead}</Lead>}
                 {study.walkthrough.locked
-            ? <LockedWalkthrough slides={study.walkthrough.slides} tint={tint} note={study.walkthrough.note} />
+            ? <PagesLink tint={tint} count={study.walkthrough.slides.length} />
             : <Walkthrough slides={study.walkthrough.slides} tint={tint} note={study.walkthrough.note} />}
               </section>
             )}

@@ -9,7 +9,7 @@ const MUTED = "#6B7280";
 
 // A browser window over the real pages: a tab per page, and the whole page scrolls inside the window like the live
 // site. Arrow keys switch tabs.
-export default function Walkthrough({ slides, tint, note }: { slides: WalkSlide[]; tint: string; note?: string }) {
+export default function Walkthrough({ slides, tint, note, full }: { slides: WalkSlide[]; tint: string; note?: string; full?: boolean }) {
   const [i, setI] = useState(0);
   const view = useRef<HTMLDivElement>(null);
   const go = (n: number) => setI((n + slides.length) % slides.length);
@@ -26,7 +26,7 @@ export default function Walkthrough({ slides, tint, note }: { slides: WalkSlide[
       }}
       className="mt-8"
     >
-      <div className="relative overflow-hidden rounded-[16px] border bg-white shadow-[0_30px_60px_-34px_rgba(17,24,39,0.45)] xl:left-1/2 xl:w-[min(1000px,calc(100vw-500px))] xl:-translate-x-1/2" style={{ borderColor: "#E5E7EB" }}>
+      <div className={`relative overflow-hidden rounded-[16px] border bg-white shadow-[0_30px_60px_-34px_rgba(17,24,39,0.45)] ${full ? "" : "xl:left-1/2 xl:w-[min(1000px,calc(100vw-500px))] xl:-translate-x-1/2"}`} style={{ borderColor: "#E5E7EB" }}>
         <div role="tablist" aria-label="Pages" className="flex items-end gap-1 overflow-x-auto px-3 pt-2.5" style={{ background: "#EEEFEB" }}>
           <span aria-hidden="true" className="mr-2 flex shrink-0 gap-1.5 self-center pb-2">
             {[0, 1, 2].map((k) => <span key={k} className="size-2.5 rounded-full bg-[#D6D8D2]" />)}
@@ -48,7 +48,7 @@ export default function Walkthrough({ slides, tint, note }: { slides: WalkSlide[
         <div className="flex items-center gap-3 border-b px-4 py-2" style={{ borderColor: "#EEF0F3", background: "#F7F7F5" }}>
           <span className="flex-1 truncate rounded-md bg-white px-3 py-1 text-center font-[family-name:var(--font-dm-mono)] text-[11.5px]" style={{ color: MUTED }}>{s.where}</span>
         </div>
-        <div ref={view} tabIndex={0} aria-label={`${s.title}, scroll to read the page`} className="h-[min(640px,72vh)] overflow-y-auto overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset" style={{ ["--tw-ring-color" as string]: tint }}>
+        <div ref={view} tabIndex={0} aria-label={`${s.title}, scroll to read the page`} className={`${full ? "h-[max(520px,calc(100vh-150px))]" : "h-[min(640px,72vh)]"} overflow-y-auto overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset`} style={{ ["--tw-ring-color" as string]: tint }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={s.src} alt={`${s.title}. ${s.caption}`} className="block h-auto w-full" />
         </div>

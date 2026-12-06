@@ -94,7 +94,7 @@ const SYSTEM = [
 ];
 
 function BetSystem({ slug, flow }: { slug: string; flow: boolean }) {
-  const pages = slug === "yoke-seo" ? "#walkthrough" : "/work/yoke-seo#walkthrough";
+  const pages = "/yoke-pages";
   return (
     <div className="cs-bet relative mt-10 overflow-hidden rounded-[22px] p-6 md:p-9" style={DECOL_BG}>
       <Grain opacity={0.26} />
@@ -139,8 +139,8 @@ function BetSystem({ slug, flow }: { slug: string; flow: boolean }) {
             ))}
           </ol>
         )}
-        <a href={pages} className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-[#111827] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#1F2937] transition-colors">
-          See the pages{slug === "yoke" ? " (locked preview)" : ""} →
+        <a href={pages} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-[#111827] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#1F2937] transition-colors">
+          See the pages →
         </a>
       </div>
     </div>
