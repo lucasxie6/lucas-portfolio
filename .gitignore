@@ -43,3 +43,9 @@ public/dev-switchers.js
 
 # local Claude files (settings, notes)
 .claude/
+
+# design-loop evidence
+.design-loop/
+
+# Plain tour screenshots: only the encrypted copies in public/yoke-seo/locked ship
+.tour-src/

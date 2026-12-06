@@ -78,16 +78,80 @@ const BOARDS = [
 const ORGANIC: { title: string; line: string; tools?: string[] }[] = [
   { title: "Research", line: "Each competitor, into a sourced fact ledger" },
   { title: "Fact-check", line: "An agent checks every claim before it ships" },
-  { title: "Publish", line: "50+ comparison and alternatives pages" },
+  { title: "Publish", line: "84 comparison and alternatives pages drafted, the first 5 built into the new site" },
   { title: "Get found", line: "Google, plus 10 buyer questions tracked in AI answers", tools: ["ChatGPT", "Perplexity"] },
   { title: "Measure", line: "Leads counted as paid or non-paid", tools: ["HubSpot", "GA4"] },
 ];
+
+// A decoloured mesh (the background library's mesh gradient, desaturated to warm greys) for the bet.
+const DECOL_BG = { background: "radial-gradient(60% 85% at 8% 12%, #E2E4DE 0%, transparent 62%), radial-gradient(55% 80% at 92% 88%, #E8E4DD 0%, transparent 60%), radial-gradient(40% 60% at 60% 30%, #ECEDEA 0%, transparent 70%), #F3F3F0" };
+// The system behind the pages, explained in four steps (Lucas, 5 Dec: "explain the system, rather than showing it too much").
+const SYSTEM = [
+  { k: "Fact files", file: "one per competitor", line: "36 competitor records, every claim sourced and dated." },
+  { k: "Fact Gate", file: "automated check", line: "An agent re-checks claims before anything ships: 56 fixes so far." },
+  { k: "Blog Creator", file: "internal tool I built", line: "Turns the records into pages: 84 drafted so far." },
+  { k: "Found and counted", file: "search and AI answers", line: "Made to show up in Google and AI answers, with the leads they bring tracked as non-paid." },
+];
+
+function BetSystem({ slug, flow }: { slug: string; flow: boolean }) {
+  const pages = "/yoke-pages";
+  return (
+    <div className="cs-bet relative mt-10 overflow-hidden rounded-[22px] p-6 md:p-9" style={DECOL_BG}>
+      <Grain opacity={0.26} />
+      <div className="relative grid gap-6 md:grid-cols-[auto_1fr] md:items-end">
+        <div>
+          <p className="m-0 text-[56px] md:text-[72px] leading-none font-semibold tracking-[-0.055em] text-[#111827]">87%</p>
+          <p className="m-0 mt-2 text-[14px] text-[#4B5563]">of leads came from paid ads{slug === "yoke" ? ", at about $150 each" : ""}</p>
+        </div>
+        <div>
+          <div className="flex h-10 overflow-hidden rounded-[10px]">
+            <div className="flex items-center px-4 text-[12.5px] font-medium text-white" style={{ width: "87%", background: "#111827" }}>paid</div>
+            <div className="flex items-center justify-center text-[12.5px] font-medium text-[#111827] bg-white" style={{ width: "13%" }}>13%</div>
+          </div>
+          <p className="m-0 mt-2 text-[12.5px] text-[#6B7280]">Lead mix at the start. The bet: grow the white part without buying it.</p>
+        </div>
+      </div>
+      <div className="relative mt-9 border-t border-[#111827]/10 pt-7">
+        <p className="m-0 text-[18px] md:text-[21px] font-semibold tracking-[-0.02em] text-[#111827]">The system: sourced facts in, pages out</p>
+        {flow ? (
+          <ol className="m-0 mt-6 p-0 list-none">
+            {SYSTEM.map((st, i) => (
+              <li key={st.k} className="grid grid-cols-[28px_1fr] gap-x-4 md:grid-cols-[28px_190px_1fr] md:items-baseline border-b border-[#111827]/8 py-4 last:border-b-0">
+                <span className="grid place-items-center size-7 rounded-full bg-[#111827] text-[12px] font-semibold text-white tabular-nums">{i + 1}</span>
+                <div>
+                  <p className="m-0 text-[15px] font-semibold text-[#111827]">{st.k}</p>
+                  <p className="m-0 mt-0.5 font-[family-name:var(--font-dm-mono)] text-[11px] text-[#6B7280]">{st.file}</p>
+                </div>
+                <p className="col-start-2 md:col-start-3 m-0 mt-2 md:mt-0 text-[14px] leading-[1.55] text-[#374151]">{st.line}</p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <ol className="m-0 mt-6 p-0 list-none grid gap-3 md:grid-cols-4">
+            {SYSTEM.map((st, i) => (
+              <li key={st.k} className="relative flex flex-col rounded-[16px] bg-white/80 p-4 shadow-[0_1px_0_rgba(17,24,39,0.04)]">
+                <span className="grid place-items-center size-7 rounded-full bg-[#111827] text-[12px] font-semibold text-white tabular-nums">{i + 1}</span>
+                <p className="m-0 mt-3 text-[15px] font-semibold text-[#111827]">{st.k}</p>
+                <p className="m-0 mt-0.5 font-[family-name:var(--font-dm-mono)] text-[10.5px] text-[#6B7280]">{st.file}</p>
+                <p className="m-0 mt-3 text-[13px] leading-[1.5] text-[#374151]">{st.line}</p>
+                {i < SYSTEM.length - 1 && <span aria-hidden="true" className="hidden md:block absolute -right-[9px] top-6 z-10 text-[13px] text-[#9CA3AF]">→</span>}
+              </li>
+            ))}
+          </ol>
+        )}
+        <a href={pages} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-[#111827] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#1F2937] transition-colors">
+          See the pages →
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export function BetVisual({ slug, before }: { slug: string; before: ReactNode }) {
   if (slug === "lucas-os") return <Sw id="csbet" def="b" v={{ a: before, b: <OsBet /> }} />;
   if (slug === "yoke" || slug === "yoke-seo")
     return (
-      <Sw id="csbet" def="b" v={{
+      <Sw id="csbet" def="e" v={{
         a: before,
         b: (
           <div className="cs-bet relative mt-10 overflow-hidden rounded-[20px] p-6 md:p-8" style={GRAIN_BG}>
@@ -131,6 +195,8 @@ export function BetVisual({ slug, before }: { slug: string; before: ReactNode })
             <p className="m-0 text-[16px] text-[#4B5563]">per lead, mostly through paid ads.</p>
           </div>
         ),
+        d: <BetSystem slug={slug} flow={false} />,
+        e: <BetSystem slug={slug} flow />,
       }} />
     );
   return (
@@ -187,12 +253,12 @@ export const CASE_SPECS = (slug: string): Spec[] => [
       : [{ key: "b", label: "★ Same as the homepage yoke card" }, { key: "a", label: "Before: animated pipeline" }, { key: "c", label: "Yoke logo in frosted glass (homepage alt)" }, { key: "d", label: "Dark: reversed logo (homepage alt)" }, { key: "e", label: "Logo + two numbers (homepage alt)" }],
   },
   {
-    id: "csbet", label: "The bet visual", target: ".cs-bet", round: 3, def: "b",
+    id: "csbet", label: "The bet visual", target: ".cs-bet", round: slug === "yoke" || slug === "yoke-seo" ? 9 : 3, def: slug === "yoke" || slug === "yoke-seo" ? "e" : "b",
     options: slug === "lucas-os"
       ? [{ key: "b", label: "★ Five sources in, one shared notes folder" }, { key: "a", label: "Before: no visual" }]
       : slug === "useno"
       ? [{ key: "b", label: "★ Proof: 2 of 25 vs the real useno board" }, { key: "c", label: "Just the numbers: 2/25, 0/21" }, { key: "d", label: "Real board only, textured" }, { key: "a", label: "Before: drawn before/after" }]
-      : [{ key: "b", label: "★ $150 per lead + 87/13 paid mix" }, { key: "c", label: "Just $150, huge" }, { key: "a", label: "Before: no visual" }],
+      : [{ key: "e", label: "★ Paid mix + the system, explained rows (grey wash)" }, { key: "d", label: "Paid mix + the system, 4 cards (grey wash)" }, { key: "b", label: "Before: $150 + 87/13 + 5 steps" }, { key: "c", label: "Just $150, huge" }, { key: "a", label: "Before: no visual" }],
   },
   {
     id: "csstats", label: "Hero numbers", target: ".cs-stats", round: 3, def: "a",
@@ -219,6 +285,28 @@ export function CaseDock({ slug }: { slug: string }) {
   return <Dock specs={CASE_SPECS(slug)} />;
 }
 
+// yoke-seo hero: the real comparison pages as a neat stack, Apollo in front (one template, every competitor).
+const SEO_PAGES = [
+  { src: "/yoke-seo/blur/vs-expandi.jpg", name: "expandi", style: "top-[6%] scale-[0.86] opacity-70" },
+  { src: "/yoke-seo/blur/vs-clay.jpg", name: "clay", style: "top-[10%] scale-[0.93] opacity-90" },
+  { src: "/yoke-seo/blur/vs-apollo.jpg", name: "apollo", style: "top-[14%]" },
+];
+function SeoPages() {
+  return (
+    <div className="absolute inset-0" style={{ background: "#ECEFE6" }}>
+      {SEO_PAGES.map((p) => (
+        <div key={p.name} className={`absolute left-[11%] w-[78%] origin-top overflow-hidden rounded-[10px] border border-black/5 bg-white shadow-[0_22px_44px_-24px_rgba(30,40,20,0.5)] ${p.style}`}>
+          <div className="flex items-center gap-1 border-b border-black/5 bg-[#F7F7F5] px-2.5 py-1.5">
+            {[0, 1, 2].map((k) => <span key={k} className="size-1.5 rounded-full bg-[#DADDD5]" />)}
+            <span className="ml-2 truncate font-[family-name:var(--font-dm-mono)] text-[9px] md:text-[10.5px] text-[#6B7280]">yokegtm.com/compare/yoke-vs-{p.name}</span>
+          </div>
+          <Image src={p.src} alt={`${p.name} vs Yoke comparison page`} width={1314} height={865} unoptimized priority className="block h-auto w-full" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function HeroVisual({ slug, before }: { slug: string; before: ReactNode }) {
   const frame = (node: ReactNode, bg: React.CSSProperties | undefined = GRAIN_BG, grain = true) => (
     <div className="cs-hero group relative aspect-video overflow-hidden rounded-[8px]" style={bg}>
@@ -226,6 +314,7 @@ export function HeroVisual({ slug, before }: { slug: string; before: ReactNode }
       {grain && <Grain />}
     </div>
   );
+  if (slug === "yoke-seo" || slug === "yoke") return frame(<SeoPages />, undefined, false);
   if (slug === "lucas-os") return <Sw id="cshero" def="b" v={{ a: before, b: frame(<OsTerminal />) }} />;
   const v: Record<string, ReactNode> = slug === "useno"
     ? { k: <TwoSides />, j: frame(<ScrollingBoard />), f: frame(<RealSite look="board" />), g: frame(<RealSite look="fan" />), h: frame(<RealSite look="landing" />), i: frame(<RealSite look="pair" />), a: before, b: frame(<UsenoTiles look="banner" />), c: frame(<UsenoTiles look="grid" />), d: frame(<UsenoTiles look="icon" />), e: frame(<UsenoTiles look="photo" />, undefined, false) }
@@ -488,7 +577,7 @@ function Carousel({ plays, tint }: { plays: Play[]; tint: string }) {
   );
 }
 
-type Step = { n: string; label: string; layer?: string; tools?: string[] };
+type Step = { n: string; label: string; layer?: string; tools?: string[]; points?: [string, string][] };
 
 export function SystemLayers({ steps, tint, before }: { steps: Step[]; tint: string; before: ReactNode }) {
   const last = steps.length - 1;
@@ -511,6 +600,16 @@ export function SystemLayers({ steps, tint, before }: { steps: Step[]; tint: str
                 <div className="flex-1 flex flex-col p-5 md:p-6">
                   <p className="m-0 text-[36px] md:text-[40px] leading-none font-semibold tracking-[-0.05em] text-[#111827] tabular-nums whitespace-nowrap">{st.n}</p>
                   <p className="m-0 mt-2 text-[14px] leading-[1.55] text-[#6B7280]">{st.label}</p>
+                  {st.points && (
+                    <ul className="m-0 mt-5 p-0 list-none border-t border-[#F1F2F4]">
+                      {st.points.map(([n, t]) => (
+                        <li key={t} className="flex gap-3 border-b border-[#F1F2F4] py-2.5 text-[13px] leading-[1.45]">
+                          <span className="w-11 shrink-0 font-semibold tabular-nums text-[#111827]">{n}</span>
+                          <span className="text-[#6B7280]">{t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <p className="m-0 mt-auto pt-5 font-[family-name:var(--font-dm-mono)] text-[11px] leading-[1.7] text-[#9CA3AF]">{st.tools?.join(" · ")}</p>
                 </div>
               </div>
