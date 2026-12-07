@@ -18,6 +18,7 @@ import { SparkGallery } from "@/components/SparkScreens";
 import AlvarezSolution from "@/components/AlvarezSolution";
 import type { CaseStudy as Study } from "@/data/caseStudies";
 import Walkthrough from "@/components/Walkthrough";
+import CaseHead from "@/components/CaseHead";
 import PagesLink from "@/components/PagesLink";
 
 const WIDE_QUERY = "(min-width: 1024px)";
@@ -1476,6 +1477,7 @@ export default function CaseStudy({ study }: { study: Study }) {
           {/* Overview: name, line, details */}
           {study.gtm && <CaseDock slug={study.slug} />}
           <section id="intro" aria-labelledby="intro-title" className="scroll-mt-24 mt-10 md:mt-14">
+            <CaseHead study={study} tint={tint} titleRef={titleRef} now={<>
             <h1
               id="intro-title"
               ref={titleRef}
@@ -1538,6 +1540,7 @@ export default function CaseStudy({ study }: { study: Study }) {
                 </div>
               ))}
             </dl>
+            </>} />
           </section>
 
           <article className="mt-16 md:mt-[84px]">
