@@ -245,11 +245,13 @@ export function BetVisual({ slug, before }: { slug: string; before: ReactNode })
 
 export const CASE_SPECS = (slug: string): Spec[] => [
   {
-    id: "cshero", label: "Case study hero", target: ".cs-hero", round: 6, def: slug === "useno" ? "k" : "b",
+    id: "cshero", label: "Case study hero", target: ".cs-hero", round: slug === "yoke" || slug === "yoke-seo" ? 10 : 6, def: slug === "useno" ? "k" : slug === "yoke" || slug === "yoke-seo" ? "t" : "b",
     options: slug === "lucas-os"
       ? [{ key: "b", label: "★ Terminal: the real agents, one by one" }, { key: "a", label: "Before: placeholder" }]
       : slug === "useno"
       ? [{ key: "k", label: "★ Two sides, labelled: students and agencies" }, { key: "j", label: "Real board (updated UI), scrolling" }, { key: "h", label: "Real site: landing" }, { key: "f", label: "Real site: the internships board (repeats the bet)" }, { key: "g", label: "Real site: three pages fanned" }, { key: "i", label: "Real site: board + employers" }, { key: "b", label: "Same as the homepage useno card" }, { key: "a", label: "Before: animated walkthrough" }, { key: "c", label: "Tile grid, floating (homepage alt)" }, { key: "d", label: "One glossy U icon (homepage alt)" }, { key: "e", label: "Photo + small useno card (homepage alt)" }]
+      : slug === "yoke" || slug === "yoke-seo"
+      ? [{ key: "p", label: "Now: blurred page stack" }, { key: "f", label: "84 squares by page family" }, { key: "s", label: "One sourced fact record (Apollo)" }, { key: "t", label: "★ The page template, labelled" }]
       : [{ key: "b", label: "★ Same as the homepage yoke card" }, { key: "a", label: "Before: animated pipeline" }, { key: "c", label: "Yoke logo in frosted glass (homepage alt)" }, { key: "d", label: "Dark: reversed logo (homepage alt)" }, { key: "e", label: "Logo + two numbers (homepage alt)" }],
   },
   {
@@ -307,6 +309,89 @@ function SeoPages() {
   );
 }
 
+// Hero options that prove the work without showing Yoke's unlaunched pages (Dec 6).
+const OLIVE = "#5C7A2A";
+const FAMILIES: [string, number, string][] = [
+  ["Alternatives pages", 55, "#5C7A2A"],
+  ["X vs Yoke pages and the hub", 23, "#93AD5E"],
+  ["Launch pages in the new site", 5, "#111827"],
+  ["Blog article", 1, "#C9D3B5"],
+];
+// 84 squares, one per drafted page, coloured by family.
+function PageFamilies() {
+  const cells = FAMILIES.flatMap(([, n, c]) => Array.from({ length: n }, () => c));
+  return (
+    <div className="absolute inset-0 grid place-items-center p-[6%]" style={{ background: "#ECEFE6" }}>
+      <div className="w-full max-w-[520px]">
+        <div className="grid grid-cols-14 gap-[5px]" style={{ gridTemplateColumns: "repeat(14, minmax(0, 1fr))" }}>
+          {cells.map((c, i) => <span key={i} className="block aspect-square rounded-[3px]" style={{ background: c }} />)}
+        </div>
+        <ul className="m-0 mt-5 p-0 list-none grid grid-cols-2 gap-x-6 gap-y-2">
+          {FAMILIES.map(([l, n, c]) => (
+            <li key={l} className="flex items-center gap-2 text-[11px] md:text-[12.5px] text-[#374151]">
+              <span className="size-2.5 shrink-0 rounded-[2px]" style={{ background: c }} />
+              <span className="font-semibold tabular-nums text-[#111827]">{n}</span> {l}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+// One competitor record the way Fact Gate keeps it: claim, source, checked date. Apollo's prices are public.
+function FactRecord() {
+  const rows: [string, string][] = [["Free", "$0"], ["Basic", "$49 a seat a month, billed yearly"], ["Professional", "$79 a seat a month, billed yearly"]];
+  return (
+    <div className="absolute inset-0 grid place-items-center p-[6%]" style={{ background: "#ECEFE6" }}>
+      <div className="w-full max-w-[520px] overflow-hidden rounded-[12px] border border-black/5 bg-white shadow-[0_22px_44px_-24px_rgba(30,40,20,0.5)]">
+        <div className="flex items-center justify-between border-b border-black/5 px-4 py-2.5">
+          <span className="font-[family-name:var(--font-dm-mono)] text-[10.5px] text-[#6B7280]">record · apollo · pricing.plans</span>
+          <span className="rounded-full px-2 py-0.5 text-[10.5px] font-medium text-white" style={{ background: OLIVE }}>✓ Verified</span>
+        </div>
+        <ul className="m-0 p-0 list-none">
+          {rows.map(([k, v], i) => (
+            <li key={k} className="flex gap-4 border-b border-black/5 px-4 py-2.5 text-[12px] md:text-[13px]">
+              <span className="w-24 shrink-0 font-semibold text-[#111827]">{k}</span>
+              <span className="text-[#374151]">{v}</span>
+              <sup className="ml-auto text-[10px]" style={{ color: OLIVE }}>{i + 1}</sup>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-center justify-between px-4 py-2.5 font-[family-name:var(--font-dm-mono)] text-[10.5px] text-[#6B7280]">
+          <span>source: apollo.io/pricing</span><span>checked 18 Nov 2026</span>
+        </div>
+      </div>
+      <p className="absolute bottom-[7%] m-0 text-[11.5px] md:text-[13px] text-[#374151]"><span className="font-semibold text-[#111827]">56</span> stale facts like this caught before review</p>
+    </div>
+  );
+}
+// The page template as a labelled wireframe: the system, with none of the unlaunched copy.
+function TemplateMap() {
+  const parts = ["Short answer: who each tool fits", "One honest table, every fact footnoted", "When to choose the competitor", "Pricing, sourced and dated", "Sources, each with its check date"];
+  return (
+    <div className="absolute inset-0 grid place-items-center p-[6%]" style={{ background: "#ECEFE6" }}>
+      <div className="flex w-full max-w-[560px] items-center gap-5">
+        <div className="w-[42%] shrink-0 space-y-2 rounded-[10px] border border-black/5 bg-white p-3 shadow-[0_22px_44px_-24px_rgba(30,40,20,0.5)]">
+          {[["58%", 14], ["90%", 30], ["76%", 22], ["66%", 18], ["50%", 10]].map(([w, h], i) => (
+            <div key={i} className="flex items-center gap-2">
+              <span className="grid size-4 shrink-0 place-items-center rounded-full text-[9px] font-semibold text-white" style={{ background: OLIVE }}>{i + 1}</span>
+              <span className="block rounded-[3px] bg-[#E7EAE1]" style={{ width: w as string, height: h as number }} />
+            </div>
+          ))}
+        </div>
+        <ol className="m-0 p-0 list-none space-y-2.5">
+          {parts.map((t, i) => (
+            <li key={t} className="flex items-start gap-2 text-[11.5px] md:text-[13px] leading-[1.35] text-[#374151]">
+              <span className="font-[family-name:var(--font-dm-mono)] text-[11px]" style={{ color: OLIVE }}>{String(i + 1).padStart(2, "0")}</span>{t}
+            </li>
+          ))}
+          <li className="pt-1 text-[11.5px] md:text-[13px] font-semibold text-[#111827]">One template, 84 pages</li>
+        </ol>
+      </div>
+    </div>
+  );
+}
+
 export function HeroVisual({ slug, before }: { slug: string; before: ReactNode }) {
   const frame = (node: ReactNode, bg: React.CSSProperties | undefined = GRAIN_BG, grain = true) => (
     <div className="cs-hero group relative aspect-video overflow-hidden rounded-[8px]" style={bg}>
@@ -314,7 +399,7 @@ export function HeroVisual({ slug, before }: { slug: string; before: ReactNode }
       {grain && <Grain />}
     </div>
   );
-  if (slug === "yoke-seo" || slug === "yoke") return frame(<SeoPages />, undefined, false);
+  if (slug === "yoke-seo" || slug === "yoke") return <Sw id="cshero" def="t" v={{ p: frame(<SeoPages />, undefined, false), f: frame(<PageFamilies />, undefined, false), s: frame(<FactRecord />, undefined, false), t: frame(<TemplateMap />, undefined, false) }} />;
   if (slug === "lucas-os") return <Sw id="cshero" def="b" v={{ a: before, b: frame(<OsTerminal />) }} />;
   const v: Record<string, ReactNode> = slug === "useno"
     ? { k: <TwoSides />, j: frame(<ScrollingBoard />), f: frame(<RealSite look="board" />), g: frame(<RealSite look="fan" />), h: frame(<RealSite look="landing" />), i: frame(<RealSite look="pair" />), a: before, b: frame(<UsenoTiles look="banner" />), c: frame(<UsenoTiles look="grid" />), d: frame(<UsenoTiles look="icon" />), e: frame(<UsenoTiles look="photo" />, undefined, false) }
